@@ -1,5 +1,5 @@
 ---
-original: 76280ae577cc
+original: 3e1333e742d1
 ---
 The mini evaluation had five cases. Deciding whether to release a new version takes more, though not hundreds: Anthropic’s guide suggests starting with 20 to 50 tasks drawn from real failures. This course’s fictional suite has 12.
 
@@ -11,7 +11,7 @@ Each case has a **reference solution**: a trace that passes every check. If nobo
 
 ## Two suites
 
-Label each case **regression** (it already works and mustn’t break) or **capability** (it doesn’t work yet and you want to improve it). ==A capability case that passes every time moves to the regression suite.== Cases get reviewed too: τ²-bench fixed τ-bench tasks that were badly specified.
+Label each case **regression** (it already works and mustn’t break) or **capability** (it doesn’t work yet and you want to improve it). ==A capability case that passes every time moves to the regression suite.== Record the task version. The τ-bench repository points to τ³ for updated airline and retail tasks.
 
 ## Takeaway {llevarte}
 

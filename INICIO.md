@@ -1,10 +1,10 @@
 # Evaluar agentes
 
-**Borrador** · Tres horas en 12 bloques de 15 minutos. Dieciocho cápsulas de 2 a 3 minutos y un proyecto con una suite que corrés en tu computadora.
+**Borrador** · 12 bloques y un proyecto con una suite que corrés en tu computadora.
 
 ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
 
-Todo gira alrededor de un caso ficticio: el agente de una tienda que consulta pedidos y solo cancela con confirmación. El primer bloque es una introducción de 15 minutos sin código. Desde el segundo, cada bloque suma una cápsula de lectura y una práctica con la suite (Python 3, sin instalar nada). Leé las tarjetas, contestá de memoria y después abrí la respuesta modelo.
+Todo gira alrededor de un caso ficticio: el agente de una tienda que consulta pedidos y solo cancela con confirmación. El primer bloque es una introducción de 15 minutos sin código. Desde el bloque 2, la duración de la lectura y la práctica varía. Empezá en papel, compará tu intento con la solución y reservá otra sesión para el laboratorio opcional del bloque 2. Para ejecutar la suite alcanza con Python 3.10 o posterior.
 
 ## Bloque 1 · Introducción en 15 minutos
 

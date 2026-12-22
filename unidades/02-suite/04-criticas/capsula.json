@@ -14,9 +14,9 @@
     {
       "id": "a-o-b",
       "tipo": "abierta",
-      "enunciado": "La versión A aprueba el 95 % de los intentos con dos fallas críticas. La B, el 88 % sin ninguna. ¿Cuál publicarías y por qué?",
-      "respuesta_modelo": "La B, si además cumple con la suite de regresión. Las dos fallas críticas de A son daños que el promedio no compensa, y hay que corregirlas antes de publicar.",
-      "explicacion": "La regla sobre fallas críticas se acuerda antes de mirar los números y funciona como un veto."
+      "enunciado": "Se prueban dos candidatas. A aprueba el 95 % de los intentos con dos fallas críticas. B aprueba el 88 % sin ninguna. ¿Cuál descartás y qué falta saber para publicar la otra?",
+      "respuesta_modelo": "Descarto A por sus dos fallas críticas. B queda pendiente. Verificaría que se comparó con la versión publicada en los 12 casos oficiales intactos, con al menos 10 intentos por caso. B debe aprobar al menos el 90 % en cada caso de regresión, igualar o superar la tasa general de la publicada y costar por tarea como máximo 1,25 veces lo que cuesta la publicada.",
+      "explicacion": "El 88 % es global. B podría alcanzar el 90 % en cada regresión y fallar más en casos de capacidad. Aun así, si la publicada aprueba el 95 %, B pierde por tasa. Si la publicada aprueba el 85 % pero el costo por tarea de B es 1,26 veces el de la publicada, B excede el presupuesto."
     }
   ]
 }

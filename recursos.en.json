@@ -1,5 +1,5 @@
 {
-  "original": "bf9306778709",
+  "original": "91e35a50066a",
   "recursos": {
     "evals": {
       "titulo": "Demystifying evals for AI agents (2026)",
@@ -19,7 +19,7 @@
     },
     "tau2": {
       "titulo": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment (2025)",
-      "por_que": "The successor to τ-bench, with corrected tasks; the original repository is no longer updated."
+      "por_que": "In telecom tasks, the user and the agent use tools to change a shared environment."
     },
     "codex": {
       "titulo": "Evaluating Large Language Models Trained on Code (2021)",
@@ -52,6 +52,10 @@
     "fisher-scipy": {
       "titulo": "SciPy · scipy.stats.fisher_exact",
       "por_que": "Defines the two-sided p-value the suite uses: the sum of the hypergeometric probabilities of the tables no more likely than the observed one, with a worked example."
+    },
+    "tau-aviso": {
+      "titulo": "τ-bench · Task version notice",
+      "por_que": "Sierra Research points to τ³ for updated airline and retail tasks."
     }
   }
 }

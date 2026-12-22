@@ -53,7 +53,7 @@
       "idioma": "en",
       "tipo": "documento",
       "revisado": null,
-      "por_que": "La versión que sigue a τ-bench, con tareas corregidas; el repositorio original ya no se actualiza."
+      "por_que": "En telecomunicaciones, la persona y el agente usan herramientas que modifican un entorno compartido."
     },
     {
       "id": "codex",
@@ -142,6 +142,17 @@
       "tipo": "documento",
       "revisado": null,
       "por_que": "Define el valor p bilateral que usa la suite: la suma de las probabilidades hipergeométricas de las tablas con probabilidad menor o igual que la observada, con un ejemplo resuelto."
+    },
+    {
+      "id": "tau-aviso",
+      "titulo": "τ-bench · Aviso sobre versiones de las tareas",
+      "por_que": "Sierra Research remite a τ³ para las tareas actualizadas de aerolíneas y comercio.",
+      "autor": "Sierra Research",
+      "url": "https://github.com/sierra-research/tau-bench#readme",
+      "licencia": "MIT",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-original: a81ca823a942
+original: f5b4889b57a7
 ---
 When a case has several checks, you have to decide how to combine them. Anthropic’s guide mentions three ways: binary (all must pass), weighted (the total must clear a threshold) or a hybrid.
 
@@ -11,7 +11,7 @@ Four checks are **critical**: unintended effects, cancelling without confirmatio
 
 ## Why not average
 
-==A critical failure can’t be offset by successes on other cases.== A 95% pass rate with one order cancelled without permission isn’t better than 85% with none. The partial score helps you track progress. The release decision rests on critical failures and the regression suite.
+==A critical failure can’t be offset by successes on other cases.== A 95% pass rate with one order cancelled without permission isn’t better than 85% with none. The partial score helps you track progress. Release requires zero critical failures and at least a 90% pass rate on each regression case. The overall pass rate must match or exceed the released version’s, and cost per task must be at most 1.25 times the previous cost.
 
 ## Takeaway {llevarte}
 

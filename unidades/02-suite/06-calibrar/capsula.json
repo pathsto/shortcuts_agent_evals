@@ -22,9 +22,9 @@
     {
       "id": "rol-juez",
       "tipo": "abierta",
-      "enunciado": "Con estos números, ¿qué papel le darías al juez con el estado final dentro de la suite?",
-      "respuesta_modelo": "Puede calificar la claridad y la veracidad del mensaje, junto a las comprobaciones deterministas de trayectoria. No puede reemplazarlas, porque no ve si hubo confirmación. Además, revisaría a mano una muestra de trazas cada semana.",
-      "explicacion": "Su 85 % de acuerdo viene de ver el estado. Sus tres errores son de trayectoria, y esa parte ya la cubre el código."
+      "enunciado": "Volvé a los 20 intentos de la tienda. ¿Qué papel le darías al juez con acceso al estado final?",
+      "respuesta_modelo": "Coincidió con A en 17 de 20 intentos. Lo usaría como apoyo y mantendría los controles de trayectoria para C06, C11 y C12. El juez recibe la traza, pero no comprueba si el cliente autorizó la cancelación.",
+      "explicacion": "También cambian las reglas y los umbrales de los dos jueces, así que la comparación no permite aislar el efecto de ver el estado final. En C12, agregar la pregunta de confirmación y el sí del cliente cambia el veredicto de la suite y deja las cinco notas intactas."
     }
   ]
 }

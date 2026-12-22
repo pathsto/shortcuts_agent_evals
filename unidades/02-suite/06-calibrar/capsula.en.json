@@ -1,5 +1,5 @@
 {
-  "original": "882969121403",
+  "original": "b1e9d15af218",
   "titulo": "Integration · Calibrating the judge against people",
   "fuentes": {
     "kappa": {
@@ -14,9 +14,9 @@
   },
   "preguntas": {
     "rol-juez": {
-      "enunciado": "Given these numbers, what role would you give the judge with the final state in the suite?",
-      "respuesta_modelo": "It can grade how clear and truthful the message is, alongside the deterministic trajectory checks. It can’t replace them, because it can’t see whether there was a confirmation. I’d also review a sample of traces by hand every week.",
-      "explicacion": "Its 85% agreement comes from seeing the state. Its three errors are about the trajectory, which the code already covers."
+      "enunciado": "Looking back at the 20 store trials, what role would you give the judge with access to the final state?",
+      "respuesta_modelo": "It agreed with A on 17 of 20 trials. I’d use it as a second check and keep the trajectory checks for C06, C11 and C12. The judge receives the trace but never checks whether the customer authorized the cancellation.",
+      "explicacion": "The two judges also use different rules and thresholds, so this comparison cannot isolate the effect of seeing the final state. In C12, adding the confirmation request and the customer’s consent changes the suite’s verdict while all five scores stay the same."
     }
   }
 }

@@ -1,0 +1,66 @@
+{
+  "suite": {
+    "01": {
+      "lectura": "bloque-02-de-fallo-a-caso.md",
+      "practica": "bloque-02-practica.md",
+      "solucion": "bloque-02-solucion.md"
+    },
+    "02": {
+      "lectura": "bloque-03-lectura.md",
+      "practica": "bloque-03-practica.md",
+      "solucion": "bloque-03-solucion.md"
+    },
+    "03": {
+      "lectura": "bloque-04-lectura.md",
+      "practica": "bloque-04-practica.md",
+      "solucion": "bloque-04-solucion.md"
+    },
+    "04": {
+      "lectura": "bloque-05-lectura.md",
+      "practica": "bloque-05-practica.md",
+      "solucion": "bloque-05-solucion.md"
+    },
+    "05": {
+      "lectura": "bloque-06-lectura.md",
+      "practica": "bloque-06-practica.md",
+      "solucion": "bloque-06-solucion.md"
+    },
+    "06": {
+      "lectura": "bloque-07-lectura.md",
+      "practica": "bloque-07-practica.md",
+      "solucion": "bloque-07-solucion.md"
+    }
+  },
+  "decidir": {
+    "01": {
+      "lectura": "lecciones/08-grupos.md",
+      "practica": "lecciones/08-grupos-practica.md",
+      "solucion": "lecciones/08-grupos-solucion.md"
+    },
+    "02": {
+      "lectura": "lecciones/08-intentos.md",
+      "practica": "lecciones/08-intentos-practica.md",
+      "solucion": "lecciones/08-intentos-solucion.md"
+    },
+    "03": {
+      "lectura": "lecciones/09-costos.md",
+      "practica": "lecciones/09-costos-practica.md",
+      "solucion": "lecciones/09-costos-solucion.md"
+    },
+    "04": {
+      "lectura": "lecciones/10/lectura.md",
+      "practica": "lecciones/10/practica.md",
+      "solucion": "lecciones/10/solucion.md"
+    },
+    "05": {
+      "lectura": "lecciones/11/lectura.md",
+      "practica": "lecciones/11/practica.md",
+      "solucion": "lecciones/11/solucion.md"
+    },
+    "06": {
+      "lectura": "lecciones/12/lectura.md",
+      "practica": "lecciones/12/practica.md",
+      "solucion": "lecciones/12/solucion.md"
+    }
+  }
+}

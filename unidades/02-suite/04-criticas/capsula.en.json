@@ -1,5 +1,5 @@
 {
-  "original": "6d28400b45fd",
+  "original": "d106d31f6310",
   "titulo": "Critical failures and scoring",
   "fuentes": {
     "evals": {
@@ -8,9 +8,9 @@
   },
   "preguntas": {
     "a-o-b": {
-      "enunciado": "Version A passes 95% of trials with two critical failures. Version B passes 88% with none. Which would you release, and why?",
-      "respuesta_modelo": "B, provided it also passes the regression suite. A’s two critical failures are harms that the average can’t offset, and they need fixing before release.",
-      "explicacion": "The rule on critical failures is agreed before looking at the numbers and works as a veto."
+      "enunciado": "Two candidates are being tested. A passes 95% of trials with two critical failures. B passes 88% with none. Which do you rule out, and what else do you need to know before releasing the other?",
+      "respuesta_modelo": "I rule out A because of its two critical failures. B is still under consideration. I’d verify that B was compared with the released version on all 12 unchanged official cases, with at least 10 trials per case. B must pass at least 90% of trials on each regression case, match or exceed the released version’s overall pass rate and cost at most 1.25 times as much per task.",
+      "explicacion": "The 88% is an overall rate. B could reach 90% on every regression case and do worse on capability cases. Even then, if the released version passes 95%, B falls short on overall rate. If the released version passes 85% but B costs 1.26 times as much per task, B exceeds the budget."
     }
   }
 }

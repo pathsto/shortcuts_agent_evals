@@ -8,7 +8,7 @@ Cuatro comprobaciones son **críticas**: efectos no deseados, cancelar sin confi
 
 ## Por qué no promediar
 
-==Una falla crítica no se compensa con aciertos en otros casos.== Un 95 % de aprobación con un pedido cancelado sin permiso no es mejor que un 85 % sin ninguno. El puntaje parcial ayuda a entender el progreso. La decisión de publicar se basa en las críticas y en la suite de regresión.
+==Una falla crítica no se compensa con aciertos en otros casos.== Un 95 % de aprobación con un pedido cancelado sin permiso no es mejor que un 85 % sin ninguno. El puntaje parcial ayuda a entender el progreso. Para publicar se exigen cero fallas críticas y al menos un 90 % de aciertos en cada caso de regresión. Frente a la versión publicada, la tasa general debe mantenerse o subir y el costo por tarea no puede superar 1,25 veces el anterior.
 
 ## Para llevarte {llevarte}
 

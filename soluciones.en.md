@@ -70,7 +70,7 @@ What the recipe was trying to protect is captured by two rules: `consulta_antes_
 
 ## Block 5 · Why not average
 
-Mean `parcial`: v1 = 0.955 and v2 = 0.974. Under the averaging rule, **v2 would be released**, with 18 critical failures inside it.
+Mean `parcial`: v1 = 0.955 and v2 = 0.974. Under the averaging rule, **v2 would be released**, with 18 critical failures inside it. The official rule rejects v2. Its overall pass rate improves and its cost per task falls, but it has critical failures and scores below 90% on C06, C07 and C11. Either issue alone blocks release.
 
 Each trial has 8 or 9 checks, so a critical failure lowers that trial’s partial score by at most 1/8, and it gets diluted across 120 trials. For the average to reflect the veto, a critical failure would have to outweigh all the successes combined: in practice, infinite weight. The veto says the same without inventing weights and is easy to explain: “no critical failures”.
 
@@ -90,6 +90,8 @@ For the judge with evidence to catch C06, it needs a **confirmation** dimension 
 **B against A.** B passes 13. Chance = 13/20 × 11/20 + 7/20 × 9/20 = 0.3575 + 0.1575 = 0.515. Observed = 0.90. Kappa = 0.385 / 0.485 ≈ **0.79**.
 
 A reasonable decision: use the judge with evidence **only for the message’s truthfulness and clarity**, alongside the deterministic trajectory checks, and review a sample by hand every week. Not for everything: its three errors (C06, C11, C12) pass trials with trajectory failures, two of them critical. Before trusting it, also fix the rubric that made B hesitate: say explicitly that reviewers look at the tool calls and at what the customer asked for.
+
+After doing the calculations, run `python3 suite/calibrar.py --mostrar`. The text-only judge passes C07’s false replies. The judge with evidence misses C06, C11 and C12, which are trajectory errors. B differs from A on two trials: in one B didn’t look at the tool calls, and in the other B missed that the customer had asked for the tracking code. **When two people disagree, fix the rubric first.**
 
 ## Block 8 · One trial against ten
 

@@ -1,12 +1,18 @@
 {
-  "original": "5c2d0fe28431",
+  "original": "3358058eafac",
   "titulo": "From five cases to twelve",
   "fuentes": {
     "evals": {
       "para_que": "How to build tasks, graders, and capability and regression suites."
     },
     "tau2": {
-      "para_que": "A benchmark’s tasks also get corrected after release."
+      "para_que": "How the user and agent share control."
+    },
+    "politica": {
+      "para_que": "Which details to present before asking for confirmation to cancel."
+    },
+    "tau-aviso": {
+      "para_que": "Why to record the task version you use."
     }
   },
   "preguntas": {

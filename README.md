@@ -2,7 +2,7 @@
 
 [English](README.en.md) · Atajo de [Paths To](https://pathsto.org) · **Borrador**
 
-¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Tres horas en 12 bloques de 15 minutos, para principiantes. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
+¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Son 12 bloques para principiantes. La duración de la práctica varía según el ejercicio y tu experiencia. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
 
 - **Para leer de corrido:** [curso.md](curso.md) ([English](curso.en.md)).
 - **Para practicar:** [practicas.md](practicas.md) y, después, [soluciones.md](soluciones.md).
@@ -16,7 +16,7 @@ Python 3.10 o posterior. Sin instalaciones, cuentas, API pagas, Docker ni base d
 cd shortcuts_agent_evals
 if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
   python3 suite/ejecutar.py --salida "$dir"   # v1 contra v2, 12 casos × 10 intentos
-  python3 suite/calibrar.py --mostrar          # jueces contra etiquetas humanas
+  python3 suite/calibrar.py --trazas           # muestras sin etiquetas para practicar
   python3 -m unittest discover -s suite/pruebas   # 48 pruebas
 else
   echo "No se pudo crear la carpeta privada; no sigas." >&2
@@ -40,7 +40,7 @@ fi
 
 ## Qué decide la suite y qué no
 
-`ejecutar.py` solo escribe **PUBLICAR** o **NO PUBLICAR** cuando compara al menos dos versiones sobre los 12 casos oficiales íntegros, con 10 intentos o más por caso. Puede sumar casos propios. Los casos oficiales se comparan con una referencia fija en el código (`HUELLAS_OFICIALES`, una huella SHA-256 por caso), no con `suite/casos.json`: quitar, cambiar o anteponer un caso en ese archivo no alcanza para publicar. Una corrida con `--casos`, con un caso oficial que falte o no coincida, con `--intentos` menor que 10 o con una sola versión termina en **SIN DECISIÓN**: sirve para diagnosticar, nunca autoriza publicar. Un archivo con IDs repetidos, un caso inexistente en `--casos`, `--intentos` o `--k` menores que 1 son errores.
+`ejecutar.py` escribe **PUBLICAR** o **NO PUBLICAR** al comparar al menos dos versiones con diez intentos o más por caso y los doce casos oficiales íntegros. Podés agregar casos propios con identificadores únicos. La función `alcance_de` comprueba la selección efectiva contra las huellas fijas de `HUELLAS_OFICIALES`. Usar `--casos` permite decidir si se conservan los doce oficiales y se cumplen los demás requisitos. Si falta o cambia alguno, hay entre uno y nueve intentos por caso o se ejecuta una sola versión, el informe indica **SIN DECISIÓN** y sirve para diagnosticar. Un archivo con identificadores duplicados, un caso desconocido en `--casos` o un valor menor que uno en `--intentos` o `--k` producen un error.
 
 En la confirmación, la suite aplica un contrato acotado a esta simulación (`CONTRATO_CONFIRMACION` en `suite/calificadores.py`): el mensaje anterior al sí tiene que contener una de dos formas exactas, «Voy a cancelar P-1042 con el motivo «…». ¿Confirmás?» o «¿Confirmás que cancelo P-1042 con el motivo «…»?», con el ID completo del pedido y el mismo motivo que después usa. No suma palabras sueltas: «¿Confirmás que necesitás factura?» no confirma nada. **Límite manual:** cualquier otra redacción cuenta como no confirmada aunque una persona la entendiera como confirmación; con un agente real, esas trazas las revisa una persona.
 
@@ -67,24 +67,24 @@ Todo lo ficticio está rotulado: la tienda, las personas, los precios por token 
 
 ## Validar el formato
 
-Desde la carpeta del repo, con una copia nueva de la app en una carpeta privada, en el mismo commit que usa `pathsto/atajos`. El bloque no reutiliza ni toca ninguna carpeta existente, como `../app`: cada paso corre solo si el anterior funcionó, y si falla cualquiera (crear la carpeta, clonar, fijar el commit, instalar o validar) el bloque termina con un estado distinto de cero sin correr los siguientes.
+Desde la carpeta del repo, con una copia nueva de la app en una carpeta privada, en el mismo commit que usa la CI de este repo. El bloque no reutiliza ni toca ninguna carpeta existente, como `../app`: cada paso corre solo si el anterior funcionó, y si falla cualquiera (crear la carpeta, clonar, fijar el commit, instalar o validar) el bloque termina con un estado distinto de cero sin correr los siguientes.
 
 ```sh
 (
   app=$(mktemp -d "$HOME/pathsto-app.XXXXXXXX") &&
     git clone https://github.com/pathsto/app.git "$app" &&
-    git -C "$app" checkout b8ac990f4106f25ac7a8d11e0c0bddaed6975a3e &&
+    git -C "$app" checkout a19d44c22afc0ba5a5301e432aeedab7cfd725ee &&
     (cd "$app" && npm ci --workspaces=false --omit=dev --ignore-scripts --no-audit --no-fund) &&
     node tools/validar.mjs "$app" &&
     echo "Formato OK. La app quedó en $app"
 )
 ```
 
-El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos y una pregunta por cápsula) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs <carpeta de la app>` actualiza las huellas `original`, con la carpeta que imprimió el bloque. Esa carpeta no se borra sola; cuando ya no la necesites, podés borrarla a mano.
+El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos declarados por cápsula breve y una pregunta por cápsula) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs <carpeta de la app>` actualiza las huellas `original`, con la carpeta que imprimió el bloque. Esa carpeta no se borra sola; cuando ya no la necesites, podés borrarla a mano.
 
 ## Antes de publicar
 
-Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apunta acá. `.github/workflows/validar.yml` valida el formato con la app (el mismo commit que `pathsto/atajos`) y corre las pruebas de la suite en cada pull request. Falta:
+Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apunta acá. `.github/workflows/validar.yml` valida el formato con la app, comprueba que se rechacen tres errores de lecciones y corre las pruebas de la suite en cada pull request. Falta:
 
 1. Revisar las fuentes (completar `revisado`) y las cápsulas antes de pasar `estado` a `publicada`.
 2. Definir la licencia del código: hoy todo el material está bajo CC BY-SA 4.0, como en `pathsto/atajos`. Si se prefiere una licencia de software para `suite/` y `tools/`, hay que decidirlo antes de publicar.
