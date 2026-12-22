@@ -1,8 +1,8 @@
-# Evaluating agents
+# Agent Evals
 
 [Español](README.md) · A [Paths To](https://pathsto.org) shortcut · **Draft**
 
-How do you know whether an agent did what it says, and whether a new version is ready to release? There are 12 blocks for beginners. Practice time varies with the exercise and your experience. Block 1 is a 15-minute introduction with no code. The rest builds and runs an evaluation suite on two simulated versions of a fictional shop agent that cancels orders only after confirmation, and ends with a justified release decision.
+How do you know whether an agent did what it says, and whether a new version is ready to release? Agent evals are tests that compare what an agent said with what it did and with the state it left behind. The shortcut has 12 blocks for beginners. Practice time varies with the exercise and your experience. Block 1 is a 15-minute introduction with no code. The rest builds and runs an evaluation suite on two simulated versions of a fictional shop agent that cancels orders only after confirmation, and ends with a justified release decision.
 
 - **To read straight through:** [curso.en.md](curso.en.md) ([Spanish](curso.md)).
 - **To practise:** [practicas.en.md](practicas.en.md), then [soluciones.en.md](soluciones.en.md).
@@ -95,8 +95,8 @@ This repository is `pathsto/shortcuts_agent_evals`, and the `repo` field in `cap
 
 None have been made. To also list the shortcut in `pathsto/atajos`:
 
-- `atajos.json`: an entry `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "borrador", "titulo": "Evaluar agentes" }`.
-- `atajos.en.json`: `"evals-agentes": { "titulo": "Evaluating agents" }` and the index’s new `original` fingerprint.
+- `atajos.json`: an entry `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "borrador", "titulo": "Agent Evals" }`.
+- `atajos.en.json`: `"evals-agentes": { "titulo": "Agent Evals" }` and the index’s new `original` fingerprint.
 - `README.md` and `README.en.md`: a line in the list of shortcuts.
 - The atajos `tools/validar.mjs` requires `repo: "pathsto/atajos"`; either change `repo` in `capsulas.json` or allow other repos.
 

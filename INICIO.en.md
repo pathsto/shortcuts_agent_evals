@@ -1,13 +1,13 @@
 ---
-original: aa92f864d9e9
+original: 1046354147f3
 ---
-# Evaluating agents
+# Agent Evals
 
 **Draft** · 12 blocks and a project with a suite you run on your own computer.
 
 How do you know whether an agent did what it says, and whether a new version is ready to release?
 
-Everything revolves around one fictional case: a shop agent that looks up orders and cancels only after confirmation. Block 1 is a 15-minute introduction with no code. From block 2 on, reading and practice times vary. Start on paper, compare your attempt with the solution and set aside a separate session for the optional lab in block 2. To run the suite you only need Python 3.10 or later.
+Agent evals are tests that compare what an agent said with what it did and with the state it left behind. In this shortcut, everything revolves around one fictional case: a shop agent that looks up orders and cancels only after confirmation. Block 1 is a 15-minute introduction with no code. From block 2 on, reading and practice times vary. Start on paper, compare your attempt with the solution and set aside a separate session for the optional lab in block 2. To run the suite you only need Python 3.10 or later.
 
 ## Block 1 · A 15-minute introduction
 

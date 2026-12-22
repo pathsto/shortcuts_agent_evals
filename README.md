@@ -1,8 +1,8 @@
-# Evaluar agentes
+# Agent Evals
 
 [English](README.en.md) · Atajo de [Paths To](https://pathsto.org) · **Borrador**
 
-¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Son 12 bloques para principiantes. La duración de la práctica varía según el ejercicio y tu experiencia. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
+¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema. El atajo tiene 12 bloques para principiantes. La duración de la práctica varía según el ejercicio y tu experiencia. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
 
 - **Para leer de corrido:** [curso.md](curso.md) ([English](curso.en.md)).
 - **Para practicar:** [practicas.md](practicas.md) y, después, [soluciones.md](soluciones.md).
@@ -93,8 +93,8 @@ Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apu
 
 Ninguno se hizo. Si además se quisiera listar el atajo en `pathsto/atajos`:
 
-- `atajos.json`: una entrada `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "borrador", "titulo": "Evaluar agentes" }`.
-- `atajos.en.json`: `"evals-agentes": { "titulo": "Evaluating agents" }` y la huella `original` nueva del índice.
+- `atajos.json`: una entrada `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "borrador", "titulo": "Agent Evals" }`.
+- `atajos.en.json`: `"evals-agentes": { "titulo": "Agent Evals" }` y la huella `original` nueva del índice.
 - `README.md` y `README.en.md`: una línea en la lista de atajos.
 - `tools/validar.mjs` de atajos exige `repo: "pathsto/atajos"`; habría que cambiar el `repo` de `capsulas.json` o aceptar otros repos.
 

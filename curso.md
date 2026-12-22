@@ -1,8 +1,10 @@
-# Evaluar agentes · guía del curso
+# Agent Evals · guía del curso
 
 **Borrador.** Atajo de Paths To pensado para el repo `pathsto/shortcuts_agent_evals`. Doce bloques de nivel principiante, primero los conceptos y después el código.
 
 > ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
+
+Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema.
 
 Esta guía se lee sola, sin abrir el resto del repo. Las cápsulas (`unidades/`) tienen el mismo contenido en tarjetas cortas para la app. Las prácticas están en [practicas.md](practicas.md) y las soluciones en [soluciones.md](soluciones.md), separadas para que intentes primero.
 
