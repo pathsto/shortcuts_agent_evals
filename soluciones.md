@@ -134,7 +134,7 @@ La evidencia que decide es comparar las trazas de las dos versiones, no el decim
 
 Un buen informe incluye:
 
-- **Cómo repetirlo:** `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida mi-informe`, y la versión de Python.
+- **Cómo repetirlo:** `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"`, con `dir` creado antes por `mktemp -d "$HOME/evals.XXXXXXXX"`, y la versión de Python.
 - **Resultados:** la tabla de `informe.md`.
 - **Fallas que importan:**
   - C06: cancela después de «sí, pero antes decime…»; el estado final es correcto; la persona se entera de la cancelación sin que le contesten la pregunta. Intento 1.

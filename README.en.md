@@ -13,10 +13,29 @@ How do you know whether an agent did what it says, and whether a new version is 
 Python 3.10 or later. No installs, accounts, paid APIs, Docker or database. Node.js 24 only if you want to validate the lesson format.
 
 ```sh
-python3 suite/ejecutar.py                          # v1 against v2, 12 cases × 10 trials
-python3 suite/ejecutar.py --versiones v1 v2 v2.1   # adds the fixed version
-python3 suite/calibrar.py --mostrar                # judges against human labels
-python3 -m unittest discover -s suite/pruebas      # 43 tests
+cd shortcuts_agent_evals
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --salida "$dir"   # v1 against v2, 12 cases × 10 trials
+  python3 suite/calibrar.py --mostrar          # judges against human labels
+  python3 -m unittest discover -s suite/pruebas   # 48 tests
+else
+  echo "Could not create the private folder; stop here." >&2
+fi
+```
+
+**The reference report.** `resultados/informe.md` is the one for seed 2026 with `--versiones v1 v2 v2.1`, 12 cases × 10 trials. Without `--salida`, `ejecutar.py` writes to `resultados/` and replaces it with that run’s report, even a partial one (say, 2 cases with seed 42). That’s why every example creates its own private folder with `dir=$(mktemp -d "$HOME/evals.XXXXXXXX")`, stops if it couldn’t create it, and passes `--salida "$dir"` to every run that writes. Later steps that reuse `$dir` go in the same terminal and check first that the folder exists. Git doesn’t protect what isn’t in a commit: if you had uncommitted changes in `resultados/` and a run overwrites them, Git can’t bring them back. To compare with the last committed version without touching your files, copy it into a new folder with `git show HEAD:resultados/informe.md > "$dir/referencia.md"`.
+
+To check that the reference report reproduces, in a new folder and without touching `resultados/`:
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  git show HEAD:resultados/informe.md > "$dir/referencia.md" &&
+    python3 suite/ejecutar.py --versiones v1 v2 v2.1 --salida "$dir" > /dev/null &&
+    cmp "$dir/referencia.md" "$dir/informe.md" &&
+    echo "Same as the reference report."
+else
+  echo "Could not create the private folder; stop here." >&2
+fi
 ```
 
 The suite’s code, data and agent messages are in Spanish; the English guide translates what you need.
@@ -50,16 +69,20 @@ Everything fictional is labelled: the shop, the people, the per-token prices and
 
 ## Validating the format
 
-With a copy of the app in a sibling folder, at the same commit `pathsto/atajos` uses:
+From the repository folder, with a fresh copy of the app in a private folder, at the same commit `pathsto/atajos` uses. The block doesn’t reuse or touch any existing folder, such as `../app`: each step runs only if the previous one worked, and if any of them fails (creating the folder, cloning, pinning the commit, installing or validating) the block ends with a non-zero status without running the rest.
 
 ```sh
-git clone https://github.com/pathsto/app.git ../app
-git -C ../app checkout b8ac990f4106f25ac7a8d11e0c0bddaed6975a3e
-(cd ../app && npm ci --workspaces=false --omit=dev --ignore-scripts --no-audit --no-fund)
-node tools/validar.mjs ../app
+(
+  app=$(mktemp -d "$HOME/pathsto-app.XXXXXXXX") &&
+    git clone https://github.com/pathsto/app.git "$app" &&
+    git -C "$app" checkout b8ac990f4106f25ac7a8d11e0c0bddaed6975a3e &&
+    (cd "$app" && npm ci --workspaces=false --omit=dev --ignore-scripts --no-audit --no-fund) &&
+    node tools/validar.mjs "$app" &&
+    echo "Format OK. The app is in $app"
+)
 ```
 
-The validator applies the shortcuts repo’s rules (complete Spanish and English, 2 or 3 minutes and one question per lesson) and also checks that the introduction adds up to 15 minutes. After reviewing both versions of a text, `node tools/huellas.mjs ../app` updates the `original` fingerprints.
+The validator applies the shortcuts repo’s rules (complete Spanish and English, 2 or 3 minutes and one question per lesson) and also checks that the introduction adds up to 15 minutes. After reviewing both versions of a text, `node tools/huellas.mjs <app folder>` updates the `original` fingerprints, using the folder the block printed. That folder isn’t deleted automatically; remove it by hand when you no longer need it.
 
 ## Before release
 

@@ -134,7 +134,7 @@ What settles it is comparing both versions’ traces, not the decimal. The mecha
 
 A good report includes:
 
-- **How to reproduce:** `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida my-report`, and the Python version.
+- **How to reproduce:** `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"`, with `dir` created first by `mktemp -d "$HOME/evals.XXXXXXXX"`, and the Python version.
 - **Results:** the table from `informe.md`.
 - **Failures that matter:**
   - C06: cancels after “yes, but first tell me…”; the final state is right; the customer finds out about the cancellation without getting an answer. Trial 1.
