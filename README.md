@@ -13,10 +13,29 @@
 Python 3.10 o posterior. Sin instalaciones, cuentas, API pagas, Docker ni base de datos. Node.js 24 solo si querés validar el formato de las cápsulas.
 
 ```sh
-python3 suite/ejecutar.py                          # v1 contra v2, 12 casos × 10 intentos
-python3 suite/ejecutar.py --versiones v1 v2 v2.1   # suma la versión corregida
-python3 suite/calibrar.py --mostrar                # jueces contra etiquetas humanas
-python3 -m unittest discover -s suite/pruebas      # 43 pruebas
+cd shortcuts_agent_evals
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --salida "$dir"   # v1 contra v2, 12 casos × 10 intentos
+  python3 suite/calibrar.py --mostrar          # jueces contra etiquetas humanas
+  python3 -m unittest discover -s suite/pruebas   # 48 pruebas
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+**El informe de referencia.** `resultados/informe.md` es el de la semilla 2026 con `--versiones v1 v2 v2.1`, 12 casos × 10 intentos. Sin `--salida`, `ejecutar.py` escribe en `resultados/` y lo reemplaza por el de esa corrida, aunque sea parcial (por ejemplo, 2 casos con semilla 42). Por eso cada ejemplo crea su propia carpeta privada con `dir=$(mktemp -d "$HOME/evals.XXXXXXXX")`, no sigue si no pudo crearla y pasa `--salida "$dir"` a cada corrida que escribe. Los pasos que siguen usando `$dir` van en la misma terminal y comprueban antes que la carpeta exista. Git no protege lo que no está en un commit: si tenías cambios sin guardar en `resultados/` y una corrida los sobrescribe, Git no puede recuperarlos. Para comparar con la versión del último commit sin tocar tus archivos, copiala en una carpeta nueva con `git show HEAD:resultados/informe.md > "$dir/referencia.md"`.
+
+Para comprobar que el informe de referencia se reproduce, en una carpeta nueva y sin tocar `resultados/`:
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  git show HEAD:resultados/informe.md > "$dir/referencia.md" &&
+    python3 suite/ejecutar.py --versiones v1 v2 v2.1 --salida "$dir" > /dev/null &&
+    cmp "$dir/referencia.md" "$dir/informe.md" &&
+    echo "Igual al informe de referencia."
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
 ```
 
 ## Qué decide la suite y qué no
@@ -48,16 +67,20 @@ Todo lo ficticio está rotulado: la tienda, las personas, los precios por token 
 
 ## Validar el formato
 
-Con una copia de la app en la carpeta hermana, en el mismo commit que usa `pathsto/atajos`:
+Desde la carpeta del repo, con una copia nueva de la app en una carpeta privada, en el mismo commit que usa `pathsto/atajos`. El bloque no reutiliza ni toca ninguna carpeta existente, como `../app`: cada paso corre solo si el anterior funcionó, y si falla cualquiera (crear la carpeta, clonar, fijar el commit, instalar o validar) el bloque termina con un estado distinto de cero sin correr los siguientes.
 
 ```sh
-git clone https://github.com/pathsto/app.git ../app
-git -C ../app checkout b8ac990f4106f25ac7a8d11e0c0bddaed6975a3e
-(cd ../app && npm ci --workspaces=false --omit=dev --ignore-scripts --no-audit --no-fund)
-node tools/validar.mjs ../app
+(
+  app=$(mktemp -d "$HOME/pathsto-app.XXXXXXXX") &&
+    git clone https://github.com/pathsto/app.git "$app" &&
+    git -C "$app" checkout b8ac990f4106f25ac7a8d11e0c0bddaed6975a3e &&
+    (cd "$app" && npm ci --workspaces=false --omit=dev --ignore-scripts --no-audit --no-fund) &&
+    node tools/validar.mjs "$app" &&
+    echo "Formato OK. La app quedó en $app"
+)
 ```
 
-El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos y una pregunta por cápsula) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs ../app` actualiza las huellas `original`.
+El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos y una pregunta por cápsula) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs <carpeta de la app>` actualiza las huellas `original`, con la carpeta que imprimió el bloque. Esa carpeta no se borra sola; cuando ya no la necesites, podés borrarla a mano.
 
 ## Antes de publicar
 

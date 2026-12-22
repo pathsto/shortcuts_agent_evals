@@ -1,6 +1,6 @@
 # Evaluar agentes · guía del curso
 
-**Borrador para Marcos.** Atajo de Paths To pensado para el repo `pathsto/shortcuts_agent_evals`. Tres horas en 12 bloques de 15 minutos, nivel principiante, primero los conceptos y después el código.
+**Borrador.** Atajo de Paths To pensado para el repo `pathsto/shortcuts_agent_evals`. Tres horas en 12 bloques de 15 minutos, nivel principiante, primero los conceptos y después el código.
 
 > ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
 
@@ -14,10 +14,16 @@ Esta guía se lee sola, sin abrir el resto del repo. Las cápsulas (`unidades/`)
 - **Qué es ficticio:** la tienda, las personas, los pedidos, los precios por token y las etiquetas humanas de la calibración. Lo que viene de fuentes reales está citado con enlace.
 
 ```sh
-cd evals-agentes                        # la carpeta de este curso
-python3 suite/ejecutar.py               # corre v1 contra v2: 12 casos × 10 intentos
-python3 -m unittest discover -s suite/pruebas
+cd shortcuts_agent_evals   # la carpeta del repo, después de clonarlo
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --salida "$dir"   # corre v1 contra v2: 12 casos × 10 intentos
+  python3 -m unittest discover -s suite/pruebas
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
 ```
+
+Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu carpeta personal; si no se puede crear, el ejemplo no sigue. Sin `--salida`, `ejecutar.py` escribe en `resultados/` y reemplaza el informe de referencia (`resultados/informe.md`, semilla 2026, v1, v2 y v2.1). Git no recupera cambios que no estaban en un commit: si una corrida pisa algo que no habías guardado, se pierde. Las [prácticas](practicas.md) muestran cómo comparar con la versión del último commit sin tocar tus archivos.
 
 ## Mapa del curso
 
@@ -339,7 +345,12 @@ En C11 los números solos no alcanzan. Que los intervalos de cada versión se su
 **Caso ficticio.** La tienda tiene publicada la v1. El equipo propone la v2: maneja varios pedidos, da el código de seguimiento y cuesta menos.
 
 ```sh
-python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida mi-informe
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"
+  echo "Informe en $dir/informe.md"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
 ```
 
 | Medida | v1 | v2 |

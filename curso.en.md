@@ -1,6 +1,6 @@
 # Evaluating agents · course guide
 
-**Draft for Marcos.** A Paths To shortcut intended for the `pathsto/shortcuts_agent_evals` repository. Three hours in 12 blocks of 15 minutes, for beginners, concepts first and code second.
+**Draft.** A Paths To shortcut intended for the `pathsto/shortcuts_agent_evals` repository. Three hours in 12 blocks of 15 minutes, for beginners, concepts first and code second.
 
 > How do you know whether an agent did what it says, and whether a new version is ready to release?
 
@@ -16,10 +16,16 @@ The suite’s code, case data and agent messages are in Spanish (the shop is fic
 - **What’s fictional:** the shop, the people, the orders, the per-token prices and the human labels used for calibration. Anything drawn from real sources is cited with a link.
 
 ```sh
-cd evals-agentes                        # this course's folder
-python3 suite/ejecutar.py               # runs v1 against v2: 12 cases × 10 trials
-python3 -m unittest discover -s suite/pruebas
+cd shortcuts_agent_evals   # the repository folder, once cloned
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --salida "$dir"   # runs v1 against v2: 12 cases × 10 trials
+  python3 -m unittest discover -s suite/pruebas
+else
+  echo "Could not create the private folder; stop here." >&2
+fi
 ```
+
+Every run writes to its own private folder, created with `mktemp -d` in your home folder; if it can’t be created, the example stops. Without `--salida`, `ejecutar.py` writes to `resultados/` and replaces the reference report (`resultados/informe.md`, seed 2026, v1, v2 and v2.1). Git can’t recover changes that weren’t in a commit: if a run overwrites something you hadn’t committed, it’s gone. The [practice guide](practicas.en.md) shows how to compare with the last committed version without touching your files.
 
 ## Course map
 
@@ -343,7 +349,12 @@ On C11 the numbers alone aren’t enough. Each version’s intervals overlapping
 **Fictional case.** The shop is running v1. The team proposes v2: it handles several orders, gives the tracking code and costs less.
 
 ```sh
-python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida my-report
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"
+  echo "Report in $dir/informe.md"
+else
+  echo "Could not create the private folder; stop here." >&2
+fi
 ```
 
 | Measure | v1 | v2 |

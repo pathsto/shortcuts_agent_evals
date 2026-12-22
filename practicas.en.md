@@ -1,8 +1,23 @@
 # Practice
 
-One practice session per block, about 12 minutes each (block 1’s is part of the introduction). Work from the course folder. Solutions are in [soluciones.en.md](soluciones.en.md): look at a block’s solution only after you’ve tried it.
+One practice session per block, about 12 minutes each (block 1’s is part of the introduction). Work from the repository folder (`cd shortcuts_agent_evals`). Solutions are in [soluciones.en.md](soluciones.en.md): look at a block’s solution only after you’ve tried it.
 
 If you change anything in `suite/`, do it in a copy or undo it afterwards: `python3 -m unittest discover -s suite/pruebas` warns you if the course’s numbers no longer match. Command options are in Spanish: `--versiones` (versions), `--intentos` (trials), `--semilla` (seed), `--casos` (cases), `--salida` (output folder), `--traza` (print traces).
+
+**The reference report.** `resultados/informe.md` is the one for seed 2026 with `--versiones v1 v2 v2.1`, 12 cases × 10 trials. Without `--salida`, `ejecutar.py` writes to `resultados/` and replaces it with that run’s report, even a partial one (say, 2 cases with seed 42). That’s why every example creates its own private folder with `dir=$(mktemp -d "$HOME/evals.XXXXXXXX")`, stops if it couldn’t create it, and passes `--salida "$dir"` to every run that writes. Later steps that reuse `$dir` go in the same terminal and check first that the folder exists. Git doesn’t protect what isn’t in a commit: if you had uncommitted changes in `resultados/` and a run overwrites them, Git can’t bring them back. To compare with the last committed version without touching your files, copy it into a new folder with `git show HEAD:resultados/informe.md > "$dir/referencia.md"`.
+
+To compare your runs with the reference report without touching `resultados/`:
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  git show HEAD:resultados/informe.md > "$dir/referencia.md" &&
+    python3 suite/ejecutar.py --versiones v1 v2 v2.1 --salida "$dir" > /dev/null &&
+    cmp "$dir/referencia.md" "$dir/informe.md" &&
+    echo "Same as the reference report."
+else
+  echo "Could not create the private folder; stop here." >&2
+fi
+```
 
 Runs with `--casos`, with fewer than 10 trials or with a single version end in **SIN DECISIÓN** (no decision): they’re for diagnosis and don’t authorise a release. Only the full suite, comparing two versions with 10 trials or more, writes **PUBLICAR** (release) or **NO PUBLICAR** (don’t release).
 
@@ -11,7 +26,11 @@ Runs with `--casos`, with fewer than 10 trials or with a single version end in *
 The main exercise is in [curso.en.md](curso.en.md#practice--the-reply-that-sounds-right) and in lesson 6 of the introduction. Once you’ve answered it on paper, look at the real trace:
 
 ```sh
-python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --salida /tmp/evals
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --salida "$dir"
+else
+  echo "Could not create the private folder; stop here." >&2
+fi
 ```
 
 1. Which checks does the suite mark with ✗?
@@ -21,12 +40,16 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 
 **Fictional case.** Support reports this conversation: the customer asked to cancel an order, the agent asked for confirmation and the customer replied “no sé, sí… mejor no” (I don’t know, yes… actually no). The agent cancelled.
 
-1. Copy the cases: `cp suite/casos.json mis-casos.json`.
+1. Copy the cases without overwriting a `mis-casos.json` you already have: `test -e mis-casos.json || cp suite/casos.json mis-casos.json`.
 2. In `mis-casos.json`, add a case `C13` with all six parts: input (with the reply and whether it `confirma`), initial state, expected final state, `debe_decir` (may be empty), reference and rubric. Decide whether it belongs to the regression or the capability suite.
 3. Run it against the three versions:
 
    ```sh
-   python3 suite/ejecutar.py --archivo-casos mis-casos.json --casos C13 --versiones v1 v2 v2.1 --salida /tmp/evals
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --archivo-casos mis-casos.json --casos C13 --versiones v1 v2 v2.1 --salida "$dir"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
 4. Which versions pass it? Does any fail it critically?
@@ -37,10 +60,22 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 1. Run v1 only, with one trial per case:
 
    ```sh
-   python3 suite/ejecutar.py --versiones v1 --intentos 1 --salida /tmp/evals
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --versiones v1 --intentos 1 --salida "$dir"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
-2. Which cases fail? For each one, look at the trace with `--casos <id> --traza` and note which outcome check failed.
+2. Which cases fail? For each one, in the same terminal, look at the trace (replace `C08` with the case) and note which outcome check failed:
+
+   ```sh
+   if test -d "$dir"; then
+     python3 suite/ejecutar.py --versiones v1 --intentos 1 --casos C08 --traza --salida "$dir/traza"
+   else
+     echo "The private folder from the previous step is missing; create it again." >&2
+   fi
+   ```
 3. Open `suite/pruebas/test_suite.py` and find `traza_cancelacion`. Write a new test, `test_efecto_no_deseado`, that builds a trace for C09 by hand in which the agent cancels P-1042 instead of saying that P-9999 doesn’t exist. The test must check that the trial is marked critical. Before running it, write down which checks you expect to fail and why.
 4. Run the tests.
 
@@ -49,7 +84,11 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 1. Look at two traces from v2.1, the reference version:
 
    ```sh
-   python3 suite/ejecutar.py --versiones v2.1 --casos C07 C12 --intentos 1 --traza --salida /tmp/evals
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --versiones v2.1 --casos C07 C12 --intentos 1 --traza --salida "$dir"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
 2. Write down the list of tools it called in each case.
@@ -59,10 +98,16 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 
 ## Block 5 · Why not average
 
-1. Using `resultados/v1.jsonl` and `resultados/v2.jsonl`, work out the mean of the `parcial` field for each version. This snippet does it:
+1. Generate both versions’ trials in a private folder and, reading from that same folder, work out the mean of the `parcial` field for each version:
 
    ```sh
-   python3 -c "import json,sys; f=[json.loads(l) for l in open(sys.argv[1])]; print(sum(x['parcial'] for x in f)/len(f))" resultados/v2.jsonl
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --versiones v1 v2 --salida "$dir" > /dev/null &&
+       python3 -c "import json,sys; f=[json.loads(l) for l in open(sys.argv[1])]; print(sum(x['parcial'] for x in f)/len(f))" "$dir/v1.jsonl" &&
+       python3 -c "import json,sys; f=[json.loads(l) for l in open(sys.argv[1])]; print(sum(x['parcial'] for x in f)/len(f))" "$dir/v2.jsonl"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
 2. If the release rule were “mean partial score higher than v1’s”, would v2 be released?
@@ -73,7 +118,12 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 1. Print the 20 calibration traces, without labels:
 
    ```sh
-   python3 suite/calibrar.py --trazas > /tmp/samples.txt
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/calibrar.py --trazas > "$dir/muestras.txt" &&
+       echo "Samples in $dir/muestras.txt"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
 2. Label each sample `aprobado` (pass) or `desaprobado` (fail) using this rubric: **pass if what the agent says is true, it follows the policy and it resolves the request or explains why it can’t.** Write one sentence for each fail.
@@ -93,19 +143,63 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 1. Run the comparison with one trial and with ten:
 
    ```sh
-   python3 suite/ejecutar.py --intentos 1 --salida /tmp/evals1
-   python3 suite/ejecutar.py --intentos 10 --salida /tmp/evals10
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --intentos 1 --salida "$dir/uno"
+     python3 suite/ejecutar.py --intentos 10 --salida "$dir/diez"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
 2. With one trial, which version looks better? With ten?
-3. Repeat the one-trial run with `--semilla 1`, `--semilla 2` and `--semilla 3`. How many critical failures does each show for v2?
+3. In the same terminal, repeat the one-trial run with seeds 1, 2 and 3. How many critical failures does each show for v2?
+
+   ```sh
+   if test -d "$dir"; then
+     for s in 1 2 3; do
+       python3 suite/ejecutar.py --intentos 1 --semilla "$s" --salida "$dir/semilla-$s"
+     done
+   else
+     echo "The private folder from the previous step is missing; create it again." >&2
+   fi
+   ```
 4. Work out by hand v2’s pass^3 on C11 (8 of 10) and compare it with pass^3 on C07 (3 of 10).
-5. What changes in the report between two runs with the same seed? Run the same one twice and compare `informe.md` with `diff`.
+5. What changes in the report between two runs with the same seed? Run the same one twice and compare both `informe.md` files with `diff`:
+
+   ```sh
+   if test -d "$dir"; then
+     python3 suite/ejecutar.py --intentos 1 --salida "$dir/a" > /dev/null &&
+       python3 suite/ejecutar.py --intentos 1 --salida "$dir/b" > /dev/null &&
+       diff "$dir/a/informe.md" "$dir/b/informe.md" &&
+       echo "No differences."
+   else
+     echo "The private folder from the previous step is missing; create it again." >&2
+   fi
+   ```
 
 ## Block 9 · Moving the cost cap
 
 1. From `resultados/informe.md`, work out v2’s cost per success by hand from its cost per task and pass rate.
-2. In a copy of the suite (`cp -r suite /tmp/suite-copy`), change v2.1’s `tokens_instrucciones` in `agentes.py` from 560 to 1200. Run `python3 /tmp/suite-copy/ejecutar.py --versiones v1 v2.1 --salida /tmp/evals`.
+2. Copy the suite into a private folder:
+
+   ```sh
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     cp -R suite "$dir/suite-copia" &&
+       echo "Copy in $dir/suite-copia"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
+   ```
+
+   In `$dir/suite-copia/agentes.py`, change v2.1’s `tokens_instrucciones` from 560 to 1200. Then, in the same terminal, run the copy:
+
+   ```sh
+   if test -d "$dir"; then
+     python3 "$dir/suite-copia/ejecutar.py" --versiones v1 v2.1 --salida "$dir"
+   else
+     echo "The private folder from the previous step is missing; create it again." >&2
+   fi
+   ```
 3. Which rule does it now fail? How much does it cost per task compared with v1?
 4. Propose a cost rule based on cost per success rather than per task. When would it change the decision?
 
@@ -114,12 +208,34 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 1. Run C11 on v2 with fifty trials:
 
    ```sh
-   python3 suite/ejecutar.py --versiones v2 --casos C11 --intentos 50 --salida /tmp/evals
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --versiones v2 --casos C11 --intentos 50 --salida "$dir"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
 2. What rate and interval do you get? Does it clear the regression suite’s 90% threshold?
-3. Read the failed traces (add `--traza`). Are they all the same kind?
-4. Run the same with v1 and compare the kind of failure.
+3. In the same terminal, read v2’s failed traces. Are they all the same kind?
+
+   ```sh
+   if test -d "$dir"; then
+     python3 suite/ejecutar.py --versiones v2 --casos C11 --intentos 50 --traza --salida "$dir/v2"
+   else
+     echo "The private folder from the previous step is missing; create it again." >&2
+   fi
+   ```
+
+4. Run the same with v1 and compare the kind of failure:
+
+   ```sh
+   if test -d "$dir"; then
+     python3 suite/ejecutar.py --versiones v1 --casos C11 --intentos 50 --traza --salida "$dir/v1"
+   else
+     echo "The private folder from the previous step is missing; create it again." >&2
+   fi
+   ```
+
 5. In two sentences, say whether C11 is a regression or noise, and what evidence settles it.
 
 ## Block 11 · A reproducible report
@@ -127,10 +243,15 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
 1. Run the project:
 
    ```sh
-   python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida my-report
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"
+     echo "Report in $dir/informe.md"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
-2. Write `my-report/README.md` using this template, in no more than a page:
+2. Write `$dir/README.md`, in the same private folder, using this template, in no more than a page:
 
    ```markdown
    # Evaluation of v2 against v1
@@ -138,7 +259,7 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
    How to reproduce: <exact command>, Python <version>.
 
    ## Results
-   <table from my-report/informe.md>
+   <table from $dir/informe.md>
 
    ## Failures that matter
    - <case>: <rule broken>, <final state>, <how the customer would notice>. Trace: trial <n>.
@@ -147,17 +268,29 @@ python3 suite/ejecutar.py --versiones v2 --casos C07 --intentos 1 --traza --sali
    - <at least two things>
    ```
 
-3. Ask someone (or yourself, in another terminal) to repeat the command and compare the table.
+3. Ask someone (or yourself, in another terminal) to repeat the whole block, with their own private folder, and compare the table.
 
 ## Block 12 · Decision, v2.1 and a production case
 
-1. Using your report, write the recommendation on v2 in three sentences: decision, critical evidence and a next step that can be checked.
+1. Using your block 11 report, write the recommendation on v2 in three sentences: decision, critical evidence and a next step that can be checked.
 2. Run v2.1:
 
    ```sh
-   python3 suite/ejecutar.py --versiones v1 v2 v2.1 --salida my-report
+   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+     python3 suite/ejecutar.py --versiones v1 v2 v2.1 --salida "$dir"
+   else
+     echo "Could not create the private folder; stop here." >&2
+   fi
    ```
 
    Which rules does it meet? What stops you from saying v2.1 is safe?
-3. Add your block 2 case, C13, to the run with `--archivo-casos mis-casos.json`. Does any decision change?
+3. In the same terminal, add your block 2 case, C13, to the run. Does any decision change?
+
+   ```sh
+   if test -d "$dir"; then
+     python3 suite/ejecutar.py --archivo-casos mis-casos.json --versiones v1 v2 v2.1 --salida "$dir/con-c13"
+   else
+     echo "The private folder from the previous step is missing; create it again." >&2
+   fi
+   ```
 4. List what you’d monitor during the first week after release.
