@@ -1,8 +1,10 @@
-# Evaluating agents · course guide
+# Agent Evals · course guide
 
 **Draft.** A Paths To shortcut intended for the `pathsto/shortcuts_agent_evals` repository. Twelve blocks for beginners, concepts first and code second.
 
 > How do you know whether an agent did what it says, and whether a new version is ready to release?
+
+Agent evals are tests that compare what an agent said with what it did and with the state it left behind.
 
 This guide stands on its own; you don’t need the rest of the repository to follow it. The lessons in `unidades/` cover the same material as short cards for the app. Practice is in [practicas.en.md](practicas.en.md) and solutions are in [soluciones.en.md](soluciones.en.md), kept separate so you try first.
 

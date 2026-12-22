@@ -1,6 +1,6 @@
 {
   "id": "evals-agentes",
-  "titulo": "Evaluar agentes",
+  "titulo": "Agent Evals",
   "version": "0.1.0",
   "descripcion": "¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?",
   "repo": "pathsto/shortcuts_agent_evals",
