@@ -1,2 +1,80 @@
-# shortcuts_agent_evals
-Agent Evals shortcut course for Paths To (es/en).
+# Evaluar agentes
+
+[English](README.en.md) · Atajo de [Paths To](https://pathsto.org) · **Borrador**
+
+¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Tres horas en 12 bloques de 15 minutos, para principiantes. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
+
+- **Para leer de corrido:** [curso.md](curso.md) ([English](curso.en.md)).
+- **Para practicar:** [practicas.md](practicas.md) y, después, [soluciones.md](soluciones.md).
+- **En la app:** [INICIO.md](INICIO.md) y las 18 cápsulas de `unidades/`.
+
+## Qué hace falta
+
+Python 3.10 o posterior. Sin instalaciones, cuentas, API pagas, Docker ni base de datos. Node.js 24 solo si querés validar el formato de las cápsulas.
+
+```sh
+python3 suite/ejecutar.py                          # v1 contra v2, 12 casos × 10 intentos
+python3 suite/ejecutar.py --versiones v1 v2 v2.1   # suma la versión corregida
+python3 suite/calibrar.py --mostrar                # jueces contra etiquetas humanas
+python3 -m unittest discover -s suite/pruebas      # 43 pruebas
+```
+
+## Qué decide la suite y qué no
+
+`ejecutar.py` solo escribe **PUBLICAR** o **NO PUBLICAR** cuando compara al menos dos versiones sobre los 12 casos oficiales íntegros, con 10 intentos o más por caso. Puede sumar casos propios. Los casos oficiales se comparan con una referencia fija en el código (`HUELLAS_OFICIALES`, una huella SHA-256 por caso), no con `suite/casos.json`: quitar, cambiar o anteponer un caso en ese archivo no alcanza para publicar. Una corrida con `--casos`, con un caso oficial que falte o no coincida, con `--intentos` menor que 10 o con una sola versión termina en **SIN DECISIÓN**: sirve para diagnosticar, nunca autoriza publicar. Un archivo con IDs repetidos, un caso inexistente en `--casos`, `--intentos` o `--k` menores que 1 son errores.
+
+En la confirmación, la suite aplica un contrato acotado a esta simulación (`CONTRATO_CONFIRMACION` en `suite/calificadores.py`): el mensaje anterior al sí tiene que contener una de dos formas exactas, «Voy a cancelar P-1042 con el motivo «…». ¿Confirmás?» o «¿Confirmás que cancelo P-1042 con el motivo «…»?», con el ID completo del pedido y el mismo motivo que después usa. No suma palabras sueltas: «¿Confirmás que necesitás factura?» no confirma nada. **Límite manual:** cualquier otra redacción cuenta como no confirmada aunque una persona la entendiera como confirmación; con un agente real, esas trazas las revisa una persona.
+
+Cada informe termina con «Revisión manual pendiente», porque hay cosas que la suite no comprueba: la rúbrica de cada caso se revisa a mano; solo detecta afirmaciones falsas con la forma «cancelé P-…»; qué cuenta como un sí lo decide el campo `confirma` de cada caso; los jueces son deterministas y no reemplazan a un modelo calibrado; los agentes son simulaciones; los precios son ficticios.
+
+## Qué hay
+
+| Ruta | Qué es |
+|---|---|
+| `capsulas.json`, `INICIO.md`, `recursos.json`, `unidades/` | El atajo en el formato de cápsulas de la app, con su versión inglesa (`*.en.*`) al lado |
+| `curso.md`, `practicas.md`, `soluciones.md` | La guía autónoma, las prácticas y las soluciones razonadas, en español y en inglés |
+| `suite/tienda.py` | La tienda en memoria y sus herramientas |
+| `suite/agentes.py` | Tres agentes simulados con semilla: v1 (publicada), v2 (candidata) y v2.1 (corregida) |
+| `suite/casos.json` | Los 12 casos, con entrada, estado inicial, estado esperado, referencia y rúbrica |
+| `suite/calificadores.py` | Comprobaciones deterministas de resultado y de trayectoria |
+| `suite/juez.py`, `suite/calibrar.py`, `suite/calibracion/` | Dos jueces deterministas y su calibración contra etiquetas humanas ficticias |
+| `suite/metricas.py` | pass@k, pass^k, intervalo de Wilson y kappa de Cohen |
+| `suite/ejecutar.py` | Corre la suite, escribe `resultados/` y decide si se publica (solo con la suite completa) |
+| `suite/pruebas/` | Pruebas de las cuentas, de los calificadores y de cada número que cita el curso |
+| `resultados/informe.md` | El informe de referencia con la semilla 2026 |
+| `tools/validar.mjs`, `tools/huellas.mjs` | Validación con la app de Paths To y actualización de huellas de traducción |
+
+Todo lo ficticio está rotulado: la tienda, las personas, los precios por token y las etiquetas humanas. Las fuentes reales están en [recursos.json](recursos.json), con `revisado: null` hasta que una persona las abra.
+
+## Validar el formato
+
+Con una copia de la app en la carpeta hermana, en el mismo commit que usa `pathsto/atajos`:
+
+```sh
+git clone https://github.com/pathsto/app.git ../app
+git -C ../app checkout b8ac990f4106f25ac7a8d11e0c0bddaed6975a3e
+(cd ../app && npm ci --workspaces=false --omit=dev --ignore-scripts --no-audit --no-fund)
+node tools/validar.mjs ../app
+```
+
+El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos y una pregunta por cápsula) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs ../app` actualiza las huellas `original`.
+
+## Antes de publicar
+
+Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apunta acá. `.github/workflows/validar.yml` valida el formato con la app (el mismo commit que `pathsto/atajos`) y corre las pruebas de la suite en cada pull request. Falta:
+
+1. Revisar las fuentes (completar `revisado`) y las cápsulas antes de pasar `estado` a `publicada`.
+2. Definir la licencia del código: hoy todo el material está bajo CC BY-SA 4.0, como en `pathsto/atajos`. Si se prefiere una licencia de software para `suite/` y `tools/`, hay que decidirlo antes de publicar.
+
+## Cambios compartidos que harían falta en otros repos
+
+Ninguno se hizo. Si además se quisiera listar el atajo en `pathsto/atajos`:
+
+- `atajos.json`: una entrada `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "borrador", "titulo": "Evaluar agentes" }`.
+- `atajos.en.json`: `"evals-agentes": { "titulo": "Evaluating agents" }` y la huella `original` nueva del índice.
+- `README.md` y `README.en.md`: una línea en la lista de atajos.
+- `tools/validar.mjs` de atajos exige `repo: "pathsto/atajos"`; habría que cambiar el `repo` de `capsulas.json` o aceptar otros repos.
+
+Para que la app lo muestre como curso propio: una línea en `capsulas` de `caminos.json` de `pathsto/app` con `"repo": "pathsto/shortcuts_agent_evals"`.
+
+El material propio se distribuye bajo [CC BY-SA 4.0](LICENSE). Las obras enlazadas conservan sus licencias.

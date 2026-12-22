@@ -1,0 +1,140 @@
+{
+  "id": "evals-agentes",
+  "titulo": "Evaluar agentes",
+  "version": "0.1.0",
+  "descripcion": "¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?",
+  "repo": "pathsto/shortcuts_agent_evals",
+  "idiomas": [
+    "es",
+    "en"
+  ],
+  "licencia": "CC-BY-SA-4.0",
+  "repaso": [
+    1,
+    3,
+    7,
+    21
+  ],
+  "unidades": [
+    {
+      "id": "introduccion",
+      "numero": 1,
+      "titulo": "Bloque 1 · Introducción en 15 minutos",
+      "icono": "lupa",
+      "color": "azul",
+      "capsulas": [
+        {
+          "numero": 1,
+          "titulo": "¿Qué mide una eval de agente?",
+          "carpeta": "01-que-mide"
+        },
+        {
+          "numero": 2,
+          "titulo": "Un caso completo en la tienda",
+          "carpeta": "02-un-caso"
+        },
+        {
+          "numero": 3,
+          "titulo": "Cinco casos, criterios y rúbrica",
+          "carpeta": "03-cinco-casos"
+        },
+        {
+          "numero": 4,
+          "titulo": "Resultado, trayectoria y fallas críticas",
+          "carpeta": "04-resultado-trayectoria"
+        },
+        {
+          "numero": 5,
+          "titulo": "Repetir y comparar versiones, con números",
+          "carpeta": "05-repetir"
+        },
+        {
+          "numero": 6,
+          "titulo": "Práctica · La respuesta que suena bien",
+          "carpeta": "06-convincente",
+          "tipo": "integracion"
+        }
+      ]
+    },
+    {
+      "id": "suite",
+      "numero": 2,
+      "titulo": "Bloques 2 a 7 · Construir la suite",
+      "icono": "flechas",
+      "color": "verde",
+      "capsulas": [
+        {
+          "numero": 1,
+          "titulo": "De cinco a doce casos",
+          "carpeta": "01-dataset"
+        },
+        {
+          "numero": 2,
+          "titulo": "Calificar los efectos con código",
+          "carpeta": "02-efectos"
+        },
+        {
+          "numero": 3,
+          "titulo": "Leer la traza sin volverla rígida",
+          "carpeta": "03-trayectoria"
+        },
+        {
+          "numero": 4,
+          "titulo": "Fallas críticas y puntaje",
+          "carpeta": "04-criticas"
+        },
+        {
+          "numero": 5,
+          "titulo": "Cuándo usar un juez",
+          "carpeta": "05-jueces"
+        },
+        {
+          "numero": 6,
+          "titulo": "Integración · Calibrar el juez con personas",
+          "carpeta": "06-calibrar",
+          "tipo": "integracion"
+        }
+      ]
+    },
+    {
+      "id": "decidir",
+      "numero": 3,
+      "titulo": "Bloques 8 a 12 · Medir y decidir",
+      "icono": "balanza",
+      "color": "coral",
+      "capsulas": [
+        {
+          "numero": 1,
+          "titulo": "pass@k y pass^k con diez intentos",
+          "carpeta": "01-pass-k"
+        },
+        {
+          "numero": 2,
+          "titulo": "Cuántos intentos, y por qué aislados",
+          "carpeta": "02-intentos"
+        },
+        {
+          "numero": 3,
+          "titulo": "Costo y tiempo por éxito",
+          "carpeta": "03-costos"
+        },
+        {
+          "numero": 4,
+          "titulo": "¿Regresión o ruido?",
+          "carpeta": "04-regresiones"
+        },
+        {
+          "numero": 5,
+          "titulo": "Proyecto · Ejecutar la v1 y la v2",
+          "carpeta": "05-proyecto"
+        },
+        {
+          "numero": 6,
+          "titulo": "Proyecto · Decidir si se publica",
+          "carpeta": "06-decision",
+          "tipo": "integracion"
+        }
+      ]
+    }
+  ]
+}

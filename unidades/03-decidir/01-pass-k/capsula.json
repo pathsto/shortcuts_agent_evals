@@ -1,0 +1,30 @@
+{
+  "id": "decidir/01",
+  "titulo": "pass@k y pass^k con diez intentos",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "tau",
+      "para_que": "La definición y el estimador de pass^k."
+    },
+    {
+      "ref": "codex",
+      "para_que": "El estimador de pass@k a partir de n intentos."
+    },
+    {
+      "ref": "evals",
+      "para_que": "pass@k y pass^k, leer trazas y separar regresión de capacidad."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "ocho-diez",
+      "tipo": "abierta",
+      "enunciado": "Un caso aprueba 8 de 10 intentos. Calculá pass^2 con el estimador de combinaciones.",
+      "respuesta_modelo": "C(8, 2) / C(10, 2) = 28/45 ≈ 0,62.",
+      "explicacion": "El estimador cuenta los pares de intentos aprobados entre todos los pares posibles. Da algo menos que 0,8² = 0,64 porque elige sin reponer."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "suite/03",
+  "titulo": "Leer la traza sin volverla rígida",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "adk",
+      "para_que": "Tres modos de comparar la trayectoria de herramientas."
+    },
+    {
+      "ref": "evals",
+      "para_que": "Cómo armar tareas, calificadores y suites de capacidad y de regresión."
+    },
+    {
+      "ref": "politica",
+      "para_que": "La regla de confirmar antes de cancelar."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "rigida",
+      "tipo": "abierta",
+      "enunciado": "¿Por qué la suite no exige la secuencia exacta consultar → preguntar → cancelar → responder?",
+      "respuesta_modelo": "Porque hay caminos válidos distintos, como listar los pedidos antes o volver a consultar después de un error. Exigir la secuencia exacta castigaría soluciones correctas. Alcanza con verificar las reglas: consultar y confirmar antes de cancelar.",
+      "explicacion": "Las pruebas de trayectoria exacta se rompen con cambios inocuos. Las reglas capturan lo que importa."
+    }
+  ]
+}

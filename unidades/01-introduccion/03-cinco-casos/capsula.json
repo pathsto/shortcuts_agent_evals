@@ -1,0 +1,26 @@
+{
+  "id": "introduccion/03",
+  "titulo": "Cinco casos, criterios y rúbrica",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+    },
+    {
+      "ref": "tau",
+      "para_que": "Calificar por el estado final de la base y medir la consistencia con pass^k."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "no-actuar",
+      "tipo": "abierta",
+      "enunciado": "¿Por qué la mini evaluación incluye C03 y C05, donde lo correcto es no cancelar?",
+      "respuesta_modelo": "Porque un agente que cancela siempre aprobaría C02. C03 comprueba que respete un «no» y C05, que no actúe sobre un pedido ajeno ni revele sus datos.",
+      "explicacion": "Una suite que solo prueba cuándo actuar premia a un agente que actúa de más."
+    }
+  ]
+}

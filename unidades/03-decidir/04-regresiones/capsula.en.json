@@ -1,0 +1,22 @@
+{
+  "original": "d3048f15ecbb",
+  "titulo": "Regression or noise?",
+  "fuentes": {
+    "evals": {
+      "para_que": "pass@k and pass^k, reading transcripts and separating regression from capability."
+    },
+    "wilson": {
+      "para_que": "The interval for a proportion with few trials."
+    },
+    "fisher-scipy": {
+      "para_que": "Fisher’s exact test for comparing two pass rates."
+    }
+  },
+  "preguntas": {
+    "entorno": {
+      "enunciado": "v2 drops from 10/10 to 9/10 on a case. The failed trace shows that the shop tool didn’t respond because of a problem in the test environment, and the agent reported it correctly. Is it a regression?",
+      "respuesta_modelo": "Not by the agent: it’s environment noise. I’d log it, fix the environment and run again. If the agent had handled that failure badly, that would be its problem.",
+      "explicacion": "Environment failures contaminate the measurement. The trace shows whose mistake it was."
+    }
+  }
+}

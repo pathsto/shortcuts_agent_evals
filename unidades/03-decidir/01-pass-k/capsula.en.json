@@ -1,0 +1,22 @@
+{
+  "original": "001ff0a5fcb4",
+  "titulo": "pass@k and pass^k from ten trials",
+  "fuentes": {
+    "tau": {
+      "para_que": "The definition and estimator of pass^k."
+    },
+    "codex": {
+      "para_que": "The pass@k estimator from n samples."
+    },
+    "evals": {
+      "para_que": "pass@k and pass^k, reading transcripts and separating regression from capability."
+    }
+  },
+  "preguntas": {
+    "ocho-diez": {
+      "enunciado": "A case passes 8 of 10 trials. Work out pass^2 with the combinations estimator.",
+      "respuesta_modelo": "C(8, 2) / C(10, 2) = 28/45 ≈ 0.62.",
+      "explicacion": "The estimator counts passing pairs of trials among all possible pairs. It comes out slightly below 0.8² = 0.64 because it samples without replacement."
+    }
+  }
+}

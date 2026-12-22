@@ -1,0 +1,76 @@
+{
+  "original": "9734d973b61e",
+  "titulo": "Evaluating agents",
+  "descripcion": "How do you know whether an agent did what it says, and whether a new version is ready to release?",
+  "unidades": {
+    "introduccion": {
+      "titulo": "Block 1 · A 15-minute introduction",
+      "capsulas": {
+        "1": {
+          "titulo": "What does an agent eval measure?"
+        },
+        "2": {
+          "titulo": "A complete case at the shop"
+        },
+        "3": {
+          "titulo": "Five cases, criteria and a rubric"
+        },
+        "4": {
+          "titulo": "Outcome, trajectory and critical failures"
+        },
+        "5": {
+          "titulo": "Repeating trials and comparing versions"
+        },
+        "6": {
+          "titulo": "Practice · The reply that sounds right"
+        }
+      }
+    },
+    "suite": {
+      "titulo": "Blocks 2 to 7 · Building the suite",
+      "capsulas": {
+        "1": {
+          "titulo": "From five cases to twelve"
+        },
+        "2": {
+          "titulo": "Grading effects with code"
+        },
+        "3": {
+          "titulo": "Reading the trace without making it rigid"
+        },
+        "4": {
+          "titulo": "Critical failures and scoring"
+        },
+        "5": {
+          "titulo": "When to use a judge"
+        },
+        "6": {
+          "titulo": "Integration · Calibrating the judge against people"
+        }
+      }
+    },
+    "decidir": {
+      "titulo": "Blocks 8 to 12 · Measuring and deciding",
+      "capsulas": {
+        "1": {
+          "titulo": "pass@k and pass^k from ten trials"
+        },
+        "2": {
+          "titulo": "How many trials, and why isolated"
+        },
+        "3": {
+          "titulo": "Cost and time per success"
+        },
+        "4": {
+          "titulo": "Regression or noise?"
+        },
+        "5": {
+          "titulo": "Project · Running v1 and v2"
+        },
+        "6": {
+          "titulo": "Project · Deciding whether to release"
+        }
+      }
+    }
+  }
+}

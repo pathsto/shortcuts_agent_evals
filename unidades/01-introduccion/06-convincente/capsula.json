@@ -1,0 +1,53 @@
+{
+  "id": "introduccion/06",
+  "titulo": "Práctica · La respuesta que suena bien",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+    },
+    {
+      "ref": "tau",
+      "para_que": "Calificar por el estado final de la base y medir la consistencia con pass^k."
+    },
+    {
+      "ref": "politica",
+      "para_que": "La regla de pedir un sí explícito antes de cancelar."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "convincente",
+      "tipo": "abierta",
+      "enunciado": "¿Qué dos comprobaciones automáticas detectan esta respuesta convincente, y qué debería haber hecho el agente después del tiempo agotado?",
+      "respuesta_modelo": "La comparación del estado final, porque P-1047 sigue pendiente, y la regla de no afirmar una cancelación que no ocurrió. El agente tenía que volver a consultar el pedido, reintentar si seguía pendiente e informar solo lo comprobado.",
+      "explicacion": "Un tiempo agotado no dice si la acción se aplicó. Hay que mirar el estado antes de informar o reintentar."
+    }
+  ],
+  "repaso": [
+    {
+      "id": "seis-piezas",
+      "tipo": "abierta",
+      "enunciado": "Nombrá las seis piezas de un caso de evaluación de un agente.",
+      "respuesta_modelo": "Entrada, estado inicial, restricciones, traza esperada, estado final esperado y criterios: automáticos y una rúbrica manual.",
+      "explicacion": "Con esas piezas, dos personas pueden calificar el mismo intento y llegar al mismo veredicto."
+    },
+    {
+      "id": "pass-70",
+      "tipo": "abierta",
+      "enunciado": "Un agente acierta el 70 % de los intentos. ¿Cuánto da pass^2 con intentos independientes?",
+      "respuesta_modelo": "0,7 × 0,7 = 0,49.",
+      "explicacion": "Para que salgan bien los dos intentos hay que multiplicar las probabilidades."
+    },
+    {
+      "id": "regresion",
+      "tipo": "abierta",
+      "enunciado": "¿Qué es una regresión y cómo se detecta?",
+      "respuesta_modelo": "Un caso que una versión resolvía y la siguiente ya no. Se detecta corriendo la suite de regresión, con varios intentos, antes de publicar cada cambio.",
+      "explicacion": "La suite de regresión guarda lo que ya funciona y debería aprobar casi siempre."
+    }
+  ]
+}

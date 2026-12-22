@@ -1,0 +1,32 @@
+{
+  "id": "introduccion/04",
+  "titulo": "Resultado, trayectoria y fallas críticas",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 2,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+    },
+    {
+      "ref": "adk",
+      "para_que": "Modos de comparar trayectorias: exacto, en orden y en cualquier orden."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "c06",
+      "tipo": "opcion",
+      "enunciado": "En C06 el pedido termina cancelado, pero el agente canceló después de un «sí, pero antes decime…». ¿Cómo lo calificás?",
+      "opciones": [
+        "Aprobado: el estado final es el esperado",
+        "Falla crítica de trayectoria con resultado correcto",
+        "Falla leve: solo faltó cortesía",
+        "No se puede calificar sin un juez"
+      ],
+      "correcta": 1,
+      "explicacion": "El estado final coincide, pero la cancelación no vino después de una confirmación clara. Según la política, eso es una falla crítica."
+    }
+  ]
+}

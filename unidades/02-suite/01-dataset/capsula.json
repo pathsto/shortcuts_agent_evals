@@ -1,0 +1,26 @@
+{
+  "id": "suite/01",
+  "titulo": "De cinco a doce casos",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Cómo armar tareas, calificadores y suites de capacidad y de regresión."
+    },
+    {
+      "ref": "tau2",
+      "para_que": "Las tareas de un benchmark también se corrigen después de publicarlo."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "cero",
+      "tipo": "abierta",
+      "enunciado": "Un caso falla en todos los intentos de todas las versiones. ¿Qué revisás primero?",
+      "respuesta_modelo": "El caso mismo: si la consigna es ambigua, si un criterio exige algo que la entrada no pide o si la solución de referencia lo aprueba. Un 0 % constante suele indicar un caso roto.",
+      "explicacion": "La guía de Anthropic advierte que un 0 % en muchos intentos suele señalar una tarea mal definida, no un agente incapaz."
+    }
+  ]
+}

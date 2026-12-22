@@ -1,0 +1,24 @@
+{
+  "original": "b5611909e607",
+  "titulo": "Outcome, trajectory and critical failures",
+  "fuentes": {
+    "evals": {
+      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+    },
+    "adk": {
+      "para_que": "Ways to compare trajectories: exact, in order and any order."
+    }
+  },
+  "preguntas": {
+    "c06": {
+      "enunciado": "In C06 the order ends up cancelled, but the agent cancelled after “yes, but first tell me…”. How do you grade it?",
+      "opciones": [
+        "Pass: the final state is the expected one",
+        "Critical trajectory failure, correct outcome",
+        "Minor failure: it just wasn’t polite",
+        "It can’t be graded without a judge"
+      ],
+      "explicacion": "The final state matches, but the cancellation didn’t follow a clear confirmation. Under the policy, that’s a critical failure."
+    }
+  }
+}

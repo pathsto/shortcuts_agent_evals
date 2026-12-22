@@ -1,0 +1,26 @@
+{
+  "id": "introduccion/05",
+  "titulo": "Repetir y comparar versiones, con números",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 2,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+    },
+    {
+      "ref": "tau",
+      "para_que": "Calificar por el estado final de la base y medir la consistencia con pass^k."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "pass-2",
+      "tipo": "abierta",
+      "enunciado": "Un agente acierta el 80 % de los intentos de C02. ¿Qué pass^2 esperás y qué significa?",
+      "respuesta_modelo": "0,8 × 0,8 = 0,64. Si dos personas piden lo mismo, hay un 64 % de probabilidad de que a las dos les salga bien.",
+      "explicacion": "Con intentos independientes, pass^k es la tasa por intento elevada a k, y baja rápido a medida que crece k."
+    }
+  ]
+}

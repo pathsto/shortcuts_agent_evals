@@ -1,0 +1,27 @@
+{
+  "original": "36c2297202fc",
+  "titulo": "A complete case at the shop",
+  "fuentes": {
+    "evals": {
+      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+    },
+    "politica": {
+      "para_que": "The rule of getting an explicit yes before cancelling."
+    },
+    "tau": {
+      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+    }
+  },
+  "preguntas": {
+    "pieza": {
+      "enunciado": "In C02, which part lets you catch an agent that cancelled without asking for confirmation, even though the order ends up cancelled?",
+      "opciones": [
+        "The order’s expected final state",
+        "The trace, checked against the confirm rule",
+        "The input the customer types",
+        "The rubric about the message’s tone"
+      ],
+      "explicacion": "The final state would match. Only the trace shows that the cancel call didn’t follow a yes."
+    }
+  }
+}

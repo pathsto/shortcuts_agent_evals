@@ -1,0 +1,57 @@
+{
+  "original": "bf9306778709",
+  "recursos": {
+    "evals": {
+      "titulo": "Demystifying evals for AI agents (2026)",
+      "por_que": "Defines task, trial, grader, transcript and outcome; compares pass@k with pass^k and separates capability from regression evals."
+    },
+    "agentes": {
+      "titulo": "Building effective agents (2024)",
+      "por_que": "What sets an agent that uses tools over several steps apart from a fixed workflow."
+    },
+    "tau": {
+      "titulo": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (2024)",
+      "por_que": "Grades by comparing the final database state with the goal state and proposes pass^k to measure consistency."
+    },
+    "politica": {
+      "titulo": "τ-bench · Retail domain policy (wiki.md)",
+      "por_que": "The real rule behind our case: list the action and get an explicit yes before cancelling."
+    },
+    "tau2": {
+      "titulo": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment (2025)",
+      "por_que": "The successor to τ-bench, with corrected tasks; the original repository is no longer updated."
+    },
+    "codex": {
+      "titulo": "Evaluating Large Language Models Trained on Code (2021)",
+      "por_que": "The pass@k estimator from n trials with c successes."
+    },
+    "jueces": {
+      "titulo": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023)",
+      "por_que": "Biases of a model used as a judge and how to measure its agreement with people."
+    },
+    "adk": {
+      "titulo": "Agent Development Kit · Evaluation criteria",
+      "por_que": "Three ways to compare a tool trajectory: exact, in order or in any order."
+    },
+    "inspect": {
+      "titulo": "Inspect · Scoring metrics and reducing epochs",
+      "por_que": "How to repeat each sample several times (epochs) and reduce the trials to one score."
+    },
+    "kappa": {
+      "titulo": "A Coefficient of Agreement for Nominal Scales (1960)",
+      "por_que": "Kappa: how much agreement there is beyond what chance alone would give."
+    },
+    "wilson": {
+      "titulo": "Probable Inference, the Law of Succession, and Statistical Inference (1927)",
+      "por_que": "The interval the suite uses for a success rate with few trials."
+    },
+    "fisher": {
+      "titulo": "On the Interpretation of χ² from Contingency Tables, and the Calculation of P (1922)",
+      "por_que": "Fisher’s paper on contingency tables, the basis of the exact test that compares two pass rates."
+    },
+    "fisher-scipy": {
+      "titulo": "SciPy · scipy.stats.fisher_exact",
+      "por_que": "Defines the two-sided p-value the suite uses: the sum of the hypergeometric probabilities of the tables no more likely than the observed one, with a worked example."
+    }
+  }
+}

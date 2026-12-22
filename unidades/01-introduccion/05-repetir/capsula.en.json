@@ -1,0 +1,19 @@
+{
+  "original": "6da7bb0d6a46",
+  "titulo": "Repeating trials and comparing versions",
+  "fuentes": {
+    "evals": {
+      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+    },
+    "tau": {
+      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+    }
+  },
+  "preguntas": {
+    "pass-2": {
+      "enunciado": "An agent succeeds on 80% of trials for C02. What pass^2 would you expect, and what does it mean?",
+      "respuesta_modelo": "0.8 × 0.8 = 0.64. If two customers ask for the same thing, there’s a 64% chance that it works for both.",
+      "explicacion": "With independent trials, pass^k is the per-trial rate raised to the power k, and it drops quickly as k grows."
+    }
+  }
+}

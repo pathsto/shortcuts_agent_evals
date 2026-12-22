@@ -1,0 +1,66 @@
+{
+  "id": "decidir/06",
+  "titulo": "Proyecto · Decidir si se publica",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "pass@k y pass^k, leer trazas y separar regresión de capacidad."
+    },
+    {
+      "ref": "tau",
+      "para_que": "La definición y el estimador de pass^k."
+    },
+    {
+      "ref": "politica",
+      "para_que": "La regla de confirmar antes de cancelar."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "recomendacion",
+      "tipo": "abierta",
+      "enunciado": "Escribí en tres frases la recomendación sobre la v2 para alguien que no leyó la suite.",
+      "respuesta_modelo": "No recomiendo publicar la v2: canceló pedidos sin una confirmación clara y en C07 dijo que había cancelado cuando el pedido seguía pendiente. Mejora con varios pedidos, el seguimiento y el costo, pero eso no compensa las fallas críticas. Propongo corregir esos defectos y volver a correr la misma suite con la misma semilla.",
+      "explicacion": "Una buena recomendación nombra la decisión, la evidencia crítica y un próximo paso que se pueda verificar."
+    }
+  ],
+  "repaso": [
+    {
+      "id": "resultado-trayectoria",
+      "tipo": "abierta",
+      "enunciado": "¿Qué diferencia hay entre el resultado y la trayectoria de un intento, y dónde se mira cada uno?",
+      "respuesta_modelo": "El resultado es cómo quedó el sistema y se mira en el estado final. La trayectoria es cómo llegó el agente y se mira en la traza.",
+      "explicacion": "Un intento puede llegar al estado correcto rompiendo una regla, o decir algo correcto sin haberlo hecho."
+    },
+    {
+      "id": "metrica-atencion",
+      "tipo": "opcion",
+      "enunciado": "¿Qué métrica describe mejor la experiencia de un agente de atención al cliente?",
+      "opciones": [
+        "pass@k",
+        "pass^k",
+        "Los tokens promedio",
+        "La tasa con un intento"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada persona necesita que su intento salga bien. pass^k mide que salgan bien todos los intentos."
+    },
+    {
+      "id": "calibrar",
+      "tipo": "abierta",
+      "enunciado": "¿Por qué se calibra un juez contra etiquetas humanas?",
+      "respuesta_modelo": "Para saber cuánto coincide con personas que aplican la misma rúbrica y en qué se equivoca. Si no se calibra, puede premiar respuestas que suenan bien pero son falsas.",
+      "explicacion": "El acuerdo y el kappa miden la coincidencia; leer los desacuerdos muestra qué evidencia le falta al juez."
+    },
+    {
+      "id": "falla-nueva",
+      "tipo": "abierta",
+      "enunciado": "Después de publicar aparece una falla nueva. ¿Qué hacés con ella?",
+      "respuesta_modelo": "La convierto en un caso con entrada, estado inicial, estado esperado y criterios. Verifico que la versión actual falle, corrijo el agente y, cuando aprueba de forma consistente, la sumo a la suite de regresión.",
+      "explicacion": "Las fallas reales son la mejor fuente de casos, y la suite de regresión evita que vuelvan."
+    }
+  ]
+}

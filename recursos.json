@@ -1,0 +1,147 @@
+{
+  "recursos": [
+    {
+      "id": "evals",
+      "titulo": "Demystifying evals for AI agents (2026)",
+      "autor": "Anthropic",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "Define tarea, intento, calificador, traza y resultado; compara pass@k con pass^k y separa evals de capacidad y de regresión."
+    },
+    {
+      "id": "agentes",
+      "titulo": "Building effective agents (2024)",
+      "autor": "Anthropic",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "Qué distingue a un agente que usa herramientas en varios pasos de un flujo fijo."
+    },
+    {
+      "id": "tau",
+      "titulo": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (2024)",
+      "autor": "Shunyu Yao, Noah Shinn, Pedram Razavi y Karthik Narasimhan",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "Califica comparando el estado final de la base con el estado esperado y propone pass^k para medir consistencia."
+    },
+    {
+      "id": "politica",
+      "titulo": "τ-bench · Política del dominio retail (wiki.md)",
+      "autor": "Sierra Research",
+      "url": "https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md",
+      "licencia": "MIT",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "La regla real que inspira el caso: listar la acción y pedir un sí explícito antes de cancelar."
+    },
+    {
+      "id": "tau2",
+      "titulo": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment (2025)",
+      "autor": "Victor Barres, Honghua Dong, Soham Ray, Xujie Si y Karthik Narasimhan",
+      "url": "https://arxiv.org/abs/2506.07982",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "La versión que sigue a τ-bench, con tareas corregidas; el repositorio original ya no se actualiza."
+    },
+    {
+      "id": "codex",
+      "titulo": "Evaluating Large Language Models Trained on Code (2021)",
+      "autor": "Mark Chen y otros, OpenAI",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "El estimador de pass@k a partir de n intentos con c aciertos."
+    },
+    {
+      "id": "jueces",
+      "titulo": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023)",
+      "autor": "Lianmin Zheng y otros",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "Sesgos de un modelo usado como juez y cómo medir su acuerdo con personas."
+    },
+    {
+      "id": "adk",
+      "titulo": "Agent Development Kit · Evaluation criteria",
+      "autor": "Google",
+      "url": "https://google.github.io/adk-docs/evaluate/criteria/",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "Tres formas de comparar la trayectoria de herramientas: exacta, en orden o en cualquier orden."
+    },
+    {
+      "id": "inspect",
+      "titulo": "Inspect · Scoring metrics and reducing epochs",
+      "autor": "UK AI Security Institute",
+      "url": "https://inspect.aisi.org.uk/metrics.html",
+      "licencia": "MIT",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "Cómo repetir cada caso varias veces (epochs) y resumir los intentos."
+    },
+    {
+      "id": "kappa",
+      "titulo": "A Coefficient of Agreement for Nominal Scales (1960)",
+      "autor": "Jacob Cohen",
+      "url": "https://doi.org/10.1177/001316446002000104",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "El kappa: cuánto acuerdo hay más allá del que daría el azar."
+    },
+    {
+      "id": "wilson",
+      "titulo": "Probable Inference, the Law of Succession, and Statistical Inference (1927)",
+      "autor": "Edwin B. Wilson",
+      "url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "El intervalo que usa la suite para una tasa de aciertos con pocos intentos."
+    },
+    {
+      "id": "fisher",
+      "titulo": "On the Interpretation of χ² from Contingency Tables, and the Calculation of P (1922)",
+      "autor": "R. A. Fisher",
+      "url": "https://doi.org/10.2307/2340521",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "El artículo de Fisher sobre tablas de contingencia en el que se basa la prueba exacta que compara dos tasas de aprobación."
+    },
+    {
+      "id": "fisher-scipy",
+      "titulo": "SciPy · scipy.stats.fisher_exact",
+      "autor": "Comunidad SciPy",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "tipo": "documento",
+      "revisado": null,
+      "por_que": "Define el valor p bilateral que usa la suite: la suma de las probabilidades hipergeométricas de las tablas con probabilidad menor o igual que la observada, con un ejemplo resuelto."
+    }
+  ]
+}

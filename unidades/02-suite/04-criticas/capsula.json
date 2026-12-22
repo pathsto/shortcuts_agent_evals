@@ -1,0 +1,22 @@
+{
+  "id": "suite/04",
+  "titulo": "Fallas críticas y puntaje",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Cómo armar tareas, calificadores y suites de capacidad y de regresión."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "a-o-b",
+      "tipo": "abierta",
+      "enunciado": "La versión A aprueba el 95 % de los intentos con dos fallas críticas. La B, el 88 % sin ninguna. ¿Cuál publicarías y por qué?",
+      "respuesta_modelo": "La B, si además cumple con la suite de regresión. Las dos fallas críticas de A son daños que el promedio no compensa, y hay que corregirlas antes de publicar.",
+      "explicacion": "La regla sobre fallas críticas se acuerda antes de mirar los números y funciona como un veto."
+    }
+  ]
+}

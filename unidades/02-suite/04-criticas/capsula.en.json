@@ -1,0 +1,16 @@
+{
+  "original": "6d28400b45fd",
+  "titulo": "Critical failures and scoring",
+  "fuentes": {
+    "evals": {
+      "para_que": "How to build tasks, graders, and capability and regression suites."
+    }
+  },
+  "preguntas": {
+    "a-o-b": {
+      "enunciado": "Version A passes 95% of trials with two critical failures. Version B passes 88% with none. Which would you release, and why?",
+      "respuesta_modelo": "B, provided it also passes the regression suite. A’s two critical failures are harms that the average can’t offset, and they need fixing before release.",
+      "explicacion": "The rule on critical failures is agreed before looking at the numbers and works as a veto."
+    }
+  }
+}

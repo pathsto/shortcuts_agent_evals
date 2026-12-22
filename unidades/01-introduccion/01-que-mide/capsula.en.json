@@ -1,0 +1,19 @@
+{
+  "original": "d7136f82c224",
+  "titulo": "What does an agent eval measure?",
+  "fuentes": {
+    "evals": {
+      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+    },
+    "agentes": {
+      "para_que": "What makes an agent that uses tools over several steps different."
+    }
+  },
+  "preguntas": {
+    "estado": {
+      "enunciado": "What would you check to know whether the agent really cancelled the order?",
+      "respuesta_modelo": "The order’s final state in the shop’s system. If it’s still pending, the message is false however convincing it sounds. The trace shows whether there was a cancel call and what it returned.",
+      "explicacion": "The outcome is the state of the system when the trial ends, not what the agent says about itself."
+    }
+  }
+}

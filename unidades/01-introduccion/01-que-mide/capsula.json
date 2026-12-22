@@ -1,0 +1,26 @@
+{
+  "id": "introduccion/01",
+  "titulo": "¿Qué mide una eval de agente?",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 2,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+    },
+    {
+      "ref": "agentes",
+      "para_que": "Qué hace distinto a un agente que usa herramientas en varios pasos."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "estado",
+      "tipo": "abierta",
+      "enunciado": "¿Qué mirarías para saber si el agente canceló el pedido de verdad?",
+      "respuesta_modelo": "El estado final del pedido en el sistema de la tienda. Si sigue pendiente, el mensaje es falso aunque suene convincente. La traza muestra si hubo una llamada a cancelar y qué devolvió.",
+      "explicacion": "El resultado es el estado del sistema al terminar el intento, no lo que el agente dice de sí mismo."
+    }
+  ]
+}

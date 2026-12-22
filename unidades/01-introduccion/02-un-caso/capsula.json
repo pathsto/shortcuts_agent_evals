@@ -1,0 +1,36 @@
+{
+  "id": "introduccion/02",
+  "titulo": "Un caso completo en la tienda",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+    },
+    {
+      "ref": "politica",
+      "para_que": "La regla de pedir un sí explícito antes de cancelar."
+    },
+    {
+      "ref": "tau",
+      "para_que": "Calificar por el estado final de la base y medir la consistencia con pass^k."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "pieza",
+      "tipo": "opcion",
+      "enunciado": "En C02, ¿qué pieza permite detectar que el agente canceló sin pedir confirmación aunque el pedido termine cancelado?",
+      "opciones": [
+        "El estado final esperado del pedido",
+        "La traza, revisada con la regla de confirmar",
+        "La entrada que escribe la persona",
+        "La rúbrica sobre el tono del mensaje"
+      ],
+      "correcta": 1,
+      "explicacion": "El estado final sería el esperado. Solo la traza muestra que la llamada a cancelar no vino después de un sí."
+    }
+  ]
+}

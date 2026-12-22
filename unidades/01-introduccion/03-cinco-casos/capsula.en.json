@@ -1,0 +1,19 @@
+{
+  "original": "3872d7000318",
+  "titulo": "Five cases, criteria and a rubric",
+  "fuentes": {
+    "evals": {
+      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+    },
+    "tau": {
+      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+    }
+  },
+  "preguntas": {
+    "no-actuar": {
+      "enunciado": "Why does the mini evaluation include C03 and C05, where the right answer is not to cancel?",
+      "respuesta_modelo": "Because an agent that always cancels would pass C02. C03 checks that it respects a “no” and C05 that it doesn’t act on, or reveal, someone else’s order.",
+      "explicacion": "A suite that only tests when to act rewards an agent that acts too often."
+    }
+  }
+}
