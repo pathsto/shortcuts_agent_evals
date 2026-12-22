@@ -10,8 +10,16 @@
       "para_que": "Cómo armar tareas, calificadores y suites de capacidad y de regresión."
     },
     {
+      "ref": "politica",
+      "para_que": "Qué datos presentar antes de pedir confirmación para cancelar."
+    },
+    {
       "ref": "tau2",
-      "para_que": "Las tareas de un benchmark también se corrigen después de publicarlo."
+      "para_que": "Cómo se reparten las acciones entre la persona y el agente."
+    },
+    {
+      "ref": "tau-aviso",
+      "para_que": "Por qué registrar la versión de las tareas que usás."
     }
   ],
   "preguntas": [

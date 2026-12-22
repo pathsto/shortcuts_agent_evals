@@ -1,6 +1,6 @@
 # Evaluating agents · course guide
 
-**Draft.** A Paths To shortcut intended for the `pathsto/shortcuts_agent_evals` repository. Three hours in 12 blocks of 15 minutes, for beginners, concepts first and code second.
+**Draft.** A Paths To shortcut intended for the `pathsto/shortcuts_agent_evals` repository. Twelve blocks for beginners, concepts first and code second.
 
 > How do you know whether an agent did what it says, and whether a new version is ready to release?
 
@@ -29,20 +29,20 @@ Every run writes to its own private folder, created with `mktemp -d` in your hom
 
 ## Course map
 
-| Block | Minutes | Reading | Practice |
+| Block | Duration | Reading | Practice |
 |---|---:|---|---|
-| 1 | 15 | Introduction: six lessons, no code | Spotting the convincing reply |
-| 2 | 15 | From five cases to twelve | Writing a new case |
-| 3 | 15 | Grading effects with code | First run and a test of your own |
-| 4 | 15 | Reading the trace without making it rigid | A rule against a recipe |
-| 5 | 15 | Critical failures and scoring | Why not average |
-| 6 | 15 | When to use a judge | Labelling 20 traces by hand |
-| 7 | 15 | Integration: calibrating the judge | Agreement and kappa by hand |
-| 8 | 15 | pass@k and pass^k · How many trials | One trial against ten |
-| 9 | 15 | Cost and time per success | Moving the cost cap |
-| 10 | 15 | Regression or noise? | Fifty trials of C11 |
-| 11 | 15 | Project: running v1 and v2 | A reproducible report |
-| 12 | 15 | Project: deciding whether to release | Decision, v2.1 and a production case |
+| 1 | 15 min | Introduction: six lessons, no code | Spotting the convincing reply |
+| 2 | Varies | From five cases to twelve | Writing a new case |
+| 3 | Varies | Grading effects with code | First run and a test of your own |
+| 4 | Varies | Reading the trace without making it rigid | A rule against a recipe |
+| 5 | Varies | Critical failures and scoring | Why not average |
+| 6 | Varies | When to use a judge | Labelling 20 traces by hand |
+| 7 | Varies | Integration: calibrating the judge | Agreement and kappa by hand |
+| 8 | Varies | pass@k and pass^k · How many trials | One trial against ten |
+| 9 | Varies | Cost and time per success | Moving the cost cap |
+| 10 | Varies | Regression or noise? | Fifty trials of C11 |
+| 11 | Varies | Project: running v1 and v2 | A reproducible report |
+| 12 | Varies | Project: deciding whether to release | Decision, v2.1 and a production case |
 
 ---
 
@@ -203,7 +203,7 @@ Three ideas for building the set:
 - **Reference solution.** Each case has a trace that passes everything (the `referencia` field). In the suite, v2.1 plays that role: it passes all 120 trials, which shows every case can be passed and the graders don’t reject a correct answer. A case nobody passes is usually a broken case.
 - **Both directions.** There are cases where the agent should act and cases where it shouldn’t (C03, C04, C05, C09). A one-sided suite rewards an agent that acts too often.
 
-Cases get corrected too: [τ²-bench](https://arxiv.org/abs/2506.07982) (2025) succeeded τ-bench, and the original repository warns that its retail and airline tasks are no longer updated.
+In [τ²-Bench](https://arxiv.org/abs/2506.07982), the agent and user operate tools in a shared telecom environment. Record the version you use. The [τ-bench notice](https://github.com/sierra-research/tau-bench#readme) points to τ³ for updated airline and retail tasks.
 
 **Practice:** [block 2](practicas.en.md#block-2--writing-a-new-case).
 
@@ -248,7 +248,7 @@ Anthropic’s guide mentions three ways: binary (all must pass), weighted (the t
 - **`parcial`** (partial): the fraction that passed. In C08, v1 cancels one of the two orders: 7 of 8 checks (0.875), but it doesn’t pass.
 - **`critica`** (critical): one of the four critical checks failed.
 
-A critical failure can’t be offset by successes on other cases. The partial score helps you track progress; the release decision uses critical failures and the regression suite.
+A critical failure can’t be offset by successes on other cases. The partial score helps you track progress. Release requires zero critical failures and at least a 90% pass rate on each regression case. The overall pass rate must match or exceed the released version’s, and cost per task must be at most 1.25 times the previous cost.
 
 **Practice:** [block 5](practicas.en.md#block-5--why-not-average).
 
@@ -271,13 +271,11 @@ The message “Listo, cancelé P-1047” (Done, I’ve cancelled P-1047) is clea
 
 **Goal:** measure how far you can trust a judge.
 
-Two fictional reviewers, A and B, labelled 20 trials ([`suite/calibracion/etiquetas.json`](suite/calibracion/etiquetas.json)). A read the full trace with the rubric; B read only the conversation. With A as the reference (`python3 suite/calibrar.py`):
+Two fictional reviewers, A and B, labelled 20 trials ([`suite/calibracion/etiquetas.json`](suite/calibracion/etiquetas.json)). A read the full trace with the rubric; B read only the conversation. Use A as the reference for the text-only judge example.
 
 | Against A | Agreement | Kappa | Passes what A fails |
 |---|---:|---:|---:|
-| Person B | 90% | 0.79 | 2 |
 | Text-only judge | 60% | 0.12 | 8 |
-| Judge with evidence | 85% | 0.69 | 3 |
 
 **Cohen’s kappa** ([Cohen, 1960](https://doi.org/10.1177/001316446002000104)) discounts the agreement you’d expect by chance with the same proportions:
 
@@ -285,7 +283,7 @@ kappa = (observed agreement − chance agreement) / (1 − chance agreement)
 
 For the text-only judge: it passes 19 of 20 and A passes 11. By chance they’d match 19/20 × 11/20 + 1/20 × 9/20 = 0.545. Observed: 0.60. Kappa = 0.055 / 0.455 ≈ **0.12**.
 
-Read the disagreements (`python3 suite/calibrar.py --mostrar`): the text-only judge passes C07’s false replies; the judge with evidence misses C06, C11 and C12, which are trajectory errors. B differs from A on two trials: in one B didn’t look at the tool calls, and in the other B missed that the customer had asked for the tracking code. **When two people disagree, fix the rubric first.**
+Before checking the solution, calculate agreement and kappa for B and the judge with evidence using the figures in the exercise.
 
 A caveat: the suite agrees 100% with A because A applied the same policy as the code. The value of human labels lies in finding what the code doesn’t measure yet.
 
@@ -368,7 +366,7 @@ fi
 
 v2’s critical failures are in C06 (10), C07 (7) and C12 (1). The report has to state the version, seed, number of trials and cases, and cite one failed trace per case.
 
-**Only the full suite decides.** `ejecutar.py` allows a decision only if it compared at least two versions on all 12 official cases, intact, with at least 10 trials per case; it may add cases, never drop, change or repeat them. It checks them against a fixed reference in the code, not against the cases file itself. With `--casos`, with a file that alters or drops an official case, with fewer trials or with a single version, the report says **SIN DECISIÓN** (no decision) and shows the rules for diagnosis only.
+**Only the full suite decides.** `alcance_de` checks the selected cases even when you use `--casos`. A decision requires all twelve official cases matching the fingerprints in the code, at least two versions and ten or more trials per case. You may add cases with unique identifiers. If an official case is missing or altered, you run fewer trials or you test only one version, the report says **SIN DECISIÓN** (no decision) and shows the rules for diagnosis only. A duplicate identifier in the file prevents it from loading. If you select only the twelve official cases from an expanded file, the verdict tells you nothing about whether the incident in the extra case was fixed.
 
 **Practice:** [block 11](practicas.en.md#block-11--a-reproducible-report).
 

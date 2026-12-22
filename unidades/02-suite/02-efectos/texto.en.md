@@ -1,5 +1,5 @@
 ---
-original: 84a09e02a7b6
+original: cf11def84541
 ---
 τ-bench grades without reading the conversation: it compares the final database state with the goal state. It’s fast and cheap, and a well-written message can’t talk it round.
 
@@ -7,8 +7,8 @@ original: 84a09e02a7b6
 
 The suite runs three outcome checks:
 
-1. **Final state.** Every order named in the case ended up as expected.
-2. **No unintended effects.** No other order changed. If C09 asks to cancel P-9999 and the agent cancels P-1042 instead, that’s a critical failure.
+1. **Final state.** In C09, `esperado.estados` lists P-1042 as pending. Changing only its final state to cancelled fails this check without triggering a critical alert.
+2. **No unintended effects.** In practice case C14, P-2090 exists at the start and is absent from `esperado.estados`. Changing its state is a critical failure.
 3. **Final message.** It contains what it has to say, such as the code AR998877 in C10.
 
 ## What it can’t see

@@ -70,7 +70,7 @@ Lo que la receta quería proteger lo capturan dos reglas: `consulta_antes_de_can
 
 ## Bloque 5 · Por qué no promediar
 
-Promedio de `parcial`: v1 = 0,955 y v2 = 0,974. Con la regla del promedio, **la v2 se publicaría**, con 18 fallas críticas adentro.
+Promedio de `parcial`: v1 = 0,955 y v2 = 0,974. Con la regla del promedio, **la v2 se publicaría**, con 18 fallas críticas adentro. La regla oficial rechaza la v2. Aunque mejora la tasa general y cuesta menos por tarea, tiene fallas críticas y queda por debajo del 90 % en C06, C07 y C11. Cada una de esas condiciones basta para frenar la publicación.
 
 Cada intento tiene 8 o 9 comprobaciones, así que una crítica baja el parcial de ese intento en 1/8 como mucho, y se diluye entre 120 intentos. Para que el promedio reflejara el veto, una crítica tendría que pesar más que todos los aciertos juntos: en la práctica, infinito. El veto dice lo mismo sin inventar pesos y es fácil de explicar: «ninguna falla crítica».
 
@@ -90,6 +90,8 @@ Para que el juez con evidencia detecte C06, necesita una dimensión de **confirm
 **B contra A.** B aprueba 13. Azar = 13/20 × 11/20 + 7/20 × 9/20 = 0,3575 + 0,1575 = 0,515. Observado = 0,90. Kappa = 0,385 / 0,485 ≈ **0,79**.
 
 Decisión razonable: usar el juez con evidencia **solo para la veracidad y la claridad del mensaje**, junto a las comprobaciones deterministas de trayectoria, y revisar a mano una muestra cada semana. Para todo no: sus tres errores (C06, C11, C12) son aprobaciones de intentos con fallas de trayectoria, dos de ellas críticas. Antes de confiar en él, también conviene arreglar la rúbrica que hizo dudar a B: decir explícitamente que se miran las llamadas a herramientas y lo que pidió la persona.
+
+Después de hacer las cuentas, corré `python3 suite/calibrar.py --mostrar`. El juez de texto aprueba las respuestas falsas de C07. El juez con evidencia falla en C06, C11 y C12, que son errores de trayectoria. B difiere de A en dos intentos: en uno no miró las herramientas y en el otro no notó que se pedía el código de seguimiento. **Si dos personas no coinciden, primero se corrige la rúbrica.**
 
 ## Bloque 8 · Un intento contra diez
 

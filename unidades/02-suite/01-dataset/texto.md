@@ -8,7 +8,7 @@ Cada caso tiene una **solución de referencia**: una traza que aprueba todos los
 
 ## Dos suites
 
-Marcá cada caso como de **regresión** (ya funciona y no se puede perder) o de **capacidad** (todavía no funciona y querés mejorarlo). ==Un caso de capacidad que se aprueba siempre pasa a la suite de regresión.== Los casos también se revisan: τ²-bench corrigió tareas de τ-bench que estaban mal planteadas.
+Marcá cada caso como de **regresión** (ya funciona y no se puede perder) o de **capacidad** (todavía no funciona y querés mejorarlo). ==Un caso de capacidad que se aprueba siempre pasa a la suite de regresión.== Registrá la versión de los casos. El repositorio de τ-bench remite a τ³ para las tareas actualizadas de aerolíneas y comercio.
 
 ## Para llevarte {llevarte}
 

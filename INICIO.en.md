@@ -1,13 +1,13 @@
 ---
-original: 21ec73437d38
+original: aa92f864d9e9
 ---
 # Evaluating agents
 
-**Draft** · Three hours in 12 blocks of 15 minutes. Eighteen 2–3 minute lessons and a project with a suite you run on your own computer.
+**Draft** · 12 blocks and a project with a suite you run on your own computer.
 
 How do you know whether an agent did what it says, and whether a new version is ready to release?
 
-Everything revolves around one fictional case: a shop agent that looks up orders and cancels only after confirmation. Block 1 is a 15-minute introduction with no code. From block 2 on, each block pairs a short lesson with a practice session using the suite (Python 3, nothing to install). Read the cards, answer from memory and then open the sample answer.
+Everything revolves around one fictional case: a shop agent that looks up orders and cancels only after confirmation. Block 1 is a 15-minute introduction with no code. From block 2 on, reading and practice times vary. Start on paper, compare your attempt with the solution and set aside a separate session for the optional lab in block 2. To run the suite you only need Python 3.10 or later.
 
 ## Block 1 · A 15-minute introduction
 

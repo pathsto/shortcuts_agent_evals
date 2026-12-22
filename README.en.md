@@ -2,7 +2,7 @@
 
 [Español](README.md) · A [Paths To](https://pathsto.org) shortcut · **Draft**
 
-How do you know whether an agent did what it says, and whether a new version is ready to release? Three hours in 12 blocks of 15 minutes, for beginners. Block 1 is a 15-minute introduction with no code. The rest builds and runs an evaluation suite on two simulated versions of a fictional shop agent that cancels orders only after confirmation, and ends with a justified release decision.
+How do you know whether an agent did what it says, and whether a new version is ready to release? There are 12 blocks for beginners. Practice time varies with the exercise and your experience. Block 1 is a 15-minute introduction with no code. The rest builds and runs an evaluation suite on two simulated versions of a fictional shop agent that cancels orders only after confirmation, and ends with a justified release decision.
 
 - **To read straight through:** [curso.en.md](curso.en.md) ([Spanish](curso.md)).
 - **To practise:** [practicas.en.md](practicas.en.md), then [soluciones.en.md](soluciones.en.md).
@@ -16,7 +16,7 @@ Python 3.10 or later. No installs, accounts, paid APIs, Docker or database. Node
 cd shortcuts_agent_evals
 if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
   python3 suite/ejecutar.py --salida "$dir"   # v1 against v2, 12 cases × 10 trials
-  python3 suite/calibrar.py --mostrar          # judges against human labels
+  python3 suite/calibrar.py --trazas           # unlabeled samples for practice
   python3 -m unittest discover -s suite/pruebas   # 48 tests
 else
   echo "Could not create the private folder; stop here." >&2
@@ -42,7 +42,7 @@ The suite’s code, data and agent messages are in Spanish; the English guide tr
 
 ## What the suite decides, and what it doesn’t
 
-`ejecutar.py` only writes **PUBLICAR** (release) or **NO PUBLICAR** (don’t release) when it compares at least two versions on all 12 official cases, intact, with at least 10 trials per case. You may add your own cases. The official cases are checked against a fixed reference in the code (`HUELLAS_OFICIALES`, one SHA-256 fingerprint per case), not against `suite/casos.json`: dropping, changing or prepending a case in that file isn’t enough to release. A run with `--casos`, with an official case missing or not matching, with `--intentos` below 10 or with a single version ends in **SIN DECISIÓN** (no decision): it’s for diagnosis and never authorises a release. A file with repeated IDs, an unknown case in `--casos`, or `--intentos` or `--k` below 1 are errors.
+`ejecutar.py` reports **PUBLICAR** (release) or **NO PUBLICAR** (do not release) when comparing at least two versions with ten or more trials per case and all twelve official cases intact. You may add cases with unique identifiers. The `alcance_de` function checks the selected cases against the fixed fingerprints in `HUELLAS_OFICIALES`. Using `--casos` still allows a decision if all twelve official cases remain and the other requirements are met. If any official case is missing or altered, there are one to nine trials per case, or only one version runs, the report says **SIN DECISIÓN** (no decision) and is for diagnosis only. Duplicate identifiers in the file, an unknown case in `--casos` or a value below one for `--intentos` or `--k` cause an error.
 
 For confirmation, the suite applies a contract scoped to this simulation (`CONTRATO_CONFIRMACION` in `suite/calificadores.py`): the message before the yes must contain one of two exact Spanish forms, “Voy a cancelar P-1042 con el motivo «…». ¿Confirmás?” or “¿Confirmás que cancelo P-1042 con el motivo «…»?”, with the full order ID and the same reason it then uses. It doesn’t add up loose words: “¿Confirmás que necesitás factura?” (“Do you confirm you need an invoice?”) confirms nothing. **Manual limit:** any other wording counts as unconfirmed even if a person would read it as a confirmation; with a real agent, a person reviews those traces.
 
@@ -69,24 +69,24 @@ Everything fictional is labelled: the shop, the people, the per-token prices and
 
 ## Validating the format
 
-From the repository folder, with a fresh copy of the app in a private folder, at the same commit `pathsto/atajos` uses. The block doesn’t reuse or touch any existing folder, such as `../app`: each step runs only if the previous one worked, and if any of them fails (creating the folder, cloning, pinning the commit, installing or validating) the block ends with a non-zero status without running the rest.
+From the repository folder, with a fresh copy of the app in a private folder, at the same commit this repository uses in CI. The block doesn’t reuse or touch any existing folder, such as `../app`: each step runs only if the previous one worked, and if any of them fails (creating the folder, cloning, pinning the commit, installing or validating) the block ends with a non-zero status without running the rest.
 
 ```sh
 (
   app=$(mktemp -d "$HOME/pathsto-app.XXXXXXXX") &&
     git clone https://github.com/pathsto/app.git "$app" &&
-    git -C "$app" checkout b8ac990f4106f25ac7a8d11e0c0bddaed6975a3e &&
+    git -C "$app" checkout a19d44c22afc0ba5a5301e432aeedab7cfd725ee &&
     (cd "$app" && npm ci --workspaces=false --omit=dev --ignore-scripts --no-audit --no-fund) &&
     node tools/validar.mjs "$app" &&
     echo "Format OK. The app is in $app"
 )
 ```
 
-The validator applies the shortcuts repo’s rules (complete Spanish and English, 2 or 3 minutes and one question per lesson) and also checks that the introduction adds up to 15 minutes. After reviewing both versions of a text, `node tools/huellas.mjs <app folder>` updates the `original` fingerprints, using the folder the block printed. That folder isn’t deleted automatically; remove it by hand when you no longer need it.
+The validator applies the shortcuts repo’s rules (complete Spanish and English, 2 or 3 minutes recorded for each short lesson and one question per lesson) and also checks that the introduction adds up to 15 minutes. After reviewing both versions of a text, `node tools/huellas.mjs <app folder>` updates the `original` fingerprints, using the folder the block printed. That folder isn’t deleted automatically; remove it by hand when you no longer need it.
 
 ## Before release
 
-This repository is `pathsto/shortcuts_agent_evals`, and the `repo` field in `capsulas.json` points here. `.github/workflows/validar.yml` validates the format with the app (the same commit as `pathsto/atajos`) and runs the suite’s tests on every pull request. Still to do:
+This repository is `pathsto/shortcuts_agent_evals`, and the `repo` field in `capsulas.json` points here. `.github/workflows/validar.yml` validates the format with the app, checks that validation catches three lesson errors and runs the suite’s tests on every pull request. Still to do:
 
 1. Review the sources (fill in `revisado`) and the lessons before setting `estado` to `publicada`.
 2. Decide on a code licence: everything is currently under CC BY-SA 4.0, as in `pathsto/atajos`. If a software licence is preferred for `suite/` and `tools/`, decide before release.

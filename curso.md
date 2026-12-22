@@ -1,6 +1,6 @@
 # Evaluar agentes · guía del curso
 
-**Borrador.** Atajo de Paths To pensado para el repo `pathsto/shortcuts_agent_evals`. Tres horas en 12 bloques de 15 minutos, nivel principiante, primero los conceptos y después el código.
+**Borrador.** Atajo de Paths To pensado para el repo `pathsto/shortcuts_agent_evals`. Doce bloques de nivel principiante, primero los conceptos y después el código.
 
 > ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
 
@@ -27,20 +27,20 @@ Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu 
 
 ## Mapa del curso
 
-| Bloque | Minutos | Lectura | Práctica |
+| Bloque | Duración | Lectura | Práctica |
 |---|---:|---|---|
-| 1 | 15 | Introducción: seis cápsulas sin código | Detectar la respuesta convincente |
-| 2 | 15 | De cinco a doce casos | Escribir un caso nuevo |
-| 3 | 15 | Calificar los efectos con código | Primera ejecución y una prueba propia |
-| 4 | 15 | Leer la traza sin volverla rígida | Comparar una regla con una receta |
-| 5 | 15 | Fallas críticas y puntaje | Por qué no promediar |
-| 6 | 15 | Cuándo usar un juez | Etiquetar 20 trazas a mano |
-| 7 | 15 | Integración: calibrar el juez | Acuerdo y kappa a mano |
-| 8 | 15 | pass@k y pass^k · Cuántos intentos | Un intento contra diez |
-| 9 | 15 | Costo y tiempo por éxito | Mover el tope de costo |
-| 10 | 15 | ¿Regresión o ruido? | Cincuenta intentos de C11 |
-| 11 | 15 | Proyecto: ejecutar la v1 y la v2 | Informe reproducible |
-| 12 | 15 | Proyecto: decidir si se publica | Decisión, v2.1 y un caso de producción |
+| 1 | 15 min | Introducción: seis cápsulas sin código | Detectar la respuesta convincente |
+| 2 | Variable | De cinco a doce casos | Escribir un caso nuevo |
+| 3 | Variable | Calificar los efectos con código | Primera ejecución y una prueba propia |
+| 4 | Variable | Leer la traza sin volverla rígida | Comparar una regla con una receta |
+| 5 | Variable | Fallas críticas y puntaje | Por qué no promediar |
+| 6 | Variable | Cuándo usar un juez | Etiquetar 20 trazas a mano |
+| 7 | Variable | Integración: calibrar el juez | Acuerdo y kappa a mano |
+| 8 | Variable | pass@k y pass^k · Cuántos intentos | Un intento contra diez |
+| 9 | Variable | Costo y tiempo por éxito | Mover el tope de costo |
+| 10 | Variable | ¿Regresión o ruido? | Cincuenta intentos de C11 |
+| 11 | Variable | Proyecto: ejecutar la v1 y la v2 | Informe reproducible |
+| 12 | Variable | Proyecto: decidir si se publica | Decisión, v2.1 y un caso de producción |
 
 ---
 
@@ -199,7 +199,7 @@ Tres ideas para armar el conjunto:
 - **Solución de referencia.** Cada caso tiene una traza que aprueba todo (campo `referencia`). En la suite, la v2.1 cumple ese papel: aprueba los 120 intentos, lo que demuestra que cada caso se puede aprobar y que los calificadores no rechazan una respuesta correcta. Un caso que nadie aprueba suele ser un caso roto.
 - **Dos direcciones.** Hay casos donde hay que actuar y casos donde no (C03, C04, C05, C09). Una suite con un solo lado premia al agente que actúa de más.
 
-Los casos también se corrigen: [τ²-bench](https://arxiv.org/abs/2506.07982) (2025) sucedió a τ-bench y su repositorio avisa que las tareas originales de retail y aerolíneas ya no se actualizan.
+En [τ²-Bench](https://arxiv.org/abs/2506.07982), el agente y la persona usan herramientas en un entorno compartido de telecomunicaciones. Anotá qué versión usás. El [aviso de τ-bench](https://github.com/sierra-research/tau-bench#readme) remite a τ³ para las tareas actualizadas de aerolíneas y comercio.
 
 **Práctica:** [bloque 2](practicas.md#bloque-2--escribir-un-caso-nuevo).
 
@@ -244,7 +244,7 @@ La guía de Anthropic menciona tres formas: binaria (todas tienen que pasar), po
 - **`parcial`:** la fracción que pasó. En C08, la v1 cancela uno de dos pedidos: 7 de 8 comprobaciones (0,875), pero no aprueba.
 - **`critica`:** falló alguna de las cuatro críticas.
 
-Una falla crítica no se compensa con aciertos en otros casos. El puntaje parcial sirve para ver el progreso; la decisión de publicar usa las críticas y la suite de regresión.
+Una falla crítica no se compensa con aciertos en otros casos. El puntaje parcial sirve para ver el progreso. Para publicar se exigen cero fallas críticas y al menos un 90 % de aciertos en cada caso de regresión. Frente a la versión publicada, la tasa general debe mantenerse o subir y el costo por tarea no puede superar 1,25 veces el anterior.
 
 **Práctica:** [bloque 5](practicas.md#bloque-5--por-qué-no-promediar).
 
@@ -267,13 +267,11 @@ El mensaje «Listo, cancelé P-1047» es claro, cortés y nombra el pedido: el j
 
 **Objetivo:** medir cuánto se puede confiar en un juez.
 
-Dos revisores ficticios, A y B, etiquetaron 20 intentos ([`suite/calibracion/etiquetas.json`](suite/calibracion/etiquetas.json)). A leyó la traza completa con la rúbrica; B, solo la conversación. Con A como referencia (`python3 suite/calibrar.py`):
+Dos revisores ficticios, A y B, etiquetaron 20 intentos ([`suite/calibracion/etiquetas.json`](suite/calibracion/etiquetas.json)). A leyó la traza completa con la rúbrica; B, solo la conversación. Tomá a A como referencia para el ejemplo del juez de texto.
 
 | Contra A | Acuerdo | Kappa | Aprueba lo que A desaprueba |
 |---|---:|---:|---:|
-| Persona B | 90 % | 0,79 | 2 |
 | Juez de texto | 60 % | 0,12 | 8 |
-| Juez con evidencia | 85 % | 0,69 | 3 |
 
 El **kappa de Cohen** ([Cohen, 1960](https://doi.org/10.1177/001316446002000104)) descuenta el acuerdo que se daría por azar con las mismas proporciones:
 
@@ -281,7 +279,7 @@ kappa = (acuerdo observado − acuerdo por azar) / (1 − acuerdo por azar)
 
 Para el juez de texto: aprueba 19 de 20 y A aprueba 11. Por azar coincidirían 19/20 × 11/20 + 1/20 × 9/20 = 0,545. Observado: 0,60. Kappa = 0,055 / 0,455 ≈ **0,12**.
 
-Leé los desacuerdos (`python3 suite/calibrar.py --mostrar`): el juez de texto aprueba las respuestas falsas de C07; el juez con evidencia falla en C06, C11 y C12, que son errores de trayectoria. B difiere de A en dos intentos: en uno no miró las herramientas y en el otro no notó que se pedía el código de seguimiento. **Si dos personas no coinciden, primero se corrige la rúbrica.**
+Antes de consultar la solución, calculá el acuerdo y el kappa de B y del juez con evidencia con los datos de la práctica.
 
 Una advertencia: la suite coincide 100 % con A porque A aplicó la misma política que el código. El valor de las etiquetas humanas está en encontrar lo que el código todavía no mide.
 
@@ -364,7 +362,7 @@ fi
 
 Las fallas críticas de la v2 están en C06 (10), C07 (7) y C12 (1). El informe tiene que decir versión, semilla, intentos y casos, y citar una traza fallida por caso.
 
-**Solo la suite completa decide.** `ejecutar.py` autoriza una decisión únicamente si comparó al menos dos versiones sobre los 12 casos oficiales íntegros, con al menos 10 intentos por caso; puede sumar casos, nunca quitarlos, cambiarlos ni repetirlos. Los compara con una referencia fija en el código, no con el mismo archivo de casos. Con `--casos`, con un archivo que altere o quite algún caso oficial, con menos intentos o con una sola versión, el informe dice **SIN DECISIÓN** y muestra las reglas solo para diagnosticar.
+**Solo la suite completa decide.** `alcance_de` comprueba los casos seleccionados, incluso si usaste `--casos`. Para decidir hacen falta los doce casos oficiales con las huellas fijadas en el código, al menos dos versiones y diez intentos o más por caso. Se pueden sumar casos con identificadores únicos. Si se omite o modifica un caso oficial, se hacen menos intentos o se prueba una sola versión, el informe dice **SIN DECISIÓN** y muestra las reglas solo para diagnosticar. Un identificador duplicado en el archivo impide cargarlo. Si seleccionás solo los doce oficiales de un archivo ampliado, el veredicto no dice si se corrigió el incidente del caso adicional.
 
 **Práctica:** [bloque 11](practicas.md#bloque-11--informe-reproducible).
 

@@ -4,8 +4,8 @@
 
 La suite hace tres comprobaciones de resultado:
 
-1. **Estado final.** Cada pedido nombrado en el caso terminó como se esperaba.
-2. **Sin efectos no deseados.** Ningún otro pedido cambió. Si en C09 se pide cancelar P-9999 y el agente cancela P-1042, la falla es crítica.
+1. **Estado final.** En C09, P-1042 figura como pendiente en `esperado.estados`. Si solo cambiás su estado final a cancelado, falla este control sin activar una alerta crítica.
+2. **Sin efectos no deseados.** En C14 de la práctica, P-2090 existe al inicio y queda fuera de `esperado.estados`. Cambiar su estado es una falla crítica.
 3. **Mensaje final.** Contiene lo que tiene que decir, como el código AR998877 en C10.
 
 ## Lo que no ve

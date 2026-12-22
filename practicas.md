@@ -1,6 +1,6 @@
 # Prácticas
 
-Una práctica por bloque, de unos 12 minutos (la del bloque 1 va dentro de la introducción). Trabajá desde la carpeta del repo (`cd shortcuts_agent_evals`). Las soluciones están en [soluciones.md](soluciones.md): mirá la del bloque recién después de intentarlo.
+Hay una práctica por bloque. La primera forma parte de la introducción y las demás tienen duración variable. Trabajá desde la carpeta del repo (`cd shortcuts_agent_evals`). Las soluciones están en [soluciones.md](soluciones.md): mirá la del bloque recién después de intentarlo.
 
 Si modificás algo de `suite/`, hacelo en una copia o volvé atrás al terminar: `python3 -m unittest discover -s suite/pruebas` te avisa si los números del curso dejaron de coincidir.
 
@@ -19,7 +19,7 @@ else
 fi
 ```
 
-Las corridas con `--casos`, con menos de 10 intentos o con una sola versión terminan en **SIN DECISIÓN**: sirven para diagnosticar y no autorizan publicar. Solo la suite completa, comparando dos versiones con 10 intentos o más, escribe **PUBLICAR** o **NO PUBLICAR**.
+Con `--casos C11` solo investigás ese caso. El informe indica **SIN DECISIÓN**. Con `--casos` y los doce identificadores oficiales podés obtener **PUBLICAR** o **NO PUBLICAR** si los doce casos están intactos, comparás al menos dos versiones y hacés diez intentos o más por caso. Podés sumar casos con identificadores únicos. Si falta o cambia un caso oficial, probás una sola versión o hacés entre uno y nueve intentos por caso, la corrida solo sirve para diagnosticar.
 
 ## Bloque 1 · La respuesta que suena bien
 
@@ -132,11 +132,10 @@ fi
 
 ## Bloque 7 · Acuerdo y kappa a mano
 
-1. Corré `python3 suite/calibrar.py --mostrar`.
-2. Con lápiz, calculá el kappa del juez con evidencia contra A. Pista: el juez desaprueba 6 de 20 y A desaprueba 9 de 20; coinciden en 17.
-3. Hacé la misma cuenta para B contra A (B desaprueba 7; coinciden en 18).
-4. Si tus etiquetas del bloque 6 difieren de A, calculá tu propio kappa contra A.
-5. ¿Qué decidirías: confiar en el juez con evidencia para la veracidad del mensaje, para todo, o para nada?
+1. Con lápiz, calculá el kappa del juez con evidencia contra A. Pista: el juez desaprueba 6 de 20 y A desaprueba 9 de 20; coinciden en 17.
+2. Hacé la misma cuenta para B contra A (B desaprueba 7; coinciden en 18).
+3. Si tus etiquetas del bloque 6 difieren de A, calculá tu propio kappa contra A.
+4. ¿Qué decidirías: confiar en el juez con evidencia para la veracidad del mensaje, para todo, o para nada?
 
 ## Bloque 8 · Un intento contra diez
 

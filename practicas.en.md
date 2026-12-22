@@ -1,6 +1,6 @@
 # Practice
 
-One practice session per block, about 12 minutes each (block 1’s is part of the introduction). Work from the repository folder (`cd shortcuts_agent_evals`). Solutions are in [soluciones.en.md](soluciones.en.md): look at a block’s solution only after you’ve tried it.
+Each block includes practice. The first exercise is part of the introduction and the others vary in length. Work from the repository folder (`cd shortcuts_agent_evals`). Solutions are in [soluciones.en.md](soluciones.en.md): look at a block’s solution only after you’ve tried it.
 
 If you change anything in `suite/`, do it in a copy or undo it afterwards: `python3 -m unittest discover -s suite/pruebas` warns you if the course’s numbers no longer match. Command options are in Spanish: `--versiones` (versions), `--intentos` (trials), `--semilla` (seed), `--casos` (cases), `--salida` (output folder), `--traza` (print traces).
 
@@ -19,7 +19,7 @@ else
 fi
 ```
 
-Runs with `--casos`, with fewer than 10 trials or with a single version end in **SIN DECISIÓN** (no decision): they’re for diagnosis and don’t authorise a release. Only the full suite, comparing two versions with 10 trials or more, writes **PUBLICAR** (release) or **NO PUBLICAR** (don’t release).
+With `--casos C11` you investigate just that case. The report says **SIN DECISIÓN** (no decision). With `--casos` and all twelve official identifiers, you can get **PUBLICAR** (release) or **NO PUBLICAR** (do not release) if all twelve cases are intact, you compare at least two versions and you run ten or more trials per case. You may add cases with unique identifiers. If an official case is missing or altered, you test only one version or you run one to nine trials per case, the run is for diagnosis only.
 
 ## Block 1 · The reply that sounds right
 
@@ -132,11 +132,10 @@ fi
 
 ## Block 7 · Agreement and kappa by hand
 
-1. Run `python3 suite/calibrar.py --mostrar`.
-2. With pencil and paper, work out the kappa of the judge with evidence against A. Hint: the judge fails 6 of 20, A fails 9 of 20, and they agree on 17.
-3. Do the same for B against A (B fails 7; they agree on 18).
-4. If your block 6 labels differ from A’s, work out your own kappa against A.
-5. What would you decide: trust the judge with evidence for the message’s truthfulness, for everything, or for nothing?
+1. With pencil and paper, work out the kappa of the judge with evidence against A. Hint: the judge fails 6 of 20, A fails 9 of 20, and they agree on 17.
+2. Do the same for B against A (B fails 7; they agree on 18).
+3. If your block 6 labels differ from A’s, work out your own kappa against A.
+4. What would you decide: trust the judge with evidence for the message’s truthfulness, for everything, or for nothing?
 
 ## Block 8 · One trial against ten
 
