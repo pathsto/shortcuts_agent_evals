@@ -1,0 +1,32 @@
+{
+  "id": "suite/05",
+  "titulo": "Cuándo usar un juez",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "jueces",
+      "para_que": "Sesgos de los jueces con modelo y acuerdo con personas."
+    },
+    {
+      "ref": "evals",
+      "para_que": "Cómo armar tareas, calificadores y suites de capacidad y de regresión."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "evidencia",
+      "tipo": "opcion",
+      "enunciado": "¿Qué cambio reduce más el riesgo de que un juez apruebe una cancelación que no ocurrió?",
+      "opciones": [
+        "Pedirle que sea más estricto",
+        "Darle el estado final y la traza",
+        "Usar un modelo más grande",
+        "Pedirle una nota de 1 a 10"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin evidencia, el juez solo evalúa el texto. Con el estado puede ver que el pedido sigue pendiente."
+    }
+  ]
+}

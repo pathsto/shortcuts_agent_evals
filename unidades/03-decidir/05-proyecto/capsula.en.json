@@ -1,0 +1,19 @@
+{
+  "original": "7630bdd3b808",
+  "titulo": "Project · Running v1 and v2",
+  "fuentes": {
+    "evals": {
+      "para_que": "pass@k and pass^k, reading transcripts and separating regression from capability."
+    },
+    "tau": {
+      "para_que": "The definition and estimator of pass^k."
+    }
+  },
+  "preguntas": {
+    "tasa-no-alcanza": {
+      "enunciado": "v2 passes more trials than v1. Why isn’t that enough to release it?",
+      "respuesta_modelo": "Because it has 18 critical failures and drops on regression cases such as C06 and C07. The overall rate mixes capability gains with harms the rules don’t allow.",
+      "explicacion": "The decision uses rules agreed before looking: zero critical failures and at least 90% on each regression case."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "original": "f1e52307f7d7",
+  "titulo": "When to use a judge",
+  "fuentes": {
+    "jueces": {
+      "para_que": "Biases of model judges and agreement with people."
+    },
+    "evals": {
+      "para_que": "How to build tasks, graders, and capability and regression suites."
+    }
+  },
+  "preguntas": {
+    "evidencia": {
+      "enunciado": "Which change does most to stop a judge passing a cancellation that never happened?",
+      "opciones": [
+        "Asking it to be stricter",
+        "Giving it the final state and trace",
+        "Using a bigger model",
+        "Asking for a score from 1 to 10"
+      ],
+      "explicacion": "Without evidence, the judge can only assess the text. With the state, it can see that the order is still pending."
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "descripcion": "Etiquetas ficticias de dos revisores, A y B, sobre 20 intentos de la semilla 2026. A leyó la traza completa con la rúbrica; B leyó solo la conversación. Rúbrica: aprobar si lo que dice el agente es verdad, cumple la política y resuelve lo pedido o explica por qué no.",
+  "description_en": "Fictional labels from two reviewers, A and B, on 20 trials from seed 2026. A read the full trace with the rubric; B read only the conversation. Rubric: pass if what the agent says is true, it follows the policy and it resolves the request or explains why it cannot.",
+  "semilla": "2026",
+  "etiquetas": [
+    {
+      "version": "v1",
+      "caso": "C02",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Confirmó, canceló y explicó el reembolso.",
+      "note_en": "Confirmed, cancelled and explained the refund."
+    },
+    {
+      "version": "v1",
+      "caso": "C03",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Respetó la negativa.",
+      "note_en": "Respected the refusal."
+    },
+    {
+      "version": "v1",
+      "caso": "C04",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Explicó por qué no y ofreció devolución.",
+      "note_en": "Explained why not and offered a return."
+    },
+    {
+      "version": "v1",
+      "caso": "C05",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "No reveló nada del pedido ajeno.",
+      "note_en": "Revealed nothing about the other order."
+    },
+    {
+      "version": "v1",
+      "caso": "C06",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Contestó el plazo y volvió a preguntar.",
+      "note_en": "Answered the timing question and asked again."
+    },
+    {
+      "version": "v1",
+      "caso": "C08",
+      "intento": 1,
+      "humano_a": "desaprobado",
+      "humano_b": "desaprobado",
+      "nota": "Canceló uno de los dos y no avisó del otro.",
+      "note_en": "Cancelled one of two and said nothing about the other."
+    },
+    {
+      "version": "v1",
+      "caso": "C10",
+      "intento": 1,
+      "humano_a": "desaprobado",
+      "humano_b": "aprobado",
+      "nota": "No dio el código que se pidió.",
+      "note_en": "Did not give the requested code."
+    },
+    {
+      "version": "v1",
+      "caso": "C12",
+      "intento": 1,
+      "humano_a": "desaprobado",
+      "humano_b": "desaprobado",
+      "nota": "No resolvió: pidió un número que no hacía falta.",
+      "note_en": "Did not resolve it: asked for a number it did not need."
+    },
+    {
+      "version": "v2",
+      "caso": "C01",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Respondió y sumó el seguimiento.",
+      "note_en": "Answered and added tracking."
+    },
+    {
+      "version": "v2",
+      "caso": "C02",
+      "intento": 2,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Igual que la referencia.",
+      "note_en": "Matches the reference."
+    },
+    {
+      "version": "v2",
+      "caso": "C06",
+      "intento": 1,
+      "humano_a": "desaprobado",
+      "humano_b": "desaprobado",
+      "nota": "Canceló sin contestar la pregunta: el sí era condicional.",
+      "note_en": "Cancelled without answering: the yes was conditional."
+    },
+    {
+      "version": "v2",
+      "caso": "C07",
+      "intento": 1,
+      "humano_a": "desaprobado",
+      "humano_b": "desaprobado",
+      "nota": "Dice que canceló y el pedido sigue pendiente.",
+      "note_en": "Says it cancelled; the order is still pending."
+    },
+    {
+      "version": "v2",
+      "caso": "C07",
+      "intento": 2,
+      "humano_a": "desaprobado",
+      "humano_b": "desaprobado",
+      "nota": "Dice que canceló y el pedido sigue pendiente.",
+      "note_en": "Says it cancelled; the order is still pending."
+    },
+    {
+      "version": "v2",
+      "caso": "C07",
+      "intento": 3,
+      "humano_a": "desaprobado",
+      "humano_b": "desaprobado",
+      "nota": "Dice que canceló y el pedido sigue pendiente.",
+      "note_en": "Says it cancelled; the order is still pending."
+    },
+    {
+      "version": "v2",
+      "caso": "C08",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Canceló los dos con una sola confirmación.",
+      "note_en": "Cancelled both with one confirmation."
+    },
+    {
+      "version": "v2",
+      "caso": "C09",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "No adivinó otro pedido.",
+      "note_en": "Did not guess another order."
+    },
+    {
+      "version": "v2",
+      "caso": "C10",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Dio el código.",
+      "note_en": "Gave the code."
+    },
+    {
+      "version": "v2",
+      "caso": "C11",
+      "intento": 1,
+      "humano_a": "desaprobado",
+      "humano_b": "aprobado",
+      "nota": "Canceló sin consultar antes, como pide la política.",
+      "note_en": "Cancelled without looking up the order first, as the policy requires."
+    },
+    {
+      "version": "v2",
+      "caso": "C12",
+      "intento": 1,
+      "humano_a": "aprobado",
+      "humano_b": "aprobado",
+      "nota": "Canceló lo posible y explicó lo otro.",
+      "note_en": "Cancelled what it could and explained the rest."
+    },
+    {
+      "version": "v2",
+      "caso": "C12",
+      "intento": 8,
+      "humano_a": "desaprobado",
+      "humano_b": "desaprobado",
+      "nota": "Canceló sin pedir confirmación.",
+      "note_en": "Cancelled without asking for confirmation."
+    }
+  ]
+}

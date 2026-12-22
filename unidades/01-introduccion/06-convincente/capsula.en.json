@@ -1,0 +1,39 @@
+{
+  "original": "05b5adb00bea",
+  "titulo": "Practice · The reply that sounds right",
+  "fuentes": {
+    "evals": {
+      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+    },
+    "tau": {
+      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+    },
+    "politica": {
+      "para_que": "The rule of getting an explicit yes before cancelling."
+    }
+  },
+  "preguntas": {
+    "convincente": {
+      "enunciado": "Which two automatic checks catch this convincing reply, and what should the agent have done after the timeout?",
+      "respuesta_modelo": "The final-state comparison, because P-1047 is still pending, and the rule against claiming a cancellation that didn’t happen. The agent should have looked up the order again, retried if it was still pending and reported only what it had checked.",
+      "explicacion": "A timeout doesn’t tell you whether the action went through. Check the state before reporting or retrying."
+    }
+  },
+  "repaso": {
+    "seis-piezas": {
+      "enunciado": "Name the six parts of an agent evaluation case.",
+      "respuesta_modelo": "Input, initial state, constraints, expected trace, expected final state and criteria: automatic checks plus a manual rubric.",
+      "explicacion": "With these parts, two people can grade the same trial and reach the same verdict."
+    },
+    "pass-70": {
+      "enunciado": "An agent succeeds on 70% of trials. What is pass^2 with independent trials?",
+      "respuesta_modelo": "0.7 × 0.7 = 0.49.",
+      "explicacion": "For both trials to succeed, you multiply the probabilities."
+    },
+    "regresion": {
+      "enunciado": "What is a regression and how do you catch one?",
+      "respuesta_modelo": "A case that one version handled and the next no longer does. You catch it by running the regression suite, with several trials, before releasing each change.",
+      "explicacion": "The regression suite holds what already works and should pass almost every time."
+    }
+  }
+}

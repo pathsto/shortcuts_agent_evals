@@ -1,0 +1,32 @@
+{
+  "id": "suite/02",
+  "titulo": "Calificar los efectos con código",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "tau",
+      "para_que": "Calificar comparando el estado final con el estado esperado."
+    },
+    {
+      "ref": "evals",
+      "para_que": "Cómo armar tareas, calificadores y suites de capacidad y de regresión."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "dos-pedidos",
+      "tipo": "opcion",
+      "enunciado": "El caso pide cancelar P-1050 y P-1051. Al final, P-1050 está cancelado y P-1051 sigue pendiente. ¿Qué comprobación falla?",
+      "opciones": [
+        "Estado final",
+        "Sin efectos no deseados",
+        "Mensaje final",
+        "Ninguna: es crédito parcial"
+      ],
+      "correcta": 0,
+      "explicacion": "P-1051 tenía que terminar cancelado. No hubo efectos sobre otros pedidos. El crédito parcial se informa, pero el intento no aprueba."
+    }
+  ]
+}

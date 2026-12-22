@@ -1,0 +1,22 @@
+{
+  "original": "882969121403",
+  "titulo": "Integration · Calibrating the judge against people",
+  "fuentes": {
+    "kappa": {
+      "para_que": "The coefficient of agreement beyond chance."
+    },
+    "jueces": {
+      "para_que": "Biases of model judges and agreement with people."
+    },
+    "evals": {
+      "para_que": "How to build tasks, graders, and capability and regression suites."
+    }
+  },
+  "preguntas": {
+    "rol-juez": {
+      "enunciado": "Given these numbers, what role would you give the judge with the final state in the suite?",
+      "respuesta_modelo": "It can grade how clear and truthful the message is, alongside the deterministic trajectory checks. It can’t replace them, because it can’t see whether there was a confirmation. I’d also review a sample of traces by hand every week.",
+      "explicacion": "Its 85% agreement comes from seeing the state. Its three errors are about the trajectory, which the code already covers."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "original": "89d8eb6b21c1",
+  "titulo": "How many trials, and why isolated",
+  "fuentes": {
+    "inspect": {
+      "para_que": "Repeating each sample (epochs) and reducing the trials."
+    },
+    "wilson": {
+      "para_que": "The interval for a proportion with few trials."
+    },
+    "evals": {
+      "para_que": "pass@k and pass^k, reading transcripts and separating regression from capability."
+    }
+  },
+  "preguntas": {
+    "diez-diez": {
+      "enunciado": "A version passed 10 of 10 trials on a case. What can you claim?",
+      "opciones": [
+        "That it never fails that case",
+        "That it fails less than 1% of the time",
+        "That it’s consistent with rates of 72% to 100%",
+        "That it beats a version with 9 out of 10"
+      ],
+      "explicacion": "Ten trials leave a lot of uncertainty. The 95% Wilson interval shows the range of rates consistent with what you observed. It isn’t a probability about the version and doesn’t rule out rare failures."
+    }
+  }
+}

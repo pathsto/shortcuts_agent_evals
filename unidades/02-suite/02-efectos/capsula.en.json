@@ -1,0 +1,24 @@
+{
+  "original": "184c3eff957b",
+  "titulo": "Grading effects with code",
+  "fuentes": {
+    "tau": {
+      "para_que": "Grading by comparing the final state with the goal state."
+    },
+    "evals": {
+      "para_que": "How to build tasks, graders, and capability and regression suites."
+    }
+  },
+  "preguntas": {
+    "dos-pedidos": {
+      "enunciado": "The case asks to cancel P-1050 and P-1051. At the end, P-1050 is cancelled and P-1051 is still pending. Which check fails?",
+      "opciones": [
+        "Final state",
+        "No unintended effects",
+        "Final message",
+        "None: it’s partial credit"
+      ],
+      "explicacion": "P-1051 should have ended up cancelled. No other order was affected. Partial credit is reported, but the trial doesn’t pass."
+    }
+  }
+}

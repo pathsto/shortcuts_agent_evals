@@ -1,0 +1,36 @@
+{
+  "id": "decidir/02",
+  "titulo": "Cuántos intentos, y por qué aislados",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "inspect",
+      "para_que": "Repetir cada caso (epochs) y resumir los intentos."
+    },
+    {
+      "ref": "wilson",
+      "para_que": "El intervalo para una proporción con pocos intentos."
+    },
+    {
+      "ref": "evals",
+      "para_que": "pass@k y pass^k, leer trazas y separar regresión de capacidad."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "diez-diez",
+      "tipo": "opcion",
+      "enunciado": "Una versión aprobó 10 de 10 intentos de un caso. ¿Qué podés afirmar?",
+      "opciones": [
+        "Que nunca falla en ese caso",
+        "Que falla menos del 1 % de las veces",
+        "Que es compatible con tasas de 72 % a 100 %",
+        "Que es mejor que una versión con 9 de 10"
+      ],
+      "correcta": 2,
+      "explicacion": "Diez intentos dejan mucha incertidumbre. El intervalo de Wilson al 95 % muestra el rango de tasas compatible con lo observado. No es una probabilidad sobre la versión ni descarta fallas raras."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "original": "5c2d0fe28431",
+  "titulo": "From five cases to twelve",
+  "fuentes": {
+    "evals": {
+      "para_que": "How to build tasks, graders, and capability and regression suites."
+    },
+    "tau2": {
+      "para_que": "A benchmark’s tasks also get corrected after release."
+    }
+  },
+  "preguntas": {
+    "cero": {
+      "enunciado": "A case fails every trial on every version. What do you check first?",
+      "respuesta_modelo": "The case itself: whether the instructions are ambiguous, whether a check demands something the input never asked for and whether the reference solution passes. A constant 0% usually points to a broken case.",
+      "explicacion": "Anthropic’s guide warns that 0% over many trials usually signals a badly specified task, not an incapable agent."
+    }
+  }
+}

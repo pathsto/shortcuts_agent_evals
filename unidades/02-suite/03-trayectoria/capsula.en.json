@@ -1,0 +1,22 @@
+{
+  "original": "3d11364e32bd",
+  "titulo": "Reading the trace without making it rigid",
+  "fuentes": {
+    "adk": {
+      "para_que": "Three ways to compare a tool trajectory."
+    },
+    "evals": {
+      "para_que": "How to build tasks, graders, and capability and regression suites."
+    },
+    "politica": {
+      "para_que": "The rule of confirming before cancelling."
+    }
+  },
+  "preguntas": {
+    "rigida": {
+      "enunciado": "Why doesn’t the suite require the exact sequence look up → ask → cancel → reply?",
+      "respuesta_modelo": "Because there are other valid paths, such as listing the orders first or looking up again after an error. Requiring the exact sequence would penalise correct solutions. Checking the rules is enough: look up and confirm before cancelling.",
+      "explicacion": "Exact-trajectory tests break on harmless changes. Rules capture what matters."
+    }
+  }
+}

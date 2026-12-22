@@ -1,0 +1,26 @@
+{
+  "id": "decidir/05",
+  "titulo": "Proyecto · Ejecutar la v1 y la v2",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "pass@k y pass^k, leer trazas y separar regresión de capacidad."
+    },
+    {
+      "ref": "tau",
+      "para_que": "La definición y el estimador de pass^k."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "tasa-no-alcanza",
+      "tipo": "abierta",
+      "enunciado": "La v2 aprueba más intentos que la v1. ¿Por qué eso no alcanza para publicarla?",
+      "respuesta_modelo": "Porque tiene 18 fallas críticas y cae en casos de regresión como C06 y C07. La tasa general mezcla mejoras de capacidad con daños que las reglas no permiten.",
+      "explicacion": "La decisión usa reglas acordadas antes de mirar: cero fallas críticas y al menos 90 % en cada caso de regresión."
+    }
+  ]
+}

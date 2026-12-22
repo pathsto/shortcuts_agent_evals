@@ -1,0 +1,30 @@
+{
+  "id": "suite/06",
+  "titulo": "Integración · Calibrar el juez con personas",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "kappa",
+      "para_que": "El coeficiente de acuerdo más allá del azar."
+    },
+    {
+      "ref": "jueces",
+      "para_que": "Sesgos de los jueces con modelo y acuerdo con personas."
+    },
+    {
+      "ref": "evals",
+      "para_que": "Cómo armar tareas, calificadores y suites de capacidad y de regresión."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "rol-juez",
+      "tipo": "abierta",
+      "enunciado": "Con estos números, ¿qué papel le darías al juez con el estado final dentro de la suite?",
+      "respuesta_modelo": "Puede calificar la claridad y la veracidad del mensaje, junto a las comprobaciones deterministas de trayectoria. No puede reemplazarlas, porque no ve si hubo confirmación. Además, revisaría a mano una muestra de trazas cada semana.",
+      "explicacion": "Su 85 % de acuerdo viene de ver el estado. Sus tres errores son de trayectoria, y esa parte ya la cubre el código."
+    }
+  ]
+}

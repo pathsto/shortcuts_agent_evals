@@ -1,0 +1,49 @@
+{
+  "original": "92aa3742a84a",
+  "titulo": "Project · Deciding whether to release",
+  "fuentes": {
+    "evals": {
+      "para_que": "pass@k and pass^k, reading transcripts and separating regression from capability."
+    },
+    "tau": {
+      "para_que": "The definition and estimator of pass^k."
+    },
+    "politica": {
+      "para_que": "The rule of confirming before cancelling."
+    }
+  },
+  "preguntas": {
+    "recomendacion": {
+      "enunciado": "In three sentences, write the recommendation on v2 for someone who hasn’t read the suite.",
+      "respuesta_modelo": "I don’t recommend releasing v2: it cancelled orders without clear confirmation and, in C07, said it had cancelled an order that was still pending. It improves on multiple orders, tracking and cost, but that doesn’t offset critical failures. I propose fixing those defects and rerunning the same suite with the same seed.",
+      "explicacion": "A good recommendation states the decision, the critical evidence and a next step that can be checked."
+    }
+  },
+  "repaso": {
+    "resultado-trayectoria": {
+      "enunciado": "What’s the difference between a trial’s outcome and its trajectory, and where do you look for each?",
+      "respuesta_modelo": "The outcome is the state the system is left in, and you check it in the final state. The trajectory is how the agent got there, and you check it in the trace.",
+      "explicacion": "A trial can reach the right state while breaking a rule, or say the right thing without having done it."
+    },
+    "metrica-atencion": {
+      "enunciado": "Which metric best describes the experience of a customer service agent?",
+      "opciones": [
+        "pass@k",
+        "pass^k",
+        "Average tokens",
+        "Single-trial rate"
+      ],
+      "explicacion": "Every customer needs their own trial to succeed. pass^k measures whether all trials succeed."
+    },
+    "calibrar": {
+      "enunciado": "Why do you calibrate a judge against human labels?",
+      "respuesta_modelo": "To find out how often it agrees with people applying the same rubric, and where it goes wrong. Uncalibrated, it can reward replies that sound right but are false.",
+      "explicacion": "Agreement and kappa measure how often they match. Reading the disagreements shows what evidence the judge is missing."
+    },
+    "falla-nueva": {
+      "enunciado": "A new failure shows up after release. What do you do with it?",
+      "respuesta_modelo": "I turn it into a case with input, initial state, expected state and criteria. I check that the current version fails it, fix the agent and, once it passes consistently, add it to the regression suite.",
+      "explicacion": "Real failures are the best source of cases, and the regression suite stops them coming back."
+    }
+  }
+}

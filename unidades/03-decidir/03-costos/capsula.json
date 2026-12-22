@@ -1,0 +1,22 @@
+{
+  "id": "decidir/03",
+  "titulo": "Costo y tiempo por éxito",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "minutos": 3,
+  "fuentes": [
+    {
+      "ref": "evals",
+      "para_que": "pass@k y pass^k, leer trazas y separar regresión de capacidad."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "por-exito",
+      "tipo": "abierta",
+      "enunciado": "Una versión cuesta USD 0,006 por tarea y aprueba la mitad. Otra cuesta 0,009 y aprueba el 90 %. ¿Cuál es más barata por éxito?",
+      "respuesta_modelo": "La segunda: 0,009 / 0,9 = 0,010 por éxito, contra 0,006 / 0,5 = 0,012.",
+      "explicacion": "El costo por éxito es el costo por tarea dividido por la tasa de aprobación."
+    }
+  ]
+}

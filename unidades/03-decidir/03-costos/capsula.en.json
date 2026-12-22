@@ -1,0 +1,16 @@
+{
+  "original": "66ae4f89df06",
+  "titulo": "Cost and time per success",
+  "fuentes": {
+    "evals": {
+      "para_que": "pass@k and pass^k, reading transcripts and separating regression from capability."
+    }
+  },
+  "preguntas": {
+    "por-exito": {
+      "enunciado": "One version costs USD 0.006 per task and passes half the time. Another costs 0.009 and passes 90%. Which is cheaper per success?",
+      "respuesta_modelo": "The second: 0.009 / 0.9 = 0.010 per success, against 0.006 / 0.5 = 0.012.",
+      "explicacion": "Cost per success is cost per task divided by the pass rate."
+    }
+  }
+}
