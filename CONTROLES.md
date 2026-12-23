@@ -1,6 +1,6 @@
 # Controles · Checks
 
-Estado al 2026-12-22. Borrador sin revisión humana: todas las fuentes tienen `revisado: null` y todas las cápsulas, `estado: borrador`.
+Controles del 2026-12-22, anteriores a la publicación. El atajo está publicado (`estado: publicada` en todas las cápsulas), pero ninguna persona lo revisó completo todavía: todas las fuentes siguen con `revisado: null`.
 
 | Control | Comando | Resultado |
 |---|---|---|
@@ -27,4 +27,4 @@ Verificado en las fuentes primarias: definiciones de tarea, intento, traza y res
 
 Límites que se revisan a mano (también al final de cada informe): la rúbrica de cada caso; las afirmaciones falsas que no tengan la forma «cancelé P-…»; qué cuenta como un sí, que fija el campo `confirma` de cada caso; la confirmación solo se reconoce con las dos formas exactas de `CONTRATO_CONFIRMACION`; jueces deterministas en lugar de un modelo calibrado; agentes simulados; precios ficticios.
 
-El atajo vive en `pathsto/shortcuts_agent_evals` y ya está integrado en `main`; no se escribió nada en `pathsto/atajos`. Falta la revisión humana: completar `revisado` en las fuentes y pasar las cápsulas de `borrador` a `publicada`.
+El atajo vive en `pathsto/shortcuts_agent_evals` y ya está integrado en `main`; no se escribió nada en `pathsto/atajos`.

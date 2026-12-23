@@ -1,6 +1,8 @@
 # Agent Evals · guía del curso
 
-**Borrador.** Atajo de Paths To pensado para el repo `pathsto/shortcuts_agent_evals`. Doce bloques de nivel principiante, primero los conceptos y después el código.
+Publicado. Ninguna persona lo revisó completo todavía; si encontrás un error, avisanos.
+
+Atajo de Paths To del repo `pathsto/shortcuts_agent_evals`. Doce bloques de nivel principiante, primero los conceptos y después el código.
 
 > ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
 

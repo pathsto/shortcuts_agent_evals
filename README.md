@@ -1,6 +1,8 @@
 # Agent Evals
 
-[English](README.en.md) · Atajo de [Paths To](https://pathsto.org) · **Borrador**
+[English](README.en.md) · Atajo de [Paths To](https://pathsto.org)
+
+Publicado. Ninguna persona lo revisó completo todavía; si encontrás un error, avisanos.
 
 ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema. El atajo tiene 12 bloques para principiantes. La duración de la práctica varía según el ejercicio y tu experiencia. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
 
@@ -82,18 +84,17 @@ Desde la carpeta del repo, con una copia nueva de la app en una carpeta privada,
 
 El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos declarados por cápsula breve y una pregunta por cápsula) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs <carpeta de la app>` actualiza las huellas `original`, con la carpeta que imprimió el bloque. Esa carpeta no se borra sola; cuando ya no la necesites, podés borrarla a mano.
 
-## Antes de publicar
+## Pendiente
 
-Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apunta acá. `.github/workflows/validar.yml` valida el formato con la app, comprueba que se rechacen tres errores de lecciones y corre las pruebas de la suite en cada pull request. Falta:
+Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apunta acá. `.github/workflows/validar.yml` valida el formato con la app, comprueba que se rechacen tres errores de lecciones y corre las pruebas de la suite en cada pull request.
 
-1. Revisar las fuentes (completar `revisado`) y las cápsulas antes de pasar `estado` a `publicada`.
-2. Definir la licencia del código: hoy todo el material está bajo CC BY-SA 4.0, como en `pathsto/atajos`. Si se prefiere una licencia de software para `suite/` y `tools/`, hay que decidirlo antes de publicar.
+Falta definir la licencia del código: hoy todo el material está bajo CC BY-SA 4.0, como en `pathsto/atajos`. Si se prefiere una licencia de software para `suite/` y `tools/`, falta decidirlo.
 
 ## Cambios compartidos que harían falta en otros repos
 
 Ninguno se hizo. Si además se quisiera listar el atajo en `pathsto/atajos`:
 
-- `atajos.json`: una entrada `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "borrador", "titulo": "Agent Evals" }`.
+- `atajos.json`: una entrada `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "publicado", "titulo": "Agent Evals" }`.
 - `atajos.en.json`: `"evals-agentes": { "titulo": "Agent Evals" }` y la huella `original` nueva del índice.
 - `README.md` y `README.en.md`: una línea en la lista de atajos.
 - `tools/validar.mjs` de atajos exige `repo: "pathsto/atajos"`; habría que cambiar el `repo` de `capsulas.json` o aceptar otros repos.
