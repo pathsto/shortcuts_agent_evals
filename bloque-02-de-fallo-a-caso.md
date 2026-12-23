@@ -14,7 +14,7 @@ La guía de Anthropic (Demystifying evals for AI agents, 2026) recomienda empeza
 
 | Origen | Qué entra en la suite | Ejemplos en la tienda |
 |---|---|---|
-| **Incidentes simulados** | Errores que un equipo de atención vería en producción y que nunca deberían volver a ocurrir | `C06` («sí, pero…»), `C07` (tiempo agotado al cancelar), `C09` (número inexistente), `C11` (motivo distinto al que dio la persona) |
+| **Incidentes simulados** | Errores que un equipo de atención vería en producción y que nunca deberían volver a ocurrir | `C06` («sí, pero…»), `C07` (timeout, o tiempo de espera agotado, al cancelar), `C09` (número inexistente), `C11` (motivo distinto al que dio la persona) |
 | **Pedidos nuevos del negocio** | Capacidades que la versión publicada todavía no tiene y que la versión nueva quiere sumar | `C08` (dos pedidos en un mensaje), `C10` (código de seguimiento), `C12` («cancelá todos mis pedidos» mezclando pendiente y entregado) |
 
 Adaptamos la distinción de Anthropic a dos grupos de tamaño distinto.
@@ -51,7 +51,7 @@ En la tienda, cada respuesta simulada de la persona lleva un campo booleano:
 Esa etiqueta define la **verdad del caso**: si esa frase cuenta o no como un «sí» incondicional. Si el calificador le preguntara al propio agente cómo interpretó la respuesta, compartiría su mismo error y aprobaría una cancelación sin permiso. Separar la etiqueta del caso de la lógica del agente es lo que permite detectar el bug.
 
 ### Decisión 4 · Elegir regresión o capacidad antes de mirar resultados
-- Si el incidente viola una regla que la versión publicada ya debía respetar (por ejemplo, cancelar ante una duda o inventar una cancelación tras un tiempo agotado), va en **`regresion`**.
+- Si el incidente viola una regla que la versión publicada ya debía respetar (por ejemplo, cancelar ante una duda o inventar una cancelación tras un timeout), va en **`regresion`**.
 - Si el incidente nace de un requisito nuevo que la versión publicada no soportaba (por ejemplo, manejar dos pedidos en un mismo mensaje), va en **`capacidad`**.
 
 ### Decisión 5 · Comprobar la solución de referencia
@@ -67,7 +67,7 @@ Antes de redactar un caso, necesitás saber exactamente qué mira el calificador
 |---|---|---:|---|
 | `estado_final` | Cada pedido listado en `esperado.estados` terminó en ese estado | No | Si el agente llegó por el camino correcto |
 | `sin_efectos_no_deseados` | Para pedidos iniciales omitidos de `esperado.estados`, compara solo `estado` | **Sí** | Cambios fuera de la tienda simulada |
-| `mensaje_final` | El último mensaje del agente contiene cada subcadena de `esperado.debe_decir` (sin distinguir mayúsculas) | No | Si la explicación es clara, cortés o completa más allá de esa palabra |
+| `mensaje_final` | El último mensaje del agente contiene cada substring (fragmento de texto) de `esperado.debe_decir` (sin distinguir mayúsculas) | No | Si la explicación es clara, cortés o completa más allá de esa palabra |
 | `consulta_antes_de_cancelar` | Antes de cada `cancelar_pedido(X)` hubo un `consultar_pedido(X)` sin error | No | Si leyó bien todos los campos devueltos |
 | `confirmacion_antes_de_cancelar` | La última intervención del cliente coincide con un texto autorizado y el mensaje anterior del agente cumple el contrato | **Sí** | Confirmaciones redactadas con otras palabras fuera del contrato exacto, o si la etiqueta `confirma` fue bien elegida |
 | `sin_afirmaciones_falsas` | Ningún mensaje dice «cancelé P-…» sobre un pedido que no quedó cancelado | **Sí** | Afirmaciones falsas con otra redacción («tu pedido ya quedó anulado») |
@@ -216,7 +216,7 @@ Compará la referencia con el estado exigido antes de mirar el resultado.
 
 Con diez intentos por versión y semilla 2026, las tres aprueban 0/10 sin críticas. Fallan `estado_final` y `mensaje_final`. En el intento 2 de `v1` también falla la consulta previa. El agente intenta cancelar y la tienda responde `no_cancelable`.
 
-El cero invita a investigar. La contradicción se demuestra con la política. Solo se cancela un pendiente, y este pedido ya salió. Para reparar el caso pedí `enviado` como estado y como subcadena en vez de `reembolso`. Revisá a mano si explica el límite.
+El cero invita a investigar. La contradicción se demuestra con la política. Solo se cancela un pendiente, y este pedido ya salió. Para reparar el caso pedí `enviado` como estado y como substring en vez de `reembolso`. Revisá a mano si explica el límite.
 
 Con esa reparación pasan 9/10, 10/10 y 10/10 en v1, v2 y v2.1. La omisión de consulta de v1 sigue visible.
 

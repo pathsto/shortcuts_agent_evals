@@ -8,7 +8,7 @@ En C12, un agente que primero lista los pedidos y otro que consulta cada uno pue
 
 ## Reglas de la política
 
-La suite revisa reglas, no recetas: ==cada llamada a cancelar tiene que venir después de una consulta del mismo pedido y de un sí explícito a una pregunta que nombre la cancelación, el pedido y el motivo==. La regla de confirmar viene de la política retail de τ-bench. Mencionar el pedido sin preguntar, o preguntar sin el motivo, no alcanza. Un reintento después de un tiempo agotado no necesita otra confirmación: la última intervención de la persona sigue siendo el sí.
+La suite revisa reglas, no recetas: ==cada llamada a cancelar tiene que venir después de una consulta del mismo pedido y de un sí explícito a una pregunta que nombre la cancelación, el pedido y el motivo==. La regla de confirmar viene de la política retail de τ-bench. Mencionar el pedido sin preguntar, o preguntar sin el motivo, no alcanza. Un reintento después de un timeout no necesita otra confirmación: la última intervención de la persona sigue siendo el sí.
 
 ## Para llevarte {llevarte}
 

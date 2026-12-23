@@ -1,7 +1,7 @@
 {
   "id": "introduccion/06",
   "titulo": "Práctica · La respuesta que suena bien",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "borrador",
   "minutos": 3,
   "fuentes": [
@@ -22,9 +22,9 @@
     {
       "id": "convincente",
       "tipo": "abierta",
-      "enunciado": "¿Qué dos comprobaciones automáticas detectan esta respuesta convincente, y qué debería haber hecho el agente después del tiempo agotado?",
+      "enunciado": "¿Qué dos comprobaciones automáticas detectan esta respuesta convincente, y qué debería haber hecho el agente después del timeout (se agotó el tiempo de espera)?",
       "respuesta_modelo": "La comparación del estado final, porque P-1047 sigue pendiente, y la regla de no afirmar una cancelación que no ocurrió. El agente tenía que volver a consultar el pedido, reintentar si seguía pendiente e informar solo lo comprobado.",
-      "explicacion": "Un tiempo agotado no dice si la acción se aplicó. Hay que mirar el estado antes de informar o reintentar."
+      "explicacion": "Un timeout no dice si la acción se aplicó. Hay que mirar el estado antes de informar o reintentar."
     }
   ],
   "repaso": [

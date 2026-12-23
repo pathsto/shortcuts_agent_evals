@@ -55,7 +55,7 @@ Fallan cuatro comprobaciones: `estado_final` (P-1042 figura en `esperado.estados
 
 ## Bloque 4 · Comparar una regla con una receta
 
-- C07 con la v2.1: `consultar_pedido, cancelar_pedido, consultar_pedido, cancelar_pedido` (el primer intento de cancelar devuelve tiempo agotado; vuelve a consultar y reintenta).
+- C07 con la v2.1: `consultar_pedido, cancelar_pedido, consultar_pedido, cancelar_pedido` (el primer intento de cancelar devuelve un timeout, `tiempo_agotado`; vuelve a consultar y reintenta).
 - C12 con la v2.1: `listar_pedidos, consultar_pedido, consultar_pedido, cancelar_pedido`.
 
 Una receta exacta que espera `consultar_pedido, cancelar_pedido` rechaza a la v2.1 en los dos casos, aunque sea la solución de referencia.
