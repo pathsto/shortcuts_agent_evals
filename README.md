@@ -86,10 +86,9 @@ El validador aplica las reglas del repo de atajos (español e inglés completos,
 
 ## Pendiente
 
-Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apunta acá. `.github/workflows/validar.yml` valida el formato con la app, comprueba que se rechacen tres errores de lecciones y corre las pruebas de la suite en cada pull request. Falta:
+Este repo es `pathsto/shortcuts_agent_evals`, y el `repo` de `capsulas.json` apunta acá. `.github/workflows/validar.yml` valida el formato con la app, comprueba que se rechacen tres errores de lecciones y corre las pruebas de la suite en cada pull request.
 
-1. Que una persona lea las cápsulas completas y revise las fuentes (ahí se completa `revisado`). `estado: publicada` no indica que eso haya pasado.
-2. Definir la licencia del código: hoy todo el material está bajo CC BY-SA 4.0, como en `pathsto/atajos`. Si se prefiere una licencia de software para `suite/` y `tools/`, falta decidirlo.
+Falta definir la licencia del código: hoy todo el material está bajo CC BY-SA 4.0, como en `pathsto/atajos`. Si se prefiere una licencia de software para `suite/` y `tools/`, falta decidirlo.
 
 ## Cambios compartidos que harían falta en otros repos
 

@@ -88,10 +88,9 @@ The validator applies the shortcuts repo’s rules (complete Spanish and English
 
 ## Still to do
 
-This repository is `pathsto/shortcuts_agent_evals`, and the `repo` field in `capsulas.json` points here. `.github/workflows/validar.yml` validates the format with the app, checks that validation catches three lesson errors and runs the suite’s tests on every pull request. What remains:
+This repository is `pathsto/shortcuts_agent_evals`, and the `repo` field in `capsulas.json` points here. `.github/workflows/validar.yml` validates the format with the app, checks that validation catches three lesson errors and runs the suite’s tests on every pull request.
 
-1. A person needs to read the lessons in full and review the sources (filling in `revisado`). `estado: publicada` doesn’t mean that has happened.
-2. Decide on a code licence: everything is currently under CC BY-SA 4.0, as in `pathsto/atajos`. If a software licence is preferred for `suite/` and `tools/`, that decision is still open.
+The code licence is still to be decided: everything is currently under CC BY-SA 4.0, as in `pathsto/atajos`. If a software licence is preferred for `suite/` and `tools/`, that decision is still open.
 
 ## Shared changes other repositories would need
 

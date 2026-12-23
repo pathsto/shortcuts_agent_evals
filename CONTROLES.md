@@ -27,4 +27,4 @@ Verificado en las fuentes primarias: definiciones de tarea, intento, traza y res
 
 Límites que se revisan a mano (también al final de cada informe): la rúbrica de cada caso; las afirmaciones falsas que no tengan la forma «cancelé P-…»; qué cuenta como un sí, que fija el campo `confirma` de cada caso; la confirmación solo se reconoce con las dos formas exactas de `CONTRATO_CONFIRMACION`; jueces deterministas en lugar de un modelo calibrado; agentes simulados; precios ficticios.
 
-El atajo vive en `pathsto/shortcuts_agent_evals` y ya está integrado en `main`; no se escribió nada en `pathsto/atajos`. Falta la revisión humana: leer las cápsulas completas y completar `revisado` en las fuentes.
+El atajo vive en `pathsto/shortcuts_agent_evals` y ya está integrado en `main`; no se escribió nada en `pathsto/atajos`.
