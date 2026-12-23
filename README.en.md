@@ -1,6 +1,8 @@
 # Agent Evals
 
-[Español](README.md) · A [Paths To](https://pathsto.org) shortcut · **Draft**
+[Español](README.md) · A [Paths To](https://pathsto.org) shortcut
+
+Published. No one has reviewed it in full yet; if you find a mistake, let us know.
 
 How do you know whether an agent did what it says, and whether a new version is ready to release? Agent evals are tests that compare what an agent said with what it did and with the state it left behind. The shortcut has 12 blocks for beginners. Practice time varies with the exercise and your experience. Block 1 is a 15-minute introduction with no code. The rest builds and runs an evaluation suite on two simulated versions of a fictional shop agent that cancels orders only after confirmation, and ends with a justified release decision.
 
@@ -84,18 +86,18 @@ From the repository folder, with a fresh copy of the app in a private folder, at
 
 The validator applies the shortcuts repo’s rules (complete Spanish and English, 2 or 3 minutes recorded for each short lesson and one question per lesson) and also checks that the introduction adds up to 15 minutes. After reviewing both versions of a text, `node tools/huellas.mjs <app folder>` updates the `original` fingerprints, using the folder the block printed. That folder isn’t deleted automatically; remove it by hand when you no longer need it.
 
-## Before release
+## Still to do
 
-This repository is `pathsto/shortcuts_agent_evals`, and the `repo` field in `capsulas.json` points here. `.github/workflows/validar.yml` validates the format with the app, checks that validation catches three lesson errors and runs the suite’s tests on every pull request. Still to do:
+This repository is `pathsto/shortcuts_agent_evals`, and the `repo` field in `capsulas.json` points here. `.github/workflows/validar.yml` validates the format with the app, checks that validation catches three lesson errors and runs the suite’s tests on every pull request. What remains:
 
-1. Review the sources (fill in `revisado`) and the lessons before setting `estado` to `publicada`.
-2. Decide on a code licence: everything is currently under CC BY-SA 4.0, as in `pathsto/atajos`. If a software licence is preferred for `suite/` and `tools/`, decide before release.
+1. A person needs to read the lessons in full and review the sources (filling in `revisado`). `estado: publicada` doesn’t mean that has happened.
+2. Decide on a code licence: everything is currently under CC BY-SA 4.0, as in `pathsto/atajos`. If a software licence is preferred for `suite/` and `tools/`, that decision is still open.
 
 ## Shared changes other repositories would need
 
 None have been made. To also list the shortcut in `pathsto/atajos`:
 
-- `atajos.json`: an entry `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "borrador", "titulo": "Agent Evals" }`.
+- `atajos.json`: an entry `{ "id": "evals-agentes", "carpeta": "evals-agentes", "estado": "publicado", "titulo": "Agent Evals" }`.
 - `atajos.en.json`: `"evals-agentes": { "titulo": "Agent Evals" }` and the index’s new `original` fingerprint.
 - `README.md` and `README.en.md`: a line in the list of shortcuts.
 - The atajos `tools/validar.mjs` requires `repo: "pathsto/atajos"`; either change `repo` in `capsulas.json` or allow other repos.

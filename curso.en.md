@@ -1,6 +1,8 @@
 # Agent Evals · course guide
 
-**Draft.** A Paths To shortcut intended for the `pathsto/shortcuts_agent_evals` repository. Twelve blocks for beginners, concepts first and code second.
+Published. No one has reviewed it in full yet; if you find a mistake, let us know.
+
+A Paths To shortcut from the `pathsto/shortcuts_agent_evals` repository. Twelve blocks for beginners, concepts first and code second.
 
 > How do you know whether an agent did what it says, and whether a new version is ready to release?
 
