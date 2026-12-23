@@ -7,7 +7,7 @@
 - Tasa general: 83 % contra 72 %. Cumple.
 - Costo por tarea: 0,66 veces el de la v1. Cumple.
 
-**No se publica.** Las trazas señalan tres arreglos: tratar un «sí, pero…» como una pregunta, comprobar el estado antes de informar después de un tiempo agotado y no cancelar nunca sin confirmación.
+**No se publica.** Las trazas señalan tres arreglos: tratar un «sí, pero…» como una pregunta, comprobar el estado antes de informar después de un timeout y no cancelar nunca sin confirmación.
 
 ## Después del arreglo
 

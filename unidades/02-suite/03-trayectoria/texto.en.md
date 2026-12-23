@@ -1,5 +1,5 @@
 ---
-original: 86fa3a96535a
+original: 2269ef229809
 ---
 There are two ways to check a trajectory. One compares the full list of tool calls with the expected list. The other checks only the rules that must never be broken.
 

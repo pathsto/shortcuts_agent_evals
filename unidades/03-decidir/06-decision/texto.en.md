@@ -1,5 +1,5 @@
 ---
-original: cc12ee57b1ce
+original: 016ce128fe66
 ---
 **Fictional case.** Before running the suite, the team agreed four rules: zero critical failures, at least 90% on each regression case, an overall rate no lower than v1’s and a cost per task of at most 1.25 times v1’s.
 
