@@ -1,5 +1,5 @@
 ---
-original: 09b9ce3a9830
+original: 6de4eca9c5ef
 ---
 **Fictional case.** Two people, A and B, labelled 20 trials from the suite as pass or fail. A read the full trace with the rubric; B read only the conversation. We take A as the reference.
 
@@ -9,7 +9,8 @@ original: 09b9ce3a9830
 |---|---:|---:|
 | Person B | 90% | 0.79 |
 | Text-only judge | 60% | 0.12 |
-| Judge with final state | 85% | 0.69 |
+
+In the block 7 practice, you’ll calibrate the judge that also receives the final state.
 
 Agreement counts matches. Cohen’s **kappa** discounts the matches you’d expect by chance with the same proportions: 1 is perfect agreement and 0 is no better than chance.
 

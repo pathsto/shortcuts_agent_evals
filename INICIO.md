@@ -2,7 +2,7 @@
 
 ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
 
-12 bloques y un proyecto con una suite que corrés en tu computadora. Publicado. Ninguna persona lo revisó completo todavía; si encontrás un error, avisanos.
+12 bloques y un proyecto con una suite que corrés en tu computadora. Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
 
 Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema. En este atajo, todo gira alrededor de un caso ficticio: el agente de una tienda que consulta pedidos y solo cancela con confirmación. El primer bloque es una introducción de 15 minutos sin código. Desde el bloque 2, la duración de la lectura y la práctica varía. Empezá en papel, compará tu intento con la solución y reservá otra sesión para el laboratorio opcional del bloque 2. Para ejecutar la suite alcanza con Python 3.10 o posterior.
 

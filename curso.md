@@ -1,6 +1,6 @@
 # Agent Evals · guía del curso
 
-Publicado. Ninguna persona lo revisó completo todavía; si encontrás un error, avisanos.
+Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
 
 Atajo de Paths To del repo `pathsto/shortcuts_agent_evals`. Doce bloques de nivel principiante, primero los conceptos y después el código.
 

@@ -2,7 +2,7 @@
 
 [Español](README.md) · A [Paths To](https://pathsto.org) shortcut
 
-Published. No one has reviewed it in full yet; if you find a mistake, let us know.
+Published. No one has reviewed it yet; if you find a mistake, let us know.
 
 How do you know whether an agent did what it says, and whether a new version is ready to release? Agent evals are tests that compare what an agent said with what it did and with the state it left behind. The shortcut has 12 blocks for beginners. Practice time varies with the exercise and your experience. Block 1 is a 15-minute introduction with no code. The rest builds and runs an evaluation suite on two simulated versions of a fictional shop agent that cancels orders only after confirmation, and ends with a justified release decision.
 
