@@ -1,6 +1,6 @@
 # Agent Evals · course guide
 
-Published. No one has reviewed it in full yet; if you find a mistake, let us know.
+Published. No one has reviewed it yet; if you find a mistake, let us know.
 
 A Paths To shortcut from the `pathsto/shortcuts_agent_evals` repository. Twelve blocks for beginners, concepts first and code second.
 

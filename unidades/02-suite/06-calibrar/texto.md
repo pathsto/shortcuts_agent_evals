@@ -6,7 +6,8 @@
 |---|---:|---:|
 | Persona B | 90 % | 0,79 |
 | Juez que lee solo el texto | 60 % | 0,12 |
-| Juez con el estado final | 85 % | 0,69 |
+
+Al juez que recibe también el estado final lo calibrás vos en la práctica del bloque 7.
 
 El acuerdo cuenta coincidencias. El **kappa** de Cohen descuenta las que se darían por azar con esas mismas proporciones: 1 es acuerdo perfecto y 0, lo mismo que el azar.
 

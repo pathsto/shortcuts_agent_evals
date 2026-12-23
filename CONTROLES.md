@@ -1,6 +1,6 @@
 # Controles · Checks
 
-Controles del 2026-12-22, anteriores a la publicación. El atajo está publicado (`estado: publicada` en todas las cápsulas), pero ninguna persona lo revisó completo todavía: todas las fuentes siguen con `revisado: null`.
+Controles del 2026-12-22, anteriores a la publicación. El atajo está publicado (`estado: publicada` en todas las cápsulas), pero ninguna persona lo revisó todavía: todas las fuentes siguen con `revisado: null`.
 
 | Control | Comando | Resultado |
 |---|---|---|

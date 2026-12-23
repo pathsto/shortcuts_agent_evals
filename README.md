@@ -2,7 +2,7 @@
 
 [English](README.en.md) · Atajo de [Paths To](https://pathsto.org)
 
-Publicado. Ninguna persona lo revisó completo todavía; si encontrás un error, avisanos.
+Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
 
 ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema. El atajo tiene 12 bloques para principiantes. La duración de la práctica varía según el ejercicio y tu experiencia. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
 

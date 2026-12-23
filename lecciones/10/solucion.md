@@ -1,6 +1,6 @@
 # Con guía: dos formas de fallar en C11
 
-Al restar los fallos quedan 48/50 para la v1 y 45/50 para la v2. La v2 llega justo al 90 %. Su intervalo de Wilson al 95 % va de aproximadamente 79 % a 96 %. La diferencia observada se achicó de 20 a 6 puntos porcentuales. Hay más datos, pero la separación sigue siendo poco concluyente. Fisher bilateral da p ≈ 0,44 frente a 0,47 con diez intentos.
+Al restar los fallos quedan 48/50 para la v1 y 45/50 para la v2. La v2 llega justo al 90 %, pero igual no se publica: en el intento 19 canceló sin pedir permiso. Es una falla crítica y la regla exige cero. El intervalo de Wilson al 95 % de la v2 va de aproximadamente 79 % a 96 %. La diferencia observada se achicó de 20 a 6 puntos porcentuales. Hay más datos, pero la separación sigue siendo poco concluyente. Fisher bilateral da p ≈ 0,44 frente a 0,47 con diez intentos.
 
 | Versión | Consultas omitidas | Consultas realizadas |
 |---|---:|---:|

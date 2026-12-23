@@ -1,9 +1,9 @@
 ---
-original: 1b03966d7707
+original: b961e45d6242
 ---
 # Guided practice: two ways to fail C11
 
-Subtracting failures gives 48/50 for v1 and 45/50 for v2. Version v2 just reaches 90%. Its 95% Wilson interval runs from roughly 79% to 96%. The observed gap shrank from 20 to 6 percentage points. Even with more data the difference remains inconclusive. The two-sided Fisher test gives p ≈ 0.44 compared with 0.47 for ten trials.
+Subtracting failures gives 48/50 for v1 and 45/50 for v2. Version v2 just reaches 90%, but it still can’t be released: in trial 19 it canceled without asking permission. That is a critical failure, and the rule allows none. The 95% Wilson interval for v2 runs from roughly 79% to 96%. The observed gap shrank from 20 to 6 percentage points. Even with more data the difference remains inconclusive. The two-sided Fisher test gives p ≈ 0.44 compared with 0.47 for ten trials.
 
 | Version | Skipped lookups | Completed lookups |
 |---|---:|---:|
