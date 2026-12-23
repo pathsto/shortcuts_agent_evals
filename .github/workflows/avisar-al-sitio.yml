@@ -1,0 +1,64 @@
+name: Avisar al sitio
+
+# Cuando un push a main pasa «Validar atajo», le pide a Cloudflare que rearme pathsto.org: un POST al Deploy Hook del
+# Worker del sitio (pathsto/app, docs/cloudflare.md). La dirección del hook es el secreto PATHSTO_DEPLOY_HOOK de este repo.
+# Si falta, o si Cloudflare no acepta el pedido, falla: el sitio no se rearmó. Después de corregirlo, «Re-run jobs» en esa
+# misma corrida vuelve a avisar.
+# workflow_run corre el código de main, nunca el de un pull request: los PR, también los de forks, no lo disparan ni ven el
+# secreto. Sin concurrency a propósito: una corrida en espera puede cancelar a otra, y repetir el aviso no hace daño, porque
+# Cloudflare no suma un build si ya hay uno en cola. Si se renombra «Validar atajo», va también en workflows:.
+
+on:
+  workflow_run:
+    workflows: [Validar atajo]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    name: Rearmar pathsto.org
+    # branches filtra por nombre, y la rama de un fork también puede llamarse main: por eso se mira que sea un push.
+    if: ${{ github.repository == 'pathsto/shortcuts_agent_evals' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: ¿Sigue siendo el último commit de main?
+        id: revisar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # El sitio se arma con el main de ahora: si entró otro commit, avisa el de ese cuando pase su validación.
+          ultimo=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          if [ "$ultimo" = "$SHA" ]; then
+            echo "listo=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::${SHA:0:7} ya no es el último commit de main (${ultimo:0:7}): avisa el de ese commit."
+            echo "listo=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: POST al Deploy Hook
+        if: ${{ steps.revisar.outputs.listo == 'true' }}
+        env:
+          HOOK: ${{ secrets.PATHSTO_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error title=Falta PATHSTO_DEPLOY_HOOK::Este repo no tiene el secreto PATHSTO_DEPLOY_HOOK: pathsto.org no se rearmó. Cargalo y volvé a correr este trabajo. Ver docs/cloudflare.md en pathsto/app."
+            exit 1
+          fi
+          # Los errores de curl pueden traer parte de la dirección: no se muestran, solo el código.
+          if ! codigo=$(curl -sS --retry 3 --retry-all-errors --fail --max-time 30 -X POST "$HOOK" -o respuesta.json -w '%{http_code}' 2>/dev/null); then
+            echo "::error title=Cloudflare no aceptó el aviso::El Deploy Hook respondió ${codigo:-000}: pathsto.org no se rearmó."
+            exit 1
+          fi
+          # Solo el build y si ya había uno en cola: nada más de la respuesta.
+          if ! build=$(jq -er 'select(.success) | .result | select(.build_uuid) | "\(.build_uuid) (ya había uno en cola: \(.already_exists // false))"' respuesta.json 2>/dev/null); then
+            echo "::error title=Respuesta inesperada de Cloudflare::La respuesta no trae el build: no se sabe si pathsto.org se rearma."
+            exit 1
+          fi
+          echo "Build pedido: $build"
+          echo "Rearmado de pathsto.org pedido: Workers & Pages → pathsto → Deployments en Cloudflare." >> "$GITHUB_STEP_SUMMARY"
