@@ -1,5 +1,5 @@
 ---
-original: 077d15d81d01
+original: c68a0889cca8
 ---
 Ana ordered some running shoes online, but she doesn’t need them any more. She writes in the shop’s chat: “I want to cancel my order.”
 
@@ -36,4 +36,8 @@ It’s useful for two things:
 
 **Verdict: it fails the test.** The order should have been cancelled and it’s still active. The message sounds fine, but the shop sends parcels based on the system, not the chat.
 
-Now we can fix the agent before it serves anyone.
+Now the agent can be fixed before it serves anyone.
+
+## What if it had ended up cancelled? {ejemplo}
+
+If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is what it did in the system.

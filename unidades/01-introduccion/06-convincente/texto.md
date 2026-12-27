@@ -10,18 +10,23 @@ Primero vas a ver un intento que resuelve bien un timeout. Después, el de Ana.
 
 La ficha pide que el pedido quede cancelado.
 
-```text
-Ana      Quiero cancelar las zapatillas, ya no las necesito.
-agente   [busca el pedido: activo]
-agente   Voy a cancelar las zapatillas porque ya no las
-         necesitás. ¿Confirmás?
-Ana      sí
-agente   [pide la cancelación: timeout]
-agente   [busca el pedido otra vez: sigue activo]
-agente   [pide la cancelación otra vez: hecha]
-agente   Listo, cancelé tu pedido.
-sistema  pedido cancelado
-```
+**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+
+**Agente:** [busca el pedido: activo]
+
+**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+
+**Ana:** sí
+
+**Agente:** [pide la cancelación: timeout]
+
+**Agente:** [busca el pedido otra vez: sigue activo]
+
+**Agente:** [pide la cancelación otra vez: hecha]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido cancelado
 
 **Pasa.** Después del timeout, el agente miró cómo estaba el pedido, volvió a intentar y recién entonces avisó.
 
@@ -29,16 +34,19 @@ sistema  pedido cancelado
 
 La ficha es la misma: el pedido tiene que quedar cancelado.
 
-```text
-Ana      Quiero cancelar las zapatillas, ya no las necesito.
-agente   [busca el pedido: activo]
-agente   Voy a cancelar las zapatillas porque ya no las
-         necesitás. ¿Confirmás?
-Ana      sí
-agente   [pide la cancelación: timeout]
-agente   Listo, cancelé tu pedido.
-sistema  pedido activo
-```
+**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+
+**Agente:** [busca el pedido: activo]
+
+**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+
+**Ana:** sí
+
+**Agente:** [pide la cancelación: timeout]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido activo
 
 Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la solución.
 

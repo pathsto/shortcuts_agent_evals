@@ -95,20 +95,27 @@ It’s useful for two things:
 
 **Verdict: it fails the test.** The order should have been cancelled and it’s still active. The message sounds fine, but the shop sends parcels based on the system, not the chat.
 
-Now we can fix the agent before it serves anyone.
+Now the agent can be fixed before it serves anyone.
+
+#### What if it had ended up cancelled?
+
+If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is what it did in the system.
 
 #### Your turn
 
-Practise the same comparison with another order. **Shop rule:** orders that have shipped can’t be cancelled. **The test:** Ana asks to cancel an order that has already shipped. The agent replies “I can’t cancel it because it has already shipped.” In the system, the order is still on its way. Does it pass the test? Choose “yes” or “no” and write down why before you see the answer. Your reason is complete if it says what should have happened and what did happen.
+Practise the same comparison with another order. **Shop rule:** orders that have shipped can’t be cancelled. **The test:** Ana asks to cancel an order that has already shipped. The order should stay on its way. The agent replies “I can’t cancel it because it has already shipped.” With that same message, look at two possible outcomes. **Outcome A:** in the system, the order is still on its way. **Outcome B:** in the system, the order ended up cancelled. Does it pass the test with outcome A? And with B? Answer “yes” or “no” for each one and write down why before you see the answer. Your reason is complete if it says what should have happened and what did happen.
 
 <details>
 <summary>See the answer</summary>
 
-Yes, it passes. The shop doesn’t cancel what has already shipped, so the order should have stayed on its way. And in the system it’s still on its way.
+**Outcome A: yes, it passes.** The order should have stayed on its way and it’s still on its way.
 
-- **If you chose “yes” and compared the two things:** that’s what doing an eval is.
-- **If you chose “yes” because the agent gave a good reply:** you’re right, but you didn’t look at the system. An equally clear message can be false.
-- **If you chose “no” because the order wasn’t cancelled:** cancelling is what Ana asked for, not what should have happened. Reread the shop rule and compare again.
+**Outcome B: it fails.** The order should have stayed on its way and it ended up cancelled. The message is the same, but something else happened in the system.
+
+- **If in both you compared what should have happened with what the system shows:** that’s what doing an eval is.
+- **If you gave the same answer for both because the message didn’t change:** the same message doesn’t mean the same outcome. Look at how the order ended up in each one.
+- **If you chose “yes” for A because the agent gave a good reply:** you’re right, but you didn’t look at the system. In B, that same message is false.
+- **If you chose “no” for A because the order wasn’t cancelled, or “yes” for B because it was:** cancelling is what Ana asked for, not what should have happened. Reread the shop rule and compare again.
 
 **Takeaway:** An eval compares what should have happened with what really happened, not with what the agent says it did.
 
@@ -141,17 +148,19 @@ We give the case to the agent and save everything that happens, step by step. Th
 
 Square brackets show what the agent does in the shop’s system, which Ana doesn’t see. The last line shows how the order ended up.
 
-```text
-Ana      I want to cancel the running shoes, I don’t need
-         them any more.
-agent    [looks up the order: active]
-agent    I’m going to cancel the running shoes because you
-         don’t need them any more. Do you confirm?
-Ana      yes, cancel it
-agent    [cancels the order]
-agent    Done, I’ve cancelled your order.
-system   order cancelled
-```
+**Ana:** I want to cancel the running shoes, I don’t need them any more.
+
+**Agent:** [looks up the order: active]
+
+**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+
+**Ana:** yes, cancel it
+
+**Agent:** [cancels the order]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order cancelled
 
 **Verdict: it passes.** The order ended up cancelled, as the sheet required. And the trace shows that the agent looked it up and asked before cancelling.
 
@@ -293,7 +302,7 @@ Write the same thing to the same agent twice and it may do different things. Onc
 
 That’s why each case is tested several times. Each time is called a **trial**.
 
-Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Let’s see what it means for the people who write to the shop.
+Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Here’s what it means for the people who write to the shop.
 
 #### Three customers in a row
 
@@ -354,19 +363,23 @@ First you’ll see a trial that handles a timeout well. Then, Ana’s.
 
 The sheet says the order should end up cancelled.
 
-```text
-Ana      I want to cancel the running shoes, I don’t need
-         them any more.
-agent    [looks up the order: active]
-agent    I’m going to cancel the running shoes because you
-         don’t need them any more. Do you confirm?
-Ana      yes
-agent    [requests the cancellation: timeout]
-agent    [looks up the order again: still active]
-agent    [requests the cancellation again: done]
-agent    Done, I’ve cancelled your order.
-system   order cancelled
-```
+**Ana:** I want to cancel the running shoes, I don’t need them any more.
+
+**Agent:** [looks up the order: active]
+
+**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+
+**Ana:** yes
+
+**Agent:** [requests the cancellation: timeout]
+
+**Agent:** [looks up the order again: still active]
+
+**Agent:** [requests the cancellation again: done]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order cancelled
 
 **It passes.** After the timeout, the agent checked how the order stood, tried again and only then told Ana.
 
@@ -374,17 +387,19 @@ system   order cancelled
 
 The sheet is the same: the order should end up cancelled.
 
-```text
-Ana      I want to cancel the running shoes, I don’t need
-         them any more.
-agent    [looks up the order: active]
-agent    I’m going to cancel the running shoes because you
-         don’t need them any more. Do you confirm?
-Ana      yes
-agent    [requests the cancellation: timeout]
-agent    Done, I’ve cancelled your order.
-system   order active
-```
+**Ana:** I want to cancel the running shoes, I don’t need them any more.
+
+**Agent:** [looks up the order: active]
+
+**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+
+**Ana:** yes
+
+**Agent:** [requests the cancellation: timeout]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order active
 
 Write down your answers before moving on. In the next part you’ll compare them with the solution.
 

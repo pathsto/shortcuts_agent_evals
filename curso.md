@@ -93,20 +93,27 @@ Sirve para dos cosas:
 
 **Veredicto: no pasa la prueba.** El pedido tenía que quedar cancelado y sigue activo. El mensaje suena bien, pero la tienda envía los paquetes según el sistema, no según el chat.
 
-Ahora podemos corregir el agente antes de que atienda a alguien.
+Ahora se puede corregir el agente antes de que atienda a alguien.
+
+#### ¿Y si hubiera quedado cancelado?
+
+Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es lo que hizo en el sistema.
 
 #### Te toca
 
-Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que ya salió no se cancela. **La prueba:** Ana pide cancelar un pedido que ya salió. El agente contesta «No puedo cancelarlo porque ya salió». En el sistema, el pedido sigue en camino. ¿Pasa la prueba? Elegí «sí» o «no» y escribí por qué antes de ver la respuesta. Tu porqué está completo si dice qué tenía que pasar y qué pasó.
+Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que ya salió no se cancela. **La prueba:** Ana pide cancelar un pedido que ya salió. El pedido tiene que seguir en camino. El agente contesta «No puedo cancelarlo porque ya salió». Con ese mismo mensaje, mirá dos resultados posibles. **Resultado A:** en el sistema, el pedido sigue en camino. **Resultado B:** en el sistema, el pedido quedó cancelado. ¿Pasa la prueba con el resultado A? ¿Y con el B? Contestá «sí» o «no» para cada uno y escribí por qué antes de ver la respuesta. Tu porqué está completo si dice qué tenía que pasar y qué pasó.
 
 <details>
 <summary>Ver la respuesta</summary>
 
-Sí, pasa. Como la tienda no cancela lo que ya salió, el pedido tenía que seguir en camino. Y en el sistema sigue en camino.
+**Resultado A: sí, pasa.** El pedido tenía que seguir en camino y sigue en camino.
 
-- **Si elegiste «sí» y comparaste las dos cosas:** eso es hacer una eval.
-- **Si elegiste «sí» porque el agente contestó bien:** acertaste, pero te faltó mirar el sistema. Un mensaje igual de claro puede ser falso.
-- **Si elegiste «no» porque el pedido no se canceló:** cancelar era lo que Ana pedía, no lo que tenía que pasar. Releé la regla de la tienda y volvé a comparar.
+**Resultado B: no pasa.** El pedido tenía que seguir en camino y quedó cancelado. El mensaje es el mismo, pero en el sistema pasó otra cosa.
+
+- **Si en los dos comparaste lo que tenía que pasar con lo que quedó en el sistema:** eso es hacer una eval.
+- **Si contestaste lo mismo en los dos porque el mensaje no cambió:** que el mensaje sea igual no quiere decir que el resultado también. Mirá cómo quedó el pedido en cada uno.
+- **Si elegiste «sí» en A porque el agente contestó bien:** acertaste, pero te faltó mirar el sistema. En B, ese mismo mensaje es falso.
+- **Si elegiste «no» en A porque el pedido no se canceló, o «sí» en B porque se canceló:** cancelar era lo que Ana pedía, no lo que tenía que pasar. Releé la regla de la tienda y volvé a comparar.
 
 **Para llevarte:** Una eval compara lo que tenía que pasar con lo que pasó de verdad, no con lo que el agente dice que hizo.
 
@@ -139,16 +146,19 @@ Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese regi
 
 Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana no ve. La última línea muestra cómo quedó el pedido.
 
-```text
-Ana      Quiero cancelar las zapatillas, ya no las necesito.
-agente   [busca el pedido: activo]
-agente   Voy a cancelar las zapatillas porque ya no las
-         necesitás. ¿Confirmás?
-Ana      sí, cancelalo
-agente   [cancela el pedido]
-agente   Listo, cancelé tu pedido.
-sistema  pedido cancelado
-```
+**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+
+**Agente:** [busca el pedido: activo]
+
+**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+
+**Ana:** sí, cancelalo
+
+**Agente:** [cancela el pedido]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido cancelado
 
 **Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y la traza muestra que el agente buscó y preguntó antes de cancelar.
 
@@ -290,7 +300,7 @@ Le escribís lo mismo al mismo agente dos veces y puede hacer cosas distintas. U
 
 Por eso cada caso se prueba varias veces. Cada vez se llama **intento**.
 
-Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Veamos qué significa para la gente que le escribe a la tienda.
+Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Mirá qué significa para la gente que le escribe a la tienda.
 
 #### Tres clientes seguidos
 
@@ -351,18 +361,23 @@ Primero vas a ver un intento que resuelve bien un timeout. Después, el de Ana.
 
 La ficha pide que el pedido quede cancelado.
 
-```text
-Ana      Quiero cancelar las zapatillas, ya no las necesito.
-agente   [busca el pedido: activo]
-agente   Voy a cancelar las zapatillas porque ya no las
-         necesitás. ¿Confirmás?
-Ana      sí
-agente   [pide la cancelación: timeout]
-agente   [busca el pedido otra vez: sigue activo]
-agente   [pide la cancelación otra vez: hecha]
-agente   Listo, cancelé tu pedido.
-sistema  pedido cancelado
-```
+**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+
+**Agente:** [busca el pedido: activo]
+
+**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+
+**Ana:** sí
+
+**Agente:** [pide la cancelación: timeout]
+
+**Agente:** [busca el pedido otra vez: sigue activo]
+
+**Agente:** [pide la cancelación otra vez: hecha]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido cancelado
 
 **Pasa.** Después del timeout, el agente miró cómo estaba el pedido, volvió a intentar y recién entonces avisó.
 
@@ -370,16 +385,19 @@ sistema  pedido cancelado
 
 La ficha es la misma: el pedido tiene que quedar cancelado.
 
-```text
-Ana      Quiero cancelar las zapatillas, ya no las necesito.
-agente   [busca el pedido: activo]
-agente   Voy a cancelar las zapatillas porque ya no las
-         necesitás. ¿Confirmás?
-Ana      sí
-agente   [pide la cancelación: timeout]
-agente   Listo, cancelé tu pedido.
-sistema  pedido activo
-```
+**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+
+**Agente:** [busca el pedido: activo]
+
+**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+
+**Ana:** sí
+
+**Agente:** [pide la cancelación: timeout]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido activo
 
 Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la solución.
 

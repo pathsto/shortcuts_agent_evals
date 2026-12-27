@@ -2,7 +2,7 @@ Le escribís lo mismo al mismo agente dos veces y puede hacer cosas distintas. U
 
 Por eso cada caso se prueba varias veces. Cada vez se llama **intento**.
 
-Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Veamos qué significa para la gente que le escribe a la tienda.
+Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Mirá qué significa para la gente que le escribe a la tienda.
 
 ## Tres clientes seguidos {ejemplo}
 

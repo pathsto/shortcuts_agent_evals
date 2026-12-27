@@ -23,16 +23,19 @@ Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese regi
 
 Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana no ve. La última línea muestra cómo quedó el pedido.
 
-```text
-Ana      Quiero cancelar las zapatillas, ya no las necesito.
-agente   [busca el pedido: activo]
-agente   Voy a cancelar las zapatillas porque ya no las
-         necesitás. ¿Confirmás?
-Ana      sí, cancelalo
-agente   [cancela el pedido]
-agente   Listo, cancelé tu pedido.
-sistema  pedido cancelado
-```
+**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+
+**Agente:** [busca el pedido: activo]
+
+**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+
+**Ana:** sí, cancelalo
+
+**Agente:** [cancela el pedido]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido cancelado
 
 **Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y la traza muestra que el agente buscó y preguntó antes de cancelar.
 

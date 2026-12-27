@@ -1,5 +1,5 @@
 {
-  "original": "044655bb47af",
+  "original": "ba81e8bdea0e",
   "titulo": "Ana’s order: what an eval is",
   "fuentes": {
     "evals": {
@@ -11,9 +11,9 @@
   },
   "preguntas": {
     "estado": {
-      "enunciado": "Practise the same comparison with another order. **Shop rule:** orders that have shipped can’t be cancelled. **The test:** Ana asks to cancel an order that has already shipped. The agent replies “I can’t cancel it because it has already shipped.” In the system, the order is still on its way. Does it pass the test? Choose “yes” or “no” and write down why before you see the answer. Your reason is complete if it says what should have happened and what did happen.",
-      "respuesta_modelo": "Yes, it passes. The shop doesn’t cancel what has already shipped, so the order should have stayed on its way. And in the system it’s still on its way.",
-      "explicacion": "- **If you chose “yes” and compared the two things:** that’s what doing an eval is.\n- **If you chose “yes” because the agent gave a good reply:** you’re right, but you didn’t look at the system. An equally clear message can be false.\n- **If you chose “no” because the order wasn’t cancelled:** cancelling is what Ana asked for, not what should have happened. Reread the shop rule and compare again.\n\n**Takeaway:** An eval compares what should have happened with what really happened, not with what the agent says it did."
+      "enunciado": "Practise the same comparison with another order. **Shop rule:** orders that have shipped can’t be cancelled. **The test:** Ana asks to cancel an order that has already shipped. The order should stay on its way. The agent replies “I can’t cancel it because it has already shipped.” With that same message, look at two possible outcomes. **Outcome A:** in the system, the order is still on its way. **Outcome B:** in the system, the order ended up cancelled. Does it pass the test with outcome A? And with B? Answer “yes” or “no” for each one and write down why before you see the answer. Your reason is complete if it says what should have happened and what did happen.",
+      "respuesta_modelo": "**Outcome A: yes, it passes.** The order should have stayed on its way and it’s still on its way.\n\n**Outcome B: it fails.** The order should have stayed on its way and it ended up cancelled. The message is the same, but something else happened in the system.",
+      "explicacion": "- **If in both you compared what should have happened with what the system shows:** that’s what doing an eval is.\n- **If you gave the same answer for both because the message didn’t change:** the same message doesn’t mean the same outcome. Look at how the order ended up in each one.\n- **If you chose “yes” for A because the agent gave a good reply:** you’re right, but you didn’t look at the system. In B, that same message is false.\n- **If you chose “no” for A because the order wasn’t cancelled, or “yes” for B because it was:** cancelling is what Ana asked for, not what should have happened. Reread the shop rule and compare again.\n\n**Takeaway:** An eval compares what should have happened with what really happened, not with what the agent says it did."
     }
   }
 }

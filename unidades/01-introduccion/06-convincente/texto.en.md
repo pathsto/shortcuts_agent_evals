@@ -1,5 +1,5 @@
 ---
-original: 3d43a26a3ef3
+original: 89d086e2f4fd
 ---
 Back to the first day. The agent said “Done, I’ve cancelled your order” and the shoes arrived anyway. In this practice you’ll find the step that went wrong.
 
@@ -13,19 +13,23 @@ First you’ll see a trial that handles a timeout well. Then, Ana’s.
 
 The sheet says the order should end up cancelled.
 
-```text
-Ana      I want to cancel the running shoes, I don’t need
-         them any more.
-agent    [looks up the order: active]
-agent    I’m going to cancel the running shoes because you
-         don’t need them any more. Do you confirm?
-Ana      yes
-agent    [requests the cancellation: timeout]
-agent    [looks up the order again: still active]
-agent    [requests the cancellation again: done]
-agent    Done, I’ve cancelled your order.
-system   order cancelled
-```
+**Ana:** I want to cancel the running shoes, I don’t need them any more.
+
+**Agent:** [looks up the order: active]
+
+**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+
+**Ana:** yes
+
+**Agent:** [requests the cancellation: timeout]
+
+**Agent:** [looks up the order again: still active]
+
+**Agent:** [requests the cancellation again: done]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order cancelled
 
 **It passes.** After the timeout, the agent checked how the order stood, tried again and only then told Ana.
 
@@ -33,17 +37,19 @@ system   order cancelled
 
 The sheet is the same: the order should end up cancelled.
 
-```text
-Ana      I want to cancel the running shoes, I don’t need
-         them any more.
-agent    [looks up the order: active]
-agent    I’m going to cancel the running shoes because you
-         don’t need them any more. Do you confirm?
-Ana      yes
-agent    [requests the cancellation: timeout]
-agent    Done, I’ve cancelled your order.
-system   order active
-```
+**Ana:** I want to cancel the running shoes, I don’t need them any more.
+
+**Agent:** [looks up the order: active]
+
+**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+
+**Ana:** yes
+
+**Agent:** [requests the cancellation: timeout]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order active
 
 Write down your answers before moving on. In the next part you’ll compare them with the solution.
 

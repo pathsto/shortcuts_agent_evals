@@ -1,5 +1,5 @@
 ---
-original: d3f5a58aa3b8
+original: 4ad0d9ae35ff
 ---
 In the last lesson we prepared a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
 
@@ -26,17 +26,19 @@ We give the case to the agent and save everything that happens, step by step. Th
 
 Square brackets show what the agent does in the shop’s system, which Ana doesn’t see. The last line shows how the order ended up.
 
-```text
-Ana      I want to cancel the running shoes, I don’t need
-         them any more.
-agent    [looks up the order: active]
-agent    I’m going to cancel the running shoes because you
-         don’t need them any more. Do you confirm?
-Ana      yes, cancel it
-agent    [cancels the order]
-agent    Done, I’ve cancelled your order.
-system   order cancelled
-```
+**Ana:** I want to cancel the running shoes, I don’t need them any more.
+
+**Agent:** [looks up the order: active]
+
+**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+
+**Ana:** yes, cancel it
+
+**Agent:** [cancels the order]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order cancelled
 
 **Verdict: it passes.** The order ended up cancelled, as the sheet required. And the trace shows that the agent looked it up and asked before cancelling.
 

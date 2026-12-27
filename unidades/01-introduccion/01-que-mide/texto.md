@@ -33,4 +33,8 @@ Sirve para dos cosas:
 
 **Veredicto: no pasa la prueba.** El pedido tenía que quedar cancelado y sigue activo. El mensaje suena bien, pero la tienda envía los paquetes según el sistema, no según el chat.
 
-Ahora podemos corregir el agente antes de que atienda a alguien.
+Ahora se puede corregir el agente antes de que atienda a alguien.
+
+## ¿Y si hubiera quedado cancelado? {ejemplo}
+
+Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es lo que hizo en el sistema.

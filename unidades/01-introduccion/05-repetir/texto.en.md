@@ -1,11 +1,11 @@
 ---
-original: d211887170f6
+original: b80ff97ade3c
 ---
 Write the same thing to the same agent twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
 
 That’s why each case is tested several times. Each time is called a **trial**.
 
-Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Let’s see what it means for the people who write to the shop.
+Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Here’s what it means for the people who write to the shop.
 
 ## Three customers in a row {ejemplo}
 
