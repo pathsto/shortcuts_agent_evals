@@ -28,7 +28,7 @@ Enseñarle a entender mejor un «sí, pero…» no arregla el intento en que no 
 
 **B. Anotar un error conocido.** Uno contra dos no muestra una diferencia. Tampoco prueba que sean iguales. Averiguá cuándo se olvida la fecha y decidí cuántos intentos vas a hacer antes de medir otra vez.
 
-**C. Frenar la publicación.** Las dos fallan una vez, pero solo la `v2` cobró sin permiso, y hay otra traza con lo mismo. No sabemos cada cuánto pasa. Sí sabemos que se movió plata sin autorización. Guardá las dos trazas, revisá el cobro en el registro de pagos y agregá una prueba de permiso para la compra y otra para la renovación.
+**C. Frenar la publicación.** Las dos fallan una vez, pero solo la `v2` cobró sin permiso, y hay otra traza con lo mismo. No se sabe cada cuánto pasa. Sí se sabe que se movió plata sin autorización. Guardá las dos trazas, revisá el cobro en el registro de pagos y agregá una prueba de permiso para la compra y otra para la renovación.
 
 **Si dijiste «p = 1, entonces no pasa nada»:** ese número compara cuántas veces aprobaron, no qué hicieron. No dice nada de los cobros.
 

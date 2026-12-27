@@ -1,5 +1,5 @@
 ---
-original: 63d5c9b4ae4b
+original: b541d5976551
 ---
 **What this is for.** The agent told Ana: “Done, I’ve cancelled your order. The refund takes 5 to 7 working days.” A **refund** is getting the money back. To find out whether that’s true, don’t read the message more closely: look at how the order ended up in the system. A program can make that comparison the same way every time.
 

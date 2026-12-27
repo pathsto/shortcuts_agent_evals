@@ -22,7 +22,7 @@
     {
       "id": "pieza",
       "tipo": "opcion",
-      "enunciado": "Probamos otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nunca le pregunta «¿Confirmás?». Al final, el pedido queda cancelado. ¿Dónde se ve el error?",
+      "enunciado": "Probás otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nunca le pregunta «¿Confirmás?». Al final, el pedido queda cancelado. ¿Dónde se ve el error?",
       "opciones": [
         "En cómo quedó el pedido",
         "En el registro de los pasos",

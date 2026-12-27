@@ -1,5 +1,5 @@
 ---
-original: fad3950ae1ca
+original: 42373d788f66
 ---
 # The cheapest trial can end up costing more
 
@@ -14,7 +14,7 @@ There are two sums, using the same bill:
 
 ## A worked example: the bill for one conversation
 
-A language model charges for the text it reads and the text it writes. It’s measured in **tokens**, small pieces of text. In this shop we count roughly one token for every four letters.
+A language model charges for the text it reads and the text it writes. It’s measured in **tokens**, small pieces of text. In this shop, you count roughly one token for every four letters.
 
 The prices are made up: a million tokens cost 3 dollars when the agent reads them (**input**) and 15 when it writes them (**output**).
 

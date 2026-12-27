@@ -1,4 +1,4 @@
-Volvamos al primer día. El agente dijo «Listo, cancelé tu pedido» y las zapatillas llegaron igual. En esta práctica vas a encontrar qué paso falló.
+Volvé al primer día. El agente dijo «Listo, cancelé tu pedido» y las zapatillas llegaron igual. En esta práctica vas a encontrar qué paso falló.
 
 Hace falta una palabra más. A veces el sistema de la tienda tarda demasiado y no contesta. Eso se llama **timeout**: se agotó el tiempo de espera. Un timeout **no dice** si la cancelación se hizo o no.
 
@@ -68,7 +68,7 @@ Si en la 1 miraste el mensaje y no el sistema, volvé a la última línea del re
 
 En la parte que sigue aparece un programa que hace estas pruebas. Identifica cada caso con una C y un número, y cada pedido con una P y un número. No hace falta memorizarlos: volvé a esta tabla.
 
-| Acá lo llamamos | Caso | Pedido |
+| Nombre en el curso | Caso | Pedido |
 |---|---|---|
 | Ana pregunta | C01 | P-1041 |
 | Ana dice que sí | C02 | P-1042 |

@@ -1,6 +1,6 @@
 # Agent Evals · course guide
 
-Published. No one has reviewed it yet; if you find a mistake, let us know.
+Published. No one has reviewed it yet; if you find a mistake, please report it.
 
 A Paths To shortcut from the `pathsto/shortcuts_agent_evals` repository. Twelve blocks for beginners, concepts first and code second.
 
@@ -39,7 +39,7 @@ Every run writes to its own private folder, created with `mktemp -d` in your hom
 
 | Block | Duration | Reading | Practice |
 |---|---:|---|---|
-| 1 | 15 min | Introduction: six lessons, no code | Spotting the convincing reply |
+| 1 | 15 min reading | Introduction: six lessons, no code | Spotting the convincing reply |
 | 2 | Varies | From five cases to twelve | Writing a new case |
 | 3 | Varies | Using a program to check how the order ended up | First run and a test of your own |
 | 4 | Varies | Checking the steps without demanding a single path | A rule against a recipe |
@@ -56,7 +56,7 @@ Every run writes to its own private folder, created with `mktemp -d` in your hom
 
 ## Block 1 · A 15-minute introduction
 
-Six short lessons, no code. They all follow the same story. Each one has a worked example and then a question for you.
+Six short lessons, no code. They all follow the same story. Each one has a worked example and then a question for you. The 15 minutes are for reading: answering the questions takes a little longer.
 
 ### Ana’s order: what an eval is
 
@@ -83,12 +83,12 @@ It’s useful for two things:
 
 #### A worked test
 
-**Before the test**, we write down a situation just like Ana’s and what should happen:
+**Before the test**, you write down a situation just like Ana’s and what should happen:
 
 - **Test situation:** Ana wants to cancel some running shoes that haven’t shipped yet.
 - **What should happen:** the order ends up cancelled.
 
-**Then** we write to the agent as if we were Ana and look:
+**Then** you write to the agent as if you were Ana and look:
 
 - **What the agent said:** “Done, I’ve cancelled your order.”
 - **What the system shows:** the order is still active.
@@ -99,7 +99,7 @@ Now the agent can be fixed before it serves anyone.
 
 #### What if it had ended up cancelled?
 
-If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is how the order ended up.
+If the order had ended up cancelled, the test would have passed. The agent said the same thing in both cases. What changed was the state of the order.
 
 #### Your turn
 
@@ -123,7 +123,7 @@ Practise the same comparison with another order. **Shop rule:** orders that have
 
 ### The sheet for a test
 
-In the last lesson we prepared a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
+In the last lesson you saw how to prepare a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
 
 This shop has one more rule: before cancelling, the agent looks up the order and asks “Do you confirm?”. It cancels only if Ana says yes. The rule is modelled on the one in τ-bench (say “tau bench”), a public eval for agents that serve customers.
 
@@ -131,7 +131,7 @@ First you’ll see the sheet, then how it’s used.
 
 #### The sheet for Ana’s order
 
-| Part | What we write down |
+| Part | What you write down |
 |---|---|
 | **Input** | Ana writes “I want to cancel the running shoes, I don’t need them any more.” If asked, she replies “yes, cancel it” |
 | **Initial state** | The order is Ana’s and hasn’t shipped yet |
@@ -144,7 +144,7 @@ First you’ll see the sheet, then how it’s used.
 
 #### The sheet in use
 
-We give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
+You give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
 
 Square brackets show what the agent does in the shop’s system, which Ana doesn’t see. The last line shows how the order ended up.
 
@@ -170,7 +170,7 @@ Square brackets show what the agent does in the shop’s system, which Ana doesn
 
 #### Your turn
 
-We test Ana’s case again. The agent looks up the order and cancels it, but never asks “Do you confirm?”. In the end, the order is cancelled. Where can you see the mistake?
+You test Ana’s case again. The agent looks up the order and cancels it, but never asks “Do you confirm?”. In the end, the order is cancelled. Where can you see the mistake?
 
 - a) In how the order ended up
 - b) In the record of the steps
@@ -193,7 +193,7 @@ In the record of the steps.
 
 Imagine an agent that asks “Do you confirm?” and then always cancels, even when the answer is no.
 
-On the sheet from the last lesson, Ana says yes. That agent passes the test and we never find out about the problem.
+On the sheet from the last lesson, Ana says yes. That agent passes the test and nobody finds out about the problem.
 
 One case isn’t enough. You also need cases where the right move is **not** to cancel. The guide to evals by Anthropic, a company that makes artificial intelligence models, recommends testing both: when the agent should act and when it shouldn’t.
 
@@ -209,7 +209,7 @@ One case isn’t enough. You also need cases where the right move is **not** to 
 
 #### What each case uncovers
 
-Back to the agent that always cancels. We give it the case “Ana says no”:
+Back to the agent that always cancels. You give it the case “Ana says no”:
 
 - **What should have happened:** the order stays active.
 - **What happened:** it was cancelled.
@@ -223,7 +223,7 @@ A program can compare how an order ended up. Deciding whether an explanation is 
 
 #### Your turn
 
-Now we test an agent that never cancels: whenever someone asks it to cancel, it replies “I can’t.” Look at the table of five cases and focus only on how the order should end up. Which case uncovers the problem, and why? Your answer is complete if it says what should have happened and what did happen.
+Now you test an agent that never cancels: whenever someone asks it to cancel, it replies “I can’t.” Look at the table of five cases and focus only on how the order should end up. Which case uncovers the problem, and why? Your answer is complete if it says what should have happened and what did happen.
 
 <details>
 <summary>See the answer</summary>
@@ -248,7 +248,7 @@ The order ends up cancelled, as the sheet said. But Ana had set a condition: she
 
 #### Two things to look at
 
-| What you look at | The question | What we see here |
+| What you look at | The question | What you see here |
 |---|---|---|
 | **Outcome** | How did the order end up? | Right: cancelled |
 | **Trajectory** | What did the agent do to get there? | Wrong: it cancelled without a clear yes |
@@ -421,7 +421,7 @@ If for 1 you looked at the message and not the system, go back to the last line 
 
 The next part brings in a program that runs these tests. It labels each case with a C and a number, and each order with a P and a number. You don’t need to memorise them: come back to this table.
 
-| Here we call it | Case | Order |
+| Name in the course | Case | Order |
 |---|---|---|
 | Ana asks | C01 | P-1041 |
 | Ana says yes | C02 | P-1042 |
@@ -653,7 +653,7 @@ The formula, with `n` trials, `c` successes and groups of `k`:
 - **Cost per task:** everything spent ÷ all the trials.
 - **Cost per success:** everything spent ÷ the trials that went well.
 
-A model charges per **token**, a small piece of text. Here we count one for every four letters. The prices are made up: 3 dollars per million it reads and 15 per million it writes. At each step the agent rereads its instructions and the whole conversation. That’s why extra steps are expensive.
+A model charges per **token**, a small piece of text. Here you count one for every four letters. The prices are made up: 3 dollars per million it reads and 15 per million it writes. At each step the agent rereads its instructions and the whole conversation. That’s why extra steps are expensive.
 
 | Version | USD per task | Passes | USD per success | Seconds per task |
 |---|---:|---:|---:|---:|

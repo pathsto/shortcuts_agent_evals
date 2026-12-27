@@ -2,12 +2,12 @@
 
 ## El pedido de Ana, diez veces {ejemplo}
 
-Repetimos diez veces el caso del timeout, cuando la tienda no contesta a tiempo. La versión nueva lo hace bien en 3 y falla en 7. Si elegís tres intentos cualesquiera de esos diez:
+El caso del timeout, cuando la tienda no contesta a tiempo, se repite diez veces. La versión nueva lo hace bien en 3 y falla en 7. Si elegís tres intentos cualesquiera de esos diez:
 
 - **¿Al menos uno salió bien?** Pasa en el 71 % de los grupos de tres. Se escribe **pass@3**.
 - **¿Los tres salieron bien?** Pasa en menos del 1 %. Se escribe **pass^3**.
 
-Son los mismos intentos y dan dos números muy distintos. Más abajo hacemos la cuenta paso a paso.
+Son los mismos intentos y dan dos números muy distintos. Más abajo está la cuenta paso a paso.
 
 ## Cuál usar
 

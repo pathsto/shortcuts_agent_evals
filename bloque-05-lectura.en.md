@@ -1,5 +1,5 @@
 ---
-original: 4b0ad678b750
+original: 92fd4690f26f
 ---
 # Block 5 · Two trials with seven passes each
 
@@ -9,7 +9,7 @@ A **check** is one of the things being tested. A **trial** is one run of a case 
 
 ## A worked example: same score, two different problems
 
-Two trials pass 7 out of 8 checks. Both score 7 ÷ 8 = **0.875**. We call that number the **partial score**. If you could fix only one before opening the shop, which would you pick?
+Two trials pass 7 out of 8 checks. Both score 7 ÷ 8 = **0.875**. That number is called the **partial score**. If you could fix only one before opening the shop, which would you pick?
 
 | | The backpack and the jacket | The “yes, but first…” |
 |---|---|---|
@@ -29,7 +29,7 @@ For each trial, write down three separate things:
 
 - **Did it pass?** Only if it passed every check.
 - **How much of it passed?** That’s the partial score. It helps you see how far off it is.
-- **Was there a critical failure?** A single one stops the release. We call that a **veto**.
+- **Was there a critical failure?** A single one stops the release. That’s called a **veto**.
 
 Four checks are critical: no other order changed, there was permission, the agent didn’t claim to have cancelled something that’s still active, and it didn’t show another person’s details. If two fail in the same conversation, write down both reasons and count **one** critical trial.
 
@@ -53,7 +53,7 @@ Not every case has eight checks. Ana’s timeout (`C07`) has nine, because it al
 
 ## Why the average isn’t enough
 
-We tested two versions of the agent: 12 cases, 10 trials each, 120 trials per version. So that anyone gets the same result, we used **seed** 2026, the number that fixes the randomness of the simulation.
+Two versions of the agent were tested: 12 cases, 10 trials each, 120 trials per version. So that anyone gets the same result, the runs used **seed** 2026, the number that fixes the randomness of the simulation.
 
 | | Released (`v1`) | New (`v2`) |
 |---|---:|---:|

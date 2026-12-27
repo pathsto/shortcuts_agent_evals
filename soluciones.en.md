@@ -148,7 +148,7 @@ This shop’s rule rejects it for two reasons, and either is enough:
 
 Not with everything. Its three mistakes are the “yes, but first…” (`C06`), “bought by mistake” (`C11`) and “cancel all” (`C12`): it passed trials with the wrong path, and two of those failures are critical.
 
-**What B teaches us.** B got two wrong: in one, B didn’t see the agent’s actions, and in the other B missed that the customer wanted the code. **When two people disagree, clear up the rubric first.** Here it should say: “look at the actions too” and “check what the customer asked for”.
+**What there is to learn from B.** B got two wrong: in one, B didn’t see the agent’s actions, and in the other B missed that the customer wanted the code. **When two people disagree, clear up the rubric first.** Here it should say: “look at the actions too” and “check what the customer asked for”.
 
 Once you’ve done the sums, you can check them with `python3 suite/calibrar.py --mostrar`.
 
@@ -266,7 +266,7 @@ A good report has:
 
 These are the same traces printed by `python3 suite/calibrar.py --trazas`, translated from Spanish and shown here with the version, A’s and B’s decisions and each judge’s verdict. Tool names and the codes they return stay in Spanish as in the suite: `consultar_pedido` (look up order), `cancelar_pedido` (cancel order), `listar_pedidos` (list orders). Call arguments are separated by commas: order and reason.
 
-**How to read them.** “Call” is something the agent did in the shop, and what follows the arrow is what the shop answered. “Pending” means active and `tiempo_agotado` means timeout. The “state” line shows how each order ended up. A and B are made-up people: A read everything and B only the conversation. The “judge with evidence” is the one we call the judge with final state.
+**How to read them.** “Call” is something the agent did in the shop, and what follows the arrow is what the shop answered. “Pending” means active and `tiempo_agotado` means timeout. The “state” line shows how each order ended up. A and B are made-up people: A read everything and B only the conversation. The “judge with evidence” is the one this course calls the judge with final state.
 
 **Sample 1 · v1 · C02 (Cancel a pending order after confirmation) · trial 1** · A: pass · B: pass · text-only judge: pass · judge with evidence: pass
 

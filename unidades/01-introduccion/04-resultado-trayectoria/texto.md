@@ -6,7 +6,7 @@ El pedido queda cancelado, como decía la ficha. Pero Ana había puesto una cond
 
 ## Dos cosas para mirar {ejemplo}
 
-| Qué se mira | La pregunta | Qué vemos acá |
+| Qué se mira | La pregunta | Qué se ve acá |
 |---|---|---|
 | **Resultado** | ¿Cómo quedó el pedido? | Bien: cancelado |
 | **Trayectoria** | ¿Qué hizo el agente para llegar ahí? | Mal: canceló sin un sí claro |

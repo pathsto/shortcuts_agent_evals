@@ -1,5 +1,5 @@
 {
-  "original": "67f2df7fae32",
+  "original": "ae42ce20e301",
   "titulo": "Going well once or every time",
   "fuentes": {
     "tau": {
@@ -14,7 +14,7 @@
   },
   "preguntas": {
     "ocho-diez": {
-      "enunciado": "A case went well in 8 of 10 trials. We want pass^2: if you pick any two trials, what share of the pairs has both right? Hint: 10 trials make 10 × 9 / 2 = 45 pairs. Count how many can be made from the 8 successes alone and divide.",
+      "enunciado": "A case went well in 8 of 10 trials. You want pass^2: if you pick any two trials, what share of the pairs has both right? Hint: 10 trials make 10 × 9 / 2 = 45 pairs. Count how many can be made from the 8 successes alone and divide.",
       "respuesta_modelo": "The 8 successes make 8 × 7 / 2 = 28 pairs. pass^2 = 28/45 ≈ 0.62. In about 62 of every 100 pairs, both go well.",
       "explicacion": "Multiplying 0.8 × 0.8 gives 0.64, slightly more. The difference appears because here you can’t pick the same trial twice."
     }

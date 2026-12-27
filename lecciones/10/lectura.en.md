@@ -1,5 +1,5 @@
 ---
-original: d86a8b46c805
+original: e6731fa2c7ac
 ---
 # Does it fail more, or fail differently?
 
@@ -29,10 +29,10 @@ Imagine the two versions are equally good. There were two failures in the 20 tri
 
 1. **How many pairs of trials are there?** 20 × 19 / 2 = 190. You divide by two because the order doesn’t matter.
 2. **In how many do both failures belong to the new version?** 10 × 9 / 2 = 45.
-3. **And to the released one?** Another 45. We count them too, because we’re asking about a difference in either direction.
+3. **And to the released one?** Another 45. They count too, because the question is about a difference in either direction.
 4. **Add them up:** 90 out of 190 ≈ **0.47**.
 
-Even if they were equal, something like this would happen almost half the time. **With this data we can’t say the new one fails more.** We can’t say they’re equal either.
+Even if they were equal, something like this would happen almost half the time. **With this data you can’t say the new one fails more.** You can’t say they’re equal either.
 
 This sum is called **Fisher’s exact test**, and the result is a **p-value**. The smaller it is, the more unusual that difference would be by chance. It isn’t the probability that the versions are equal. For other numbers, a program such as SciPy works it out.
 

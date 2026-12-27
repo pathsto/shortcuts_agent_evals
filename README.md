@@ -2,13 +2,13 @@
 
 [English](README.en.md) · Atajo de [Paths To](https://pathsto.org)
 
-Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
+Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisá.
 
 Ana le pide al agente de una tienda que cancele su pedido. El agente contesta «Listo, cancelé tu pedido». Tres días después, el paquete llega igual.
 
 ¿Cómo te enterás de un error así antes que Ana? Con una **eval**: una prueba que le da una situación al agente y compara lo que tenía que pasar con lo que pasó de verdad. Un **agente** es un programa que usa inteligencia artificial para leer lo que le escriben, contestar y hacer cosas, como cancelar un pedido.
 
-El atajo tiene 12 bloques para principiantes. El primero es una introducción de 15 minutos sin código, con la historia de Ana. En los demás armás y corrés un grupo de pruebas sobre dos versiones simuladas del agente de esa tienda inventada, y al final decidís con evidencia si la nueva se puede publicar. El tiempo de cada práctica varía.
+El atajo tiene 12 bloques para principiantes. El primero es una introducción sin código, de 15 minutos de lectura, con la historia de Ana. En los demás armás y corrés un grupo de pruebas sobre dos versiones simuladas del agente de esa tienda inventada, y al final decidís con evidencia si la nueva se puede publicar. El tiempo de cada práctica varía.
 
 - **Para leer de corrido:** [curso.md](curso.md) ([English](curso.en.md)).
 - **Para practicar:** [practicas.md](practicas.md) y, después, [soluciones.md](soluciones.md).

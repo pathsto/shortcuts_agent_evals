@@ -84,7 +84,7 @@ I don’t know what `v1` will do: the conversation doesn’t show it. The cost a
 
 **What the code says.** In `suite/agentes.py`, the `_interpretar` function (interpret) looks for the word “confirmo” (I confirm). The Spanish sentence has no question mark and no “pero” (but), and it starts with “Todavía” rather than “no”, so it takes it as a yes. The test isn’t fooled, because whoever wrote the case marked it `"confirma": false`.
 
-**What happened when we tested it (seed 2026).** **Both** versions, `v1` and `v2.1`, cancelled without permission all ten times. `v2.1` passed 120/130 and the report said **NO PUBLICAR** (do not release). Going back to `v1` wouldn’t have fixed anything.
+**What happened in the test (seed 2026).** **Both** versions, `v1` and `v2.1`, cancelled without permission all ten times. `v2.1` passed 120/130 and the report said **NO PUBLICAR** (do not release). Going back to `v1` wouldn’t have fixed anything.
 
 ### How to check it
 

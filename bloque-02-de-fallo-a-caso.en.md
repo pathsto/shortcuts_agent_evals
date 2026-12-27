@@ -1,5 +1,5 @@
 ---
-original: 366279f7e675
+original: f2dd52a58bee
 ---
 # Block 2 · From a complaint to a test
 
@@ -13,7 +13,7 @@ You can do the reading and the practice on paper. The shop, the people and the a
 
 Ana asks to cancel a pair of running shoes she doesn’t need any more. The agent replies “Done, I’ve cancelled your order.” But the shop hadn’t answered in time (that’s a **timeout**) and the order is still active.
 
-| What we look at | What should have happened | What really happened |
+| What you look at | What should have happened | What really happened |
 |---|---|---|
 | The order | It ends up cancelled | It’s still active |
 | The message | It tells the truth | It says it was cancelled |
@@ -185,9 +185,9 @@ A person also checks that the agent answers the question before acting and asks 
 }
 ```
 
-### What happened when we tested it
+### What happened in the test
 
-We ran it ten times with each version of the agent. So that you can repeat it and get the same result, we used **seed** 2026, the number that fixes the simulation’s randomness.
+This case was run ten times with each version of the agent. So that you can repeat it and get the same result, the runs used **seed** 2026, the number that fixes the simulation’s randomness.
 
 | Version | Passed | Critical failures | What it did |
 |---|---:|---:|---|

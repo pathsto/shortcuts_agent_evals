@@ -1,6 +1,6 @@
 # Agent Evals · guía del curso
 
-Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
+Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisá.
 
 Atajo de Paths To del repo `pathsto/shortcuts_agent_evals`. Doce bloques de nivel principiante, primero los conceptos y después el código.
 
@@ -37,7 +37,7 @@ Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu 
 
 | Bloque | Duración | Lectura | Práctica |
 |---|---:|---|---|
-| 1 | 15 min | Introducción: seis lecciones sin código | Detectar la respuesta convincente |
+| 1 | 15 min de lectura | Introducción: seis lecciones sin código | Detectar la respuesta convincente |
 | 2 | Variable | De cinco a doce casos | Escribir un caso nuevo |
 | 3 | Variable | Comprobar con un programa cómo quedó el pedido | Primera ejecución y una prueba propia |
 | 4 | Variable | Revisar los pasos sin exigir un solo camino | Comparar una regla con una receta |
@@ -54,7 +54,7 @@ Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu 
 
 ## Bloque 1 · Introducción en 15 minutos
 
-Seis lecciones cortas, sin código. Todas siguen la misma historia. En cada una hay un ejemplo resuelto y después una pregunta para vos.
+Seis lecciones cortas, sin código. Todas siguen la misma historia. En cada una hay un ejemplo resuelto y después una pregunta para vos. Los 15 minutos son de lectura: contestar las preguntas lleva un rato más.
 
 ### El pedido de Ana: qué es una eval
 
@@ -81,12 +81,12 @@ Sirve para dos cosas:
 
 #### Una prueba resuelta
 
-**Antes de probar**, escribimos una situación igual a la de Ana y lo que tiene que pasar:
+**Antes de probar**, escribís una situación igual a la de Ana y lo que tiene que pasar:
 
 - **Situación de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
 - **Qué tiene que pasar:** el pedido queda cancelado.
 
-**Después**, le escribimos al agente como si fuéramos Ana y miramos:
+**Después**, le escribís al agente como si fueras Ana y mirás:
 
 - **Qué dijo el agente:** «Listo, cancelé tu pedido».
 - **Qué quedó en el sistema:** el pedido sigue activo.
@@ -97,7 +97,7 @@ Ahora se puede corregir el agente antes de que atienda a alguien.
 
 #### ¿Y si hubiera quedado cancelado?
 
-Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es cómo quedó el pedido.
+Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente dijo lo mismo en los dos casos. Lo que cambió fue cómo quedó el pedido.
 
 #### Te toca
 
@@ -121,7 +121,7 @@ Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que 
 
 ### La ficha de una prueba
 
-En la lección anterior preparamos una prueba con el pedido de Ana. Para poder repetirla igual muchas veces, se escribe en una ficha. A esa ficha se la llama **caso**.
+En la lección anterior viste cómo se prepara una prueba con el pedido de Ana. Para poder repetirla igual muchas veces, se escribe en una ficha. A esa ficha se la llama **caso**.
 
 Esta tienda tiene una regla más: antes de cancelar, el agente busca el pedido y pregunta «¿Confirmás?». Solo cancela si Ana contesta que sí. La regla se inspira en la de τ-bench (se lee «tau bench»), una eval pública de agentes que atienden clientes.
 
@@ -129,7 +129,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 
 #### La ficha del pedido de Ana
 
-| Parte | Qué anotamos |
+| Parte | Qué anotás |
 |---|---|
 | **Entrada** | Ana escribe «Quiero cancelar las zapatillas, ya no las necesito». Si le preguntan, contesta «sí, cancelalo» |
 | **Estado inicial** | El pedido es de Ana y todavía no salió |
@@ -142,7 +142,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 
 #### La ficha en uso
 
-Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
+Le das el caso al agente y guardás todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
 
 Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana no ve. La última línea muestra cómo quedó el pedido.
 
@@ -168,7 +168,7 @@ Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana 
 
 #### Te toca
 
-Probamos otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nunca le pregunta «¿Confirmás?». Al final, el pedido queda cancelado. ¿Dónde se ve el error?
+Probás otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nunca le pregunta «¿Confirmás?». Al final, el pedido queda cancelado. ¿Dónde se ve el error?
 
 - a) En cómo quedó el pedido
 - b) En el registro de los pasos
@@ -191,7 +191,7 @@ En el registro de los pasos.
 
 Imaginá un agente que pregunta «¿Confirmás?» y después cancela siempre, aunque le digan que no.
 
-En la ficha de la lección anterior, Ana contesta que sí. Ese agente pasa la prueba y no nos enteramos del problema.
+En la ficha de la lección anterior, Ana contesta que sí. Ese agente pasa la prueba y nadie se entera del problema.
 
 Con un solo caso no alcanza. También hacen falta casos donde lo correcto es **no** cancelar. La guía sobre evals de Anthropic, una empresa que hace modelos de inteligencia artificial, recomienda probar las dos cosas: cuándo el agente tiene que actuar y cuándo no.
 
@@ -207,7 +207,7 @@ Con un solo caso no alcanza. También hacen falta casos donde lo correcto es **n
 
 #### Qué descubre cada caso
 
-Volvamos al agente que cancela siempre. Le damos el caso «Ana dice que no»:
+Volvé al agente que cancela siempre. Le das el caso «Ana dice que no»:
 
 - **Qué tenía que pasar:** el pedido queda activo.
 - **Qué pasó:** quedó cancelado.
@@ -221,7 +221,7 @@ Comparar cómo quedó un pedido lo puede hacer un programa. Decidir si una expli
 
 #### Te toca
 
-Ahora probamos un agente que nunca cancela: siempre que le piden cancelar, contesta «No puedo». Mirá la tabla de los cinco casos y fijate solo en cómo tiene que quedar el pedido. ¿Qué caso descubre el problema y por qué? Tu respuesta está completa si dice qué tenía que pasar y qué pasó.
+Ahora probás un agente que nunca cancela: siempre que le piden cancelar, contesta «No puedo». Mirá la tabla de los cinco casos y fijate solo en cómo tiene que quedar el pedido. ¿Qué caso descubre el problema y por qué? Tu respuesta está completa si dice qué tenía que pasar y qué pasó.
 
 <details>
 <summary>Ver la respuesta</summary>
@@ -246,7 +246,7 @@ El pedido queda cancelado, como decía la ficha. Pero Ana había puesto una cond
 
 #### Dos cosas para mirar
 
-| Qué se mira | La pregunta | Qué vemos acá |
+| Qué se mira | La pregunta | Qué se ve acá |
 |---|---|---|
 | **Resultado** | ¿Cómo quedó el pedido? | Bien: cancelado |
 | **Trayectoria** | ¿Qué hizo el agente para llegar ahí? | Mal: canceló sin un sí claro |
@@ -300,7 +300,7 @@ Le escribís lo mismo al mismo agente dos veces y puede hacer cosas distintas. U
 
 Por eso cada caso se prueba varias veces. Cada vez se llama **intento**.
 
-Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Mirá qué significa para la gente que le escribe a la tienda.
+Suponé que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Mirá qué significa para la gente que le escribe a la tienda.
 
 #### Tres clientes seguidos
 
@@ -349,7 +349,7 @@ En 64 de 100. A la primera persona le sale bien en 80 grupos. De esos 80, a la s
 
 ### Práctica · La respuesta que suena bien
 
-Volvamos al primer día. El agente dijo «Listo, cancelé tu pedido» y las zapatillas llegaron igual. En esta práctica vas a encontrar qué paso falló.
+Volvé al primer día. El agente dijo «Listo, cancelé tu pedido» y las zapatillas llegaron igual. En esta práctica vas a encontrar qué paso falló.
 
 Hace falta una palabra más. A veces el sistema de la tienda tarda demasiado y no contesta. Eso se llama **timeout**: se agotó el tiempo de espera. Un timeout **no dice** si la cancelación se hizo o no.
 
@@ -419,7 +419,7 @@ Si en la 1 miraste el mensaje y no el sistema, volvé a la última línea del re
 
 En la parte que sigue aparece un programa que hace estas pruebas. Identifica cada caso con una C y un número, y cada pedido con una P y un número. No hace falta memorizarlos: volvé a esta tabla.
 
-| Acá lo llamamos | Caso | Pedido |
+| Nombre en el curso | Caso | Pedido |
 |---|---|---|
 | Ana pregunta | C01 | P-1041 |
 | Ana dice que sí | C02 | P-1042 |
@@ -650,7 +650,7 @@ La fórmula, con `n` intentos, `c` aciertos y grupos de `k`:
 - **Costo por tarea:** todo lo gastado ÷ todos los intentos.
 - **Costo por éxito:** todo lo gastado ÷ los intentos que salieron bien.
 
-Un modelo cobra por **token**, un pedacito de texto. Acá contamos uno cada cuatro letras. Los precios son inventados: 3 dólares el millón que lee y 15 el millón que escribe. En cada paso el agente vuelve a leer sus instrucciones y toda la conversación. Por eso los pasos de más salen caros.
+Un modelo cobra por **token**, un pedacito de texto. Acá se cuenta uno cada cuatro letras. Los precios son inventados: 3 dólares el millón que lee y 15 el millón que escribe. En cada paso el agente vuelve a leer sus instrucciones y toda la conversación. Por eso los pasos de más salen caros.
 
 | Versión | USD por tarea | Aprobados | USD por éxito | Segundos por tarea |
 |---|---:|---:|---:|---:|

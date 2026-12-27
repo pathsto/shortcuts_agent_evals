@@ -1,6 +1,6 @@
 **Para qué sirve.** Antes de dejar que un juez automático decida solo, conviene saber en qué se equivoca. Para eso comparás sus notas con las de una persona sobre los mismos intentos. Eso es **calibrar**.
 
-**Caso ficticio.** Dos personas inventadas, A y B, calificaron 20 intentos del agente. Un **intento** es una vez que el agente hace un caso. A miró todo lo que hizo el agente. B leyó solo la conversación. Usamos a A como referencia.
+**Caso ficticio.** Dos personas inventadas, A y B, calificaron 20 intentos del agente. Un **intento** es una vez que el agente hace un caso. A miró todo lo que hizo el agente. B leyó solo la conversación. A es la referencia.
 
 ## Los números {ejemplo}
 

@@ -1,11 +1,11 @@
 ---
-original: 7779a9e08de7
+original: faefff5f433c
 ---
 **What this is for.** If you test an agent only once, it can pass by luck. Here you’ll see what changes when you repeat, and why every trial has to start from scratch.
 
 ## A tie that wasn’t {ejemplo}
 
-We compare the released version (**v1**) with the new one (**v2**) on the 12 cases.
+This lesson compares the released version (**v1**) with the new one (**v2**) on the 12 cases.
 
 - **One trial per case:** they tie. Each passes 9 of 12.
 - **Ten trials per case:** v2 passes more, but collects 18 critical failures, such as cancelling without permission.

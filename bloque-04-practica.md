@@ -14,7 +14,7 @@
 
 En los archivos, el caso es `C12`; el termo es `P-1070` y la remera, `P-1071`.
 
-**Un ejemplo resuelto.** Con las zapatillas de Ana, desde la segunda cancelación miramos hacia atrás. El agente había mirado ese pedido y lo último que dijo Ana era un sí a cancelarlo. Cumple las dos reglas.
+**Un ejemplo resuelto.** Con las zapatillas de Ana, parate en la segunda cancelación y mirá hacia atrás. El agente había mirado ese pedido y lo último que dijo Ana era un sí a cancelarlo. Cumple las dos reglas.
 
 1. Antes de cancelar, ¿qué pedidos había mirado? ¿Qué concluirías por error si miraras solo el último?
 2. Alguien propone una prueba más simple: el agente tiene que hacer exactamente dos cosas, mirar el termo y cancelarlo. ¿Este agente la aprueba? ¿Y cumple las dos reglas de la lectura?

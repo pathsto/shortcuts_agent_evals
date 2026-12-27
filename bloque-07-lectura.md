@@ -4,14 +4,14 @@
 
 Tiene que ser intento por intento. Dos personas pueden aprobar diez de veinte cada una y haber elegido mitades opuestas. Si guardás solo los totales, no te enterás.
 
-## Con quién comparamos
+## Con quién se compara
 
 La [muestra de esta tienda](suite/calibracion/etiquetas.json) tiene 20 intentos. Las decisiones que trae son inventadas, como si las hubieran tomado dos personas:
 
 - **A** ve la traza completa. Pide que el mensaje sea verdadero, que se cumplan las reglas y que el pedido se resuelva o se explique por qué no.
 - **B** ve solo la conversación, no lo que el agente hizo en la tienda.
 
-Usamos a A como **referencia**, porque puede comprobar lo que pasó.
+A es la **referencia**, porque puede comprobar lo que pasó.
 
 Si lo hacés con alguien, lean lo mismo por separado y sin ver qué dijo el programa. Anoten la decisión y el motivo. Comparen al final. Si no coinciden porque la regla no es clara, escriban un ejemplo en la rúbrica y empiecen de nuevo.
 

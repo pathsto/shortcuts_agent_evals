@@ -1,5 +1,5 @@
 ---
-original: 0241459fad84
+original: c7fd8e3419b7
 ---
 # Guided: cancelling for the right reason
 
@@ -21,7 +21,7 @@ original: 0241459fad84
 
 **What you’re looking for:** choose and work out the right measure for each one.
 
-**What you have:** for each product we tested one case six times, and it went well five times.
+**What you have:** for each product, one case was tested six times, and it went well five times.
 
 - **Product 1:** a tool writes four fixes for a program. A set of tests picks one that works, if there is one. Those tests are never wrong.
 - **Product 2:** an agent answers four questions from different people. The replies go straight out, with nobody checking them.

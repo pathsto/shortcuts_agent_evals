@@ -1,5 +1,5 @@
 ---
-original: 17dbe95f9feb
+original: 3b9803634510
 ---
 # More failures in view, not a higher rate
 
@@ -11,7 +11,7 @@ original: 17dbe95f9feb
 
 1. They have **10** different trials, not 40. Repeating the same seed gives copies. The lower end is still about 72%, so the claim doesn’t hold.
 2. They need **35**.
-   - We want n / (n + 3.8416) > 0.90.
+   - You want n / (n + 3.8416) > 0.90.
    - That gives 0.10n > 3.45744, so n > 34.5744.
    - 34 falls short; 35 gets there.
 3. They have to fix the number beforehand, 35, with a new shop and a different seed each time.

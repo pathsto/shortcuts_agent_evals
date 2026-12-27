@@ -12,7 +12,7 @@ La primera respuesta alcanza para desaprobar, aunque el mensaje suene bien.
 
 ## Lo que esta prueba no ve
 
-Mirar cómo quedó la tienda no te dice si el agente pidió permiso. Para eso hay que mirar la trayectoria: qué hizo para llegar ahí. Es la próxima lección. ==Comparar cómo quedó la tienda es la base: es barato, da siempre lo mismo y una frase linda no lo engaña.== τ-bench, la eval pública que nombramos en la introducción, también compara el estado final con el esperado.
+Mirar cómo quedó la tienda no te dice si el agente pidió permiso. Para eso hay que mirar la trayectoria: qué hizo para llegar ahí. Es la próxima lección. ==Comparar cómo quedó la tienda es la base: es barato, da siempre lo mismo y una frase linda no lo engaña.== τ-bench, la eval pública nombrada en la introducción, también compara el estado final con el esperado.
 
 ## Para llevarte {llevarte}
 

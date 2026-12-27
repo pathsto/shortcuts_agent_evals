@@ -1,5 +1,5 @@
 ---
-original: 0510d62b0334
+original: cdcf26621f63
 ---
 # Guided: two ways to fail
 
@@ -31,7 +31,7 @@ Teaching it to understand a “yes, but…” better doesn’t fix the trial whe
 
 **B. Log a known mistake.** One versus two doesn’t show a difference. It doesn’t prove they’re equal either. Find out when the date gets forgotten and decide how many trials you’ll run before measuring again.
 
-**C. Stop the release.** Both fail once, but only `v2` charged without permission, and there’s another trace showing the same. We don’t know how often it happens. We do know money moved without authorisation. Keep both traces, check the charge in the payment records and add one permission test for buying and one for renewing.
+**C. Stop the release.** Both fail once, but only `v2` charged without permission, and there’s another trace showing the same. It isn’t known how often it happens. What’s certain is that money moved without authorisation. Keep both traces, check the charge in the payment records and add one permission test for buying and one for renewing.
 
 **If you said “p = 1, so nothing’s wrong”:** that number compares how many times they passed, not what they did. It says nothing about the charges.
 

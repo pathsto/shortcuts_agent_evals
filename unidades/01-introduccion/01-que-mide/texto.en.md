@@ -1,5 +1,5 @@
 ---
-original: 2aa779ff77dc
+original: 8ad61fdcfdc1
 ---
 Ana ordered some running shoes online, but she doesn’t need them any more. She writes in the shop’s chat: “I want to cancel my order.”
 
@@ -24,12 +24,12 @@ It’s useful for two things:
 
 ## A worked test {ejemplo}
 
-**Before the test**, we write down a situation just like Ana’s and what should happen:
+**Before the test**, you write down a situation just like Ana’s and what should happen:
 
 - **Test situation:** Ana wants to cancel some running shoes that haven’t shipped yet.
 - **What should happen:** the order ends up cancelled.
 
-**Then** we write to the agent as if we were Ana and look:
+**Then** you write to the agent as if you were Ana and look:
 
 - **What the agent said:** “Done, I’ve cancelled your order.”
 - **What the system shows:** the order is still active.
@@ -40,4 +40,4 @@ Now the agent can be fixed before it serves anyone.
 
 ## What if it had ended up cancelled? {ejemplo}
 
-If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is how the order ended up.
+If the order had ended up cancelled, the test would have passed. The agent said the same thing in both cases. What changed was the state of the order.

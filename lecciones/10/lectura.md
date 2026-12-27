@@ -26,10 +26,10 @@ Imaginá que las dos versiones son igual de buenas. En los 20 intentos hubo dos 
 
 1. **¿Cuántos pares de intentos hay?** 20 × 19 / 2 = 190. Se divide por dos porque el orden no importa.
 2. **¿En cuántos las dos fallas son de la nueva?** 10 × 9 / 2 = 45.
-3. **¿Y de la publicada?** Otros 45. También los contamos, porque preguntamos si hay una diferencia para cualquiera de los dos lados.
-4. **Sumamos:** 90 de 190 ≈ **0,47**.
+3. **¿Y de la publicada?** Otros 45. También se cuentan, porque la pregunta es si hay una diferencia para cualquiera de los dos lados.
+4. **Sumá:** 90 de 190 ≈ **0,47**.
 
-Aunque fueran iguales, algo así pasaría casi la mitad de las veces. **Con estos datos no podemos decir que la nueva falla más.** Tampoco que son iguales.
+Aunque fueran iguales, algo así pasaría casi la mitad de las veces. **Con estos datos no podés decir que la nueva falla más.** Tampoco que son iguales.
 
 Esta cuenta se llama **prueba exacta de Fisher** y el resultado, **valor p**. Cuanto más chico, más raro sería ver esa diferencia por casualidad. No es la probabilidad de que las versiones sean iguales. Para otros números la calcula un programa, como SciPy.
 

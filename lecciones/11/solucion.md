@@ -42,7 +42,7 @@ Además, el 90 % se pide **en cada caso de regresión**, no en total. Las diez f
 - el comando entero y la semilla. Si no la escribieron, está en el encabezado del informe;
 - los registros originales, separados de los nuevos.
 
-Sin eso podemos medir otra vez, pero no decir que repetimos lo mismo.
+Sin eso se puede medir otra vez, pero no decir que se repitió lo mismo.
 
 **4. Antes de decidir:** vuelvan a los doce casos oficiales y comparen las dos versiones con diez intentos por caso, en una carpeta nueva. Si quieren probar la otra pregunta, agréguenla como un caso aparte, con otro código. Manden la tabla por caso, los costos, los críticos y al menos una traza por cada caso que falló. Y que una persona revise si la pregunta se entiende: eso no lo resuelve repetir un número.
 

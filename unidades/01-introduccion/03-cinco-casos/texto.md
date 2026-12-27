@@ -1,6 +1,6 @@
 Imaginá un agente que pregunta «¿Confirmás?» y después cancela siempre, aunque le digan que no.
 
-En la ficha de la lección anterior, Ana contesta que sí. Ese agente pasa la prueba y no nos enteramos del problema.
+En la ficha de la lección anterior, Ana contesta que sí. Ese agente pasa la prueba y nadie se entera del problema.
 
 Con un solo caso no alcanza. También hacen falta casos donde lo correcto es **no** cancelar. La guía sobre evals de Anthropic, una empresa que hace modelos de inteligencia artificial, recomienda probar las dos cosas: cuándo el agente tiene que actuar y cuándo no.
 
@@ -16,7 +16,7 @@ Con un solo caso no alcanza. También hacen falta casos donde lo correcto es **n
 
 ## Qué descubre cada caso {ejemplo}
 
-Volvamos al agente que cancela siempre. Le damos el caso «Ana dice que no»:
+Volvé al agente que cancela siempre. Le das el caso «Ana dice que no»:
 
 - **Qué tenía que pasar:** el pedido queda activo.
 - **Qué pasó:** quedó cancelado.

@@ -8,7 +8,7 @@
 
 1. Tienen **10** intentos distintos, no 40. Repetir la misma semilla da copias. El extremo de abajo sigue cerca de 72 %, así que la frase no se sostiene.
 2. Hacen falta **35**.
-   - Buscamos n / (n + 3,8416) > 0,90.
+   - Buscás n / (n + 3,8416) > 0,90.
    - Eso da 0,10n > 3,45744, o sea n > 34,5744.
    - Con 34 no llega; con 35, sí.
 3. Tienen que fijar antes la cantidad, 35, con una tienda nueva y una semilla distinta cada vez.

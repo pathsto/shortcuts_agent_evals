@@ -4,7 +4,7 @@
 
 ## Un ejemplo resuelto: una vez contra diez
 
-Probamos los 12 casos con la versión publicada del agente (`v1`) y con la nueva (`v2`).
+Los 12 casos se probaron con la versión publicada del agente (`v1`) y con la nueva (`v2`).
 
 | Intentos por caso | Aciertos de la publicada | Aciertos de la nueva | Fallas críticas de la nueva |
 |---|---:|---:|---:|

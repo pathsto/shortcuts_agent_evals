@@ -4,7 +4,7 @@
 
 ## Lo que muestran los números {ejemplo}
 
-| Qué medimos | v1 | v2 |
+| Qué se midió | v1 | v2 |
 |---|---:|---:|
 | Intentos aprobados | 87 de 120 | 100 de 120 |
 | Intentos con falla crítica | 0 | 18 |

@@ -6,10 +6,10 @@ Ana le pide al agente de una tienda que cancele su pedido. El agente contesta «
 
 En este atajo aprendés a preparar esas pruebas con la tienda de Ana, que es inventada. No hace falta haber usado un agente antes.
 
-- **Bloque 1:** seis lecciones cortas, sin código. Son 15 minutos.
+- **Bloque 1:** seis lecciones cortas, sin código. Son 15 minutos de lectura; contestar las preguntas lleva un rato más.
 - **Bloques 2 a 12:** armás un grupo de pruebas y decidís si una versión nueva del agente se puede publicar. El tiempo depende de cada práctica. Podés hacer buena parte en papel. Para correr las pruebas en tu computadora hace falta Python 3.10 o posterior, un programa gratuito.
 
-Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
+Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisá.
 
 ## Bloque 1 · Introducción en 15 minutos
 

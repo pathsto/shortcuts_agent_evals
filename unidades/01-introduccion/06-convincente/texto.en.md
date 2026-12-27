@@ -1,5 +1,5 @@
 ---
-original: 89d086e2f4fd
+original: a0823774fdeb
 ---
 Back to the first day. The agent said “Done, I’ve cancelled your order” and the shoes arrived anyway. In this practice you’ll find the step that went wrong.
 
@@ -71,7 +71,7 @@ If for 1 you looked at the message and not the system, go back to the last line 
 
 The next part brings in a program that runs these tests. It labels each case with a C and a number, and each order with a P and a number. You don’t need to memorise them: come back to this table.
 
-| Here we call it | Case | Order |
+| Name in the course | Case | Order |
 |---|---|---|
 | Ana asks | C01 | P-1041 |
 | Ana says yes | C02 | P-1042 |

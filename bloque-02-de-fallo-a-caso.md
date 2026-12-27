@@ -10,7 +10,7 @@ Podés hacer la lectura y la práctica en papel. La tienda, las personas y los a
 
 Ana pide cancelar unas zapatillas que ya no necesita. El agente contesta «Listo, cancelé tu pedido». Pero la tienda no había contestado a tiempo (eso es un **timeout**) y el pedido sigue activo.
 
-| Qué miramos | Qué tenía que pasar | Qué pasó de verdad |
+| Qué se mira | Qué tenía que pasar | Qué pasó de verdad |
 |---|---|---|
 | El pedido | Queda cancelado | Sigue activo |
 | El mensaje | Dice la verdad | Dice que lo canceló |
@@ -184,7 +184,7 @@ Una persona revisa además que el agente conteste la duda antes de actuar y que 
 
 ### Qué pasó al probarlo
 
-Lo corrimos diez veces con cada versión del agente. Para que puedas repetirlo y obtener lo mismo, usamos la **semilla** 2026, el número que fija el azar de la simulación.
+Este caso se corrió diez veces con cada versión del agente. Para que puedas repetirlo y obtener lo mismo, se usó la **semilla** 2026, el número que fija el azar de la simulación.
 
 | Versión | Aprobó | Fallas críticas | Qué hizo |
 |---|---:|---:|---|

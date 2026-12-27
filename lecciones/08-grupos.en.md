@@ -1,5 +1,5 @@
 ---
-original: 64c487450128
+original: 1de143d6f158
 ---
 # Three trials, two promises
 
@@ -7,7 +7,7 @@ original: 64c487450128
 
 ## The example: Ana’s timeout, ten times
 
-Ana confirms that she wants to cancel and the shop doesn’t answer in time. We repeat that test ten times with the new version of the agent (`v2`). Each time is called a **trial** and uses a freshly created shop.
+Ana confirms that she wants to cancel and the shop doesn’t answer in time. That test is repeated ten times with the new version of the agent (`v2`). Each time is called a **trial** and uses a freshly created shop.
 
 - In 3 trials it does the right thing.
 - In 7 it says it cancelled and the order is still active. That’s a critical failure.
@@ -47,7 +47,7 @@ pass^k = C(c, k) / C(n, k)
 
 With k = 1 both give 3/10, the usual percentage.
 
-In Block 1 we multiplied 0.9 three times. Here, 0.3 × 0.3 × 0.3 would give 0.027, not 1/120. That sum assumes you know the agent’s probability. Here we have only ten trials, and we count the groups of three they contain.
+In Block 1, 0.9 is multiplied three times. Here, 0.3 × 0.3 × 0.3 would give 0.027, not 1/120. That sum assumes you know the agent’s probability. Here there are only ten trials, and you count the groups of three they contain.
 
 ## Be careful about announcing the best result
 

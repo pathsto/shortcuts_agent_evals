@@ -2,13 +2,13 @@
 
 [Español](README.md) · A [Paths To](https://pathsto.org) shortcut
 
-Published. No one has reviewed it yet; if you find a mistake, let us know.
+Published. No one has reviewed it yet; if you find a mistake, please report it.
 
 Ana asks a shop’s agent to cancel her order. The agent replies “Done, I’ve cancelled your order.” Three days later, the parcel arrives anyway.
 
 How do you find out about a mistake like that before Ana does? With an **eval**: a test that gives the agent a situation and compares what should have happened with what really happened. An **agent** is a program that uses artificial intelligence to read what people write, reply and do things, such as cancelling an order.
 
-The shortcut has 12 blocks for beginners. The first is a 15-minute introduction with no code, built on Ana’s story. In the others you put together and run a group of tests on two simulated versions of that made-up shop’s agent, and at the end you use the evidence to decide whether the new one is ready to release. Practice time varies.
+The shortcut has 12 blocks for beginners. The first is an introduction with no code that takes 15 minutes to read, built on Ana’s story. In the others you put together and run a group of tests on two simulated versions of that made-up shop’s agent, and at the end you use the evidence to decide whether the new one is ready to release. Practice time varies.
 
 - **To read straight through:** [curso.en.md](curso.en.md) ([Spanish](curso.md)).
 - **To practise:** [practicas.en.md](practicas.en.md), then [soluciones.en.md](soluciones.en.md).

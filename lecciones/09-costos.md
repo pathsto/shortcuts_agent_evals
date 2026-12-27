@@ -11,7 +11,7 @@ Hay dos cuentas, con la misma factura:
 
 ## Un ejemplo resuelto: la cuenta de una conversación
 
-Un modelo de lenguaje cobra por el texto que lee y por el que escribe. Se mide en **tokens**, pedacitos de texto. En esta tienda contamos un token cada cuatro letras, más o menos.
+Un modelo de lenguaje cobra por el texto que lee y por el que escribe. Se mide en **tokens**, pedacitos de texto. En esta tienda se cuenta un token cada cuatro letras, más o menos.
 
 Los precios son inventados: un millón de tokens cuesta 3 dólares si el agente los lee (**entrada**) y 15 si los escribe (**salida**).
 

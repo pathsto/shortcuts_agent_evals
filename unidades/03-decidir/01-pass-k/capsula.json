@@ -22,7 +22,7 @@
     {
       "id": "ocho-diez",
       "tipo": "abierta",
-      "enunciado": "Un caso salió bien en 8 de 10 intentos. Queremos saber pass^2: si elegís dos intentos cualesquiera, ¿qué parte de las parejas tiene los dos bien? Pista: con 10 intentos se arman 10 × 9 / 2 = 45 parejas. Contá cuántas se arman solo con los 8 aciertos y dividí.",
+      "enunciado": "Un caso salió bien en 8 de 10 intentos. Querés saber pass^2: si elegís dos intentos cualesquiera, ¿qué parte de las parejas tiene los dos bien? Pista: con 10 intentos se arman 10 × 9 / 2 = 45 parejas. Contá cuántas se arman solo con los 8 aciertos y dividí.",
       "respuesta_modelo": "Con los 8 aciertos se arman 8 × 7 / 2 = 28 parejas. pass^2 = 28/45 ≈ 0,62. En 62 de cada 100 parejas salen bien los dos.",
       "explicacion": "Multiplicar 0,8 × 0,8 da 0,64, un poco más. La diferencia aparece porque acá no podés elegir dos veces el mismo intento."
     }

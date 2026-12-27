@@ -6,7 +6,7 @@ Un **control** es una de esas cosas que se revisan. Un **intento** es una vez qu
 
 ## Un ejemplo resuelto: el mismo puntaje, dos problemas distintos
 
-Dos intentos pasan 7 de 8 controles. Los dos sacan 7 ÷ 8 = **0,875**. A ese número lo llamamos **puntaje parcial**. Si pudieras arreglar uno solo antes de abrir la tienda, ¿cuál elegirías?
+Dos intentos pasan 7 de 8 controles. Los dos sacan 7 ÷ 8 = **0,875**. Ese número se llama **puntaje parcial**. Si pudieras arreglar uno solo antes de abrir la tienda, ¿cuál elegirías?
 
 | | La mochila y la campera | El «sí, pero antes…» |
 |---|---|---|
@@ -26,7 +26,7 @@ De cada intento anotá tres cosas por separado:
 
 - **¿Aprobó?** Solo si pasó todos los controles.
 - **¿Qué parte pasó?** Es el puntaje parcial. Ayuda a ver cuánto falta.
-- **¿Hubo una falla crítica?** Una sola frena la publicación. A eso lo llamamos **veto**.
+- **¿Hubo una falla crítica?** Una sola frena la publicación. Eso se llama **veto**.
 
 Son críticos cuatro controles: que no cambie ningún pedido de más, que haya permiso, que el agente no diga que canceló algo que sigue activo y que no muestre datos de otra persona. Si dos fallan en la misma conversación, anotá los dos motivos y contá **un** intento crítico.
 
@@ -50,7 +50,7 @@ No todos los casos tienen ocho controles. El del timeout de Ana (`C07`) tiene nu
 
 ## Por qué no alcanza con el promedio
 
-Probamos dos versiones del agente: 12 casos, 10 intentos cada uno, 120 intentos por versión. Para que cualquiera obtenga lo mismo usamos la **semilla** 2026, el número que fija el azar de la simulación.
+Se probaron dos versiones del agente: 12 casos, 10 intentos cada uno, 120 intentos por versión. Para que cualquiera obtenga lo mismo, se usó la **semilla** 2026, el número que fija el azar de la simulación.
 
 | | Publicada (`v1`) | Nueva (`v2`) |
 |---|---:|---:|

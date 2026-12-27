@@ -2,7 +2,7 @@
 
 ## Un empate que no era {ejemplo}
 
-Comparamos la versión publicada (**v1**) con la versión nueva (**v2**) en los 12 casos.
+En esta lección se compara la versión publicada (**v1**) con la versión nueva (**v2**) en los 12 casos.
 
 - **Un intento por caso:** empatan. Cada una aprueba 9 de 12.
 - **Diez intentos por caso:** la v2 aprueba más, pero junta 18 fallas críticas, como cancelar sin permiso.

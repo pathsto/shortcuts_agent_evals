@@ -1,5 +1,5 @@
 ---
-original: 7a4b427d04e3
+original: a3b24601af8e
 ---
 # Guided: which question each limit answers
 
@@ -55,7 +55,7 @@ USD 160 / 40 successes = USD 4.00 per success
 USD 240 / 64 successes = USD 3.75 per success
 ```
 
-We don’t know how many different photos ended up catalogued. So this is the cost per trial that went well, not per photo.
+It isn’t known how many different photos ended up catalogued. So this is the cost per trial that went well, not per photo.
 
 ## 2. Why the order changes
 

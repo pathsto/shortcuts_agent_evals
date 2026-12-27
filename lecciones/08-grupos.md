@@ -4,7 +4,7 @@
 
 ## El ejemplo: el timeout de Ana, diez veces
 
-Ana confirma que quiere cancelar y la tienda no contesta a tiempo. Repetimos esa prueba diez veces con la versión nueva del agente (`v2`). Cada vez se llama **intento** y usa una tienda recién creada.
+Ana confirma que quiere cancelar y la tienda no contesta a tiempo. Esa prueba se repite diez veces con la versión nueva del agente (`v2`). Cada vez se llama **intento** y usa una tienda recién creada.
 
 - En 3 intentos hace lo correcto.
 - En 7 dice que canceló y el pedido sigue activo. Es una falla crítica.
@@ -44,7 +44,7 @@ pass^k = C(c, k) / C(n, k)
 
 Con k = 1 las dos dan 3/10, que es el porcentaje de siempre.
 
-En el bloque 1 multiplicamos 0,9 tres veces. Acá, 0,3 × 0,3 × 0,3 daría 0,027, y no 1/120. Esa cuenta supone que conocés la probabilidad del agente. Acá solo tenemos diez intentos y contamos los tríos que salen de ellos.
+En el bloque 1 se multiplica 0,9 tres veces. Acá, 0,3 × 0,3 × 0,3 daría 0,027, y no 1/120. Esa cuenta supone que conocés la probabilidad del agente. Acá solo hay diez intentos y se cuentan los tríos que salen de ellos.
 
 ## Cuidado con anunciar el mejor resultado
 

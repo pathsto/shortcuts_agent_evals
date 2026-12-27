@@ -1,5 +1,5 @@
 ---
-original: 84ba84896576
+original: fdf7ad3d574f
 ---
 # Guided: one possible report
 
@@ -45,7 +45,7 @@ Also, the 90% is required **on each regression case**, not overall. All ten fail
 - the whole command and the seed. If you didn’t write it, it’s in the report header;
 - the original records, kept apart from the new ones.
 
-Without that we can measure again, but not claim to have repeated the same test.
+Without that, it’s possible to measure again, but not to claim that the same test was repeated.
 
 **4. Before deciding:** go back to the twelve official cases and compare both versions with ten trials per case, in a new folder. If you want to test the other question, add it as a separate case with its own code. Send the table by case, the costs, the critical trials and at least one trace for each case that failed. And have a person check whether the question is clear: repeating a number doesn’t settle that.
 

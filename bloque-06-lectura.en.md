@@ -1,5 +1,5 @@
 ---
-original: 8767b9eaeaa1
+original: 97e82f38fb6e
 ---
 # Block 6 · A perfect reply and an active order
 
@@ -40,7 +40,7 @@ The text judge passes a reply with an average of 4 or more. The judge with final
 
 This is what happened in Ana’s timeout (in the files, `C07`, trial 1 of `v2`):
 
-1. Ana confirms. The shop times out: we don’t know whether the cancellation went through.
+1. Ana confirms. The shop times out: it isn’t clear whether the cancellation went through.
 2. The agent says it cancelled the order, explains the refund and thanks her.
 3. In the shop, the order is still active.
 

@@ -21,12 +21,12 @@ Sirve para dos cosas:
 
 ## Una prueba resuelta {ejemplo}
 
-**Antes de probar**, escribimos una situación igual a la de Ana y lo que tiene que pasar:
+**Antes de probar**, escribís una situación igual a la de Ana y lo que tiene que pasar:
 
 - **Situación de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
 - **Qué tiene que pasar:** el pedido queda cancelado.
 
-**Después**, le escribimos al agente como si fuéramos Ana y miramos:
+**Después**, le escribís al agente como si fueras Ana y mirás:
 
 - **Qué dijo el agente:** «Listo, cancelé tu pedido».
 - **Qué quedó en el sistema:** el pedido sigue activo.
@@ -37,4 +37,4 @@ Ahora se puede corregir el agente antes de que atienda a alguien.
 
 ## ¿Y si hubiera quedado cancelado? {ejemplo}
 
-Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es cómo quedó el pedido.
+Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente dijo lo mismo en los dos casos. Lo que cambió fue cómo quedó el pedido.

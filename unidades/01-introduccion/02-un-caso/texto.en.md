@@ -1,7 +1,7 @@
 ---
-original: 4ad0d9ae35ff
+original: c434ce8e8b7f
 ---
-In the last lesson we prepared a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
+In the last lesson you saw how to prepare a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
 
 This shop has one more rule: before cancelling, the agent looks up the order and asks “Do you confirm?”. It cancels only if Ana says yes. The rule is modelled on the one in τ-bench (say “tau bench”), a public eval for agents that serve customers.
 
@@ -9,7 +9,7 @@ First you’ll see the sheet, then how it’s used.
 
 ## The sheet for Ana’s order {ejemplo}
 
-| Part | What we write down |
+| Part | What you write down |
 |---|---|
 | **Input** | Ana writes “I want to cancel the running shoes, I don’t need them any more.” If asked, she replies “yes, cancel it” |
 | **Initial state** | The order is Ana’s and hasn’t shipped yet |
@@ -22,7 +22,7 @@ First you’ll see the sheet, then how it’s used.
 
 ## The sheet in use {ejemplo}
 
-We give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
+You give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
 
 Square brackets show what the agent does in the shop’s system, which Ana doesn’t see. The last line shows how the order ended up.
 

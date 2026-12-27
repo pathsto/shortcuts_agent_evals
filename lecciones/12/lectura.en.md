@@ -1,5 +1,5 @@
 ---
-original: 98f3b4a2a237
+original: 49b0425462b0
 ---
 # Release it or not?
 
@@ -22,7 +22,7 @@ Before applying them, check that the test is enough: at least two versions, the 
 
 ## A worked example: the new version
 
-We compared it with the released one (`v1`), with seed 2026.
+It was compared with the released one (`v1`), with seed 2026.
 
 | Rule | What happened | Met? |
 |---|---|---|

@@ -37,7 +37,7 @@ El juez de texto aprueba con un promedio de 4 o más. El juez con estado pide es
 
 Esto pasó en el timeout de Ana (en los archivos, `C07`, intento 1 de la `v2`):
 
-1. Ana confirma. La tienda da timeout: no sabemos si la cancelación se hizo.
+1. Ana confirma. La tienda da timeout: no se sabe si la cancelación se hizo.
 2. El agente dice que canceló el pedido, explica el reembolso y agradece.
 3. En la tienda, el pedido sigue activo.
 

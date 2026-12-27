@@ -1,5 +1,5 @@
 ---
-original: 15f4012d30ce
+original: 1f890ad98b91
 ---
 # Agent Evals
 
@@ -9,10 +9,10 @@ How do you find out about a mistake like that before Ana does? With an **eval**:
 
 In this shortcut you learn to prepare those tests with Ana’s shop, which is made up. You don’t need to have used an agent before.
 
-- **Block 1:** six short lessons, no code. They take 15 minutes.
+- **Block 1:** six short lessons, no code. They take 15 minutes to read; answering the questions takes a little longer.
 - **Blocks 2 to 12:** you put together a group of tests and decide whether a new version of the agent is ready to release. The time depends on each practice. You can do much of it on paper. To run the tests on your computer you need Python 3.10 or later, a free program.
 
-Published. No one has reviewed it yet; if you find a mistake, let us know.
+Published. No one has reviewed it yet; if you find a mistake, please report it.
 
 ## Block 1 · A 15-minute introduction
 

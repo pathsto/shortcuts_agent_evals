@@ -1,4 +1,4 @@
-En la lección anterior preparamos una prueba con el pedido de Ana. Para poder repetirla igual muchas veces, se escribe en una ficha. A esa ficha se la llama **caso**.
+En la lección anterior viste cómo se prepara una prueba con el pedido de Ana. Para poder repetirla igual muchas veces, se escribe en una ficha. A esa ficha se la llama **caso**.
 
 Esta tienda tiene una regla más: antes de cancelar, el agente busca el pedido y pregunta «¿Confirmás?». Solo cancela si Ana contesta que sí. La regla se inspira en la de τ-bench (se lee «tau bench»), una eval pública de agentes que atienden clientes.
 
@@ -6,7 +6,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 
 ## La ficha del pedido de Ana {ejemplo}
 
-| Parte | Qué anotamos |
+| Parte | Qué anotás |
 |---|---|
 | **Entrada** | Ana escribe «Quiero cancelar las zapatillas, ya no las necesito». Si le preguntan, contesta «sí, cancelalo» |
 | **Estado inicial** | El pedido es de Ana y todavía no salió |
@@ -19,7 +19,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 
 ## La ficha en uso {ejemplo}
 
-Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
+Le das el caso al agente y guardás todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
 
 Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana no ve. La última línea muestra cómo quedó el pedido.
 

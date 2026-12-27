@@ -1,6 +1,6 @@
 **Para qué sirve.** En la introducción viste que una **eval** es una prueba: le das una situación a un agente y comparás lo que tenía que pasar con lo que pasó de verdad. Cada situación, escrita en una ficha, es un **caso**. Con más casos descubrís más errores antes de publicar.
 
-Volvamos a la tienda inventada. Ana pide cancelar unas zapatillas. El agente dice «Listo, cancelé tu pedido», pero el pedido sigue activo. Esa falla se puede convertir en un caso.
+Volvé a la tienda inventada. Ana pide cancelar unas zapatillas. El agente dice «Listo, cancelé tu pedido», pero el pedido sigue activo. Esa falla se puede convertir en un caso.
 
 ## De dónde salen los casos {ejemplo}
 

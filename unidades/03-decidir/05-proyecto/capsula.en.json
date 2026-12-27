@@ -12,7 +12,7 @@
   "preguntas": {
     "tasa-no-alcanza": {
       "enunciado": "v2 passes 100 of 120 trials and v1 passes 87. Someone on the team says: “Then let’s release v2.” What do you answer? Use this lesson’s table.",
-      "respuesta_modelo": "That we still need to look at the harm. v2 had 18 trials with critical failures: it cancelled without clear permission, or said it had cancelled when it hadn’t. It passes more because it adds new tasks, and that hides the harm.",
+      "respuesta_modelo": "That the harm still needs to be looked at. v2 had 18 trials with critical failures: it cancelled without clear permission, or said it had cancelled when it hadn’t. It passes more because it adds new tasks, and that hides the harm.",
       "explicacion": "The team had agreed before looking: zero critical failures and at least 90% on each case that already worked. v2 meets neither."
     }
   }

@@ -1,5 +1,5 @@
 ---
-original: fdd3eb749ed0
+original: 4de61df6f603
 ---
 # A tie that changes when you repeat
 
@@ -7,7 +7,7 @@ original: fdd3eb749ed0
 
 ## A worked example: once versus ten times
 
-We tested the 12 cases with the released version of the agent (`v1`) and the new one (`v2`).
+The 12 cases were tested with the released version of the agent (`v1`) and the new one (`v2`).
 
 | Trials per case | Passes, released | Passes, new | Critical failures, new |
 |---|---:|---:|---:|

@@ -1,5 +1,5 @@
 ---
-original: b80ff97ade3c
+original: 0f8463403361
 ---
 Write the same thing to the same agent twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
 

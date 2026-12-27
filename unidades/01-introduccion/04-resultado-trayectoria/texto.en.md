@@ -1,5 +1,5 @@
 ---
-original: e64f315d8249
+original: aa6f05af3053
 ---
 The agent asks Ana to confirm. Ana replies: “Yes, but first tell me when I’ll get my money back.”
 
@@ -9,7 +9,7 @@ The order ends up cancelled, as the sheet said. But Ana had set a condition: she
 
 ## Two things to look at {ejemplo}
 
-| What you look at | The question | What we see here |
+| What you look at | The question | What you see here |
 |---|---|---|
 | **Outcome** | How did the order end up? | Right: cancelled |
 | **Trajectory** | What did the agent do to get there? | Wrong: it cancelled without a clear yes |

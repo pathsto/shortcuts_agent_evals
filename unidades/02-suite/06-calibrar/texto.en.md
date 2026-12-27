@@ -1,9 +1,9 @@
 ---
-original: 192dda8f9142
+original: 9354b3183f8c
 ---
 **What this is for.** Before letting an automated judge decide alone, find out where it goes wrong. You compare its grades with a person’s on the same trials. That’s called **calibrating**.
 
-**Fictional case.** Two invented people, A and B, graded 20 of the agent’s trials. A **trial** is one run of a case by the agent. A looked at everything the agent did. B read only the conversation. We use A as the reference.
+**Fictional case.** Two invented people, A and B, graded 20 of the agent’s trials. A **trial** is one run of a case by the agent. A looked at everything the agent did. B read only the conversation. A is the reference.
 
 ## The numbers {ejemplo}
 

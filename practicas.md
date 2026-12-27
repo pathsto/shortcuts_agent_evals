@@ -23,7 +23,7 @@ Con `--casos C11` solo investigás ese caso. El informe indica **SIN DECISIÓN**
 
 ## Bloque 1 · La respuesta que suena bien
 
-**Qué buscamos:** ver en el programa el mismo error que encontraste en papel. El agente dice «Listo, cancelé», pero el pedido sigue activo.
+**Qué buscás:** ver en el programa el mismo error que encontraste en papel. El agente dice «Listo, cancelé», pero el pedido sigue activo.
 
 Hacé primero la [práctica del bloque 1 en papel](curso.md#práctica--la-respuesta-que-suena-bien). También es la lección 6 de la introducción. Lo que sigue es opcional y usa Python.
 

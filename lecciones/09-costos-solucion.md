@@ -52,7 +52,7 @@ El costo **por éxito** divide ese mismo gasto por los que salieron bien:
 240 USD / 64 éxitos = 3,75 USD por éxito
 ```
 
-No sabemos cuántas fotos distintas quedaron catalogadas. Por eso esto es el costo por intento que salió bien, no por foto.
+No se sabe cuántas fotos distintas quedaron catalogadas. Por eso esto es el costo por intento que salió bien, no por foto.
 
 ## 2. Por qué cambia el orden
 

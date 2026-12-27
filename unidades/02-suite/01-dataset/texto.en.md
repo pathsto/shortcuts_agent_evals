@@ -1,5 +1,5 @@
 ---
-original: 1f89f4842c87
+original: b049cf930377
 ---
 **What this is for.** In the introduction you saw that an **eval** is a test: you give an agent a situation and compare what should have happened with what really happened. Each situation, written on a sheet, is a **case**. More cases catch more mistakes before you release.
 

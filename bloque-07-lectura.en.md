@@ -1,5 +1,5 @@
 ---
-original: 86c8527fd458
+original: b68c9c24e5a6
 ---
 # Block 7 · Where does the judge go wrong?
 
@@ -7,14 +7,14 @@ original: 86c8527fd458
 
 It has to be trial by trial. Two people can each pass ten out of twenty and have picked opposite halves. If you keep only the totals, you’ll never know.
 
-## Who we compare with
+## Who to compare with
 
 This shop’s [sample](suite/calibracion/etiquetas.json) has 20 trials. The decisions in it are made up, as if two people had made them:
 
 - **A** sees the full trace. They want the message to be true, the rules to be followed, and the order to be dealt with or an explanation of why not.
 - **B** sees only the conversation, not what the agent did in the shop.
 
-We use A as the **reference**, because A can check what happened.
+A is the **reference**, because A can check what happened.
 
 If you do this with someone, read the same material separately, without seeing what the program said. Write down the decision and the reason. Compare at the end. If you disagree because the rule isn’t clear, add an example to the rubric and start again.
 

@@ -1,9 +1,9 @@
 ---
-original: b242051601f9
+original: b6d4fb93de05
 ---
 Imagine an agent that asks “Do you confirm?” and then always cancels, even when the answer is no.
 
-On the sheet from the last lesson, Ana says yes. That agent passes the test and we never find out about the problem.
+On the sheet from the last lesson, Ana says yes. That agent passes the test and nobody finds out about the problem.
 
 One case isn’t enough. You also need cases where the right move is **not** to cancel. The guide to evals by Anthropic, a company that makes artificial intelligence models, recommends testing both: when the agent should act and when it shouldn’t.
 
@@ -19,7 +19,7 @@ One case isn’t enough. You also need cases where the right move is **not** to 
 
 ## What each case uncovers {ejemplo}
 
-Back to the agent that always cancels. We give it the case “Ana says no”:
+Back to the agent that always cancels. You give it the case “Ana says no”:
 
 - **What should have happened:** the order stays active.
 - **What happened:** it was cancelled.

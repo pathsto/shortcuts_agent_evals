@@ -18,7 +18,7 @@
 
 **Qué buscás:** elegir y calcular la medida que corresponde a cada uno.
 
-**Con qué datos:** en cada producto probamos un caso seis veces, y salió bien cinco.
+**Con qué datos:** en cada producto se probó un caso seis veces, y salió bien cinco.
 
 - **Producto 1:** una herramienta escribe cuatro arreglos para un programa. Unas pruebas eligen uno que funcione, si existe. Esas pruebas nunca se equivocan.
 - **Producto 2:** un agente contesta cuatro consultas de personas distintas. Las respuestas salen directo, sin que nadie las revise.

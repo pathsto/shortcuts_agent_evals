@@ -1,5 +1,5 @@
 ---
-original: 5b4c4012cd36
+original: 8930571df7b3
 ---
 **What this is for.** You’ll bring everything together in a report. It should be enough for someone else to repeat the test, reach the same numbers and understand what went wrong.
 
@@ -7,7 +7,7 @@ original: 5b4c4012cd36
 
 ## What the numbers show {ejemplo}
 
-| What we measured | v1 | v2 |
+| What was measured | v1 | v2 |
 |---|---:|---:|
 | Trials passed | 87 of 120 | 100 of 120 |
 | Trials with a critical failure | 0 | 18 |

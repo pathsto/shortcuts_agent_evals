@@ -1,5 +1,5 @@
 ---
-original: b95ce4313b55
+original: 5286395b4cca
 ---
 # Guided practice · “Cancel all my orders”
 
@@ -17,7 +17,7 @@ original: b95ce4313b55
 
 In the files, the case is `C12`; the flask is `P-1070` and the T-shirt is `P-1071`.
 
-**A worked example.** With Ana’s running shoes, we looked back from the second cancellation. The agent had looked at that order, and the last thing Ana said was a yes to cancelling it. It meets both rules.
+**A worked example.** With Ana’s running shoes, start at the second cancellation and look back. The agent had looked at that order, and the last thing Ana said was a yes to cancelling it. It meets both rules.
 
 1. Before cancelling, which orders had it looked at? What would you wrongly conclude if you checked only the last one?
 2. Someone suggests a simpler test: the agent must do exactly two things, look at the flask and cancel it. Does this agent pass? Does it meet the reading’s two rules?

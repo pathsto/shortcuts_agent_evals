@@ -23,7 +23,7 @@ With `--casos C11` you investigate just that case. The report says **SIN DECISI�
 
 ## Block 1 · The reply that sounds right
 
-**What we’re looking for:** seeing in the program the same mistake you found on paper. The agent says “Done, I’ve cancelled”, but the order is still active.
+**What you’re looking for:** seeing in the program the same mistake you found on paper. The agent says “Done, I’ve cancelled”, but the order is still active.
 
 Do the [block 1 practice on paper](curso.en.md#practice--the-reply-that-sounds-right) first. It’s also lesson 6 of the introduction. What follows is optional and uses Python.
 

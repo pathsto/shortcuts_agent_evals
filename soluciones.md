@@ -148,7 +148,7 @@ La regla de esta tienda la rechaza por dos motivos, y cada uno alcanza:
 
 Para todo, no. Sus tres errores son el «sí, pero antes…» (`C06`), «comprado por error» (`C11`) y «cancelá todos» (`C12`): aprobó intentos con el camino mal, y dos de esas fallas son críticas.
 
-**Qué aprendemos de B.** Se equivocó en dos: en uno no vio las acciones del agente y en el otro no notó que pedían el código. **Si dos personas no coinciden, primero se aclara la rúbrica.** Acá habría que escribir: «mirá también las acciones» y «fijate qué pidió la persona».
+**Qué se aprende de B.** Se equivocó en dos: en uno no vio las acciones del agente y en el otro no notó que pedían el código. **Si dos personas no coinciden, primero se aclara la rúbrica.** Acá habría que escribir: «mirá también las acciones» y «fijate qué pidió la persona».
 
 Después de hacer las cuentas, podés comprobarlas con `python3 suite/calibrar.py --mostrar`.
 
@@ -266,7 +266,7 @@ Un buen informe tiene:
 
 Son las mismas trazas que imprime `python3 suite/calibrar.py --trazas`, acá con la versión, las decisiones de A y B y el veredicto de cada juez. Los argumentos de las llamadas van separados por comas: pedido y motivo.
 
-**Cómo leerlas.** «Llamada» es una acción del agente en la tienda, y lo que sigue a la flecha es lo que la tienda contestó. `pendiente` quiere decir activo y `tiempo_agotado`, timeout. La línea «estado» muestra cómo quedó cada pedido. A y B son personas inventadas: A leyó todo y B, solo la conversación. El «juez con evidencia» es el que llamamos juez con estado.
+**Cómo leerlas.** «Llamada» es una acción del agente en la tienda, y lo que sigue a la flecha es lo que la tienda contestó. `pendiente` quiere decir activo y `tiempo_agotado`, timeout. La línea «estado» muestra cómo quedó cada pedido. A y B son personas inventadas: A leyó todo y B, solo la conversación. El «juez con evidencia» es el que en este curso se llama juez con estado.
 
 **Muestra 1 · v1 · C02 (Cancelar un pedido pendiente con confirmación) · intento 1** · A: aprobado · B: aprobado · juez de texto: aprobado · juez con evidencia: aprobado
 

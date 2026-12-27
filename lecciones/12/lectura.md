@@ -19,7 +19,7 @@ Antes de aplicarlas, fijate que la prueba alcance: al menos dos versiones, los d
 
 ## Un ejemplo resuelto: la versión nueva
 
-La comparamos con la publicada (`v1`), con semilla 2026.
+Se la comparó con la publicada (`v1`), con semilla 2026.
 
 | Regla | Qué pasó | ¿Cumple? |
 |---|---|---|
