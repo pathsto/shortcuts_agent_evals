@@ -1,5 +1,5 @@
 ---
-original: fbb955cb81cf
+original: a905adf387ed
 ---
 In the last lesson we prepared a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
 

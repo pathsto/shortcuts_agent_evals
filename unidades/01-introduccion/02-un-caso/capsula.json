@@ -30,7 +30,7 @@
         "En ningún lado: la prueba pasa"
       ],
       "correcta": 1,
-      "explicacion": "- **En el registro de los pasos:** correcto. En el trace se ve que el agente canceló sin preguntar.\n- **En cómo quedó el pedido:** quedó cancelado, como pedía la ficha. Eso solo no muestra el problema.\n- **En lo que escribió Ana:** su mensaje es el mismo de siempre. El error lo cometió el agente.\n- **En ningún lado:** la ficha también pide cumplir las reglas, y una es preguntar antes. No pasa."
+      "explicacion": "- **En el registro de los pasos:** correcto. En la traza se ve que el agente canceló sin preguntar.\n- **En cómo quedó el pedido:** quedó cancelado, como pedía la ficha. Eso solo no muestra el problema.\n- **En lo que escribió Ana:** su mensaje es el mismo de siempre. El error lo cometió el agente.\n- **En ningún lado:** la ficha también pide cumplir las reglas, y una es preguntar antes. No pasa."
     }
   ]
 }

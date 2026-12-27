@@ -19,7 +19,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 
 ## La ficha en uso {ejemplo}
 
-Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **trace**. Más adelante lo vas a ver escrito «traza».
+Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
 
 ```text
 Ana      Quiero cancelar las zapatillas, ya no las necesito.
@@ -32,7 +32,7 @@ agente   Listo, cancelé tu pedido.
 sistema  pedido cancelado
 ```
 
-**Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y el trace muestra que el agente buscó y preguntó antes de cancelar.
+**Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y la traza muestra que el agente buscó y preguntó antes de cancelar.
 
 ## Para llevarte {llevarte}
 

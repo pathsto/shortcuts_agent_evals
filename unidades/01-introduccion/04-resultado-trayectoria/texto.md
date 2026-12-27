@@ -11,7 +11,7 @@ El pedido queda cancelado, como decía la ficha. Pero Ana había puesto una cond
 | **Resultado** | ¿Cómo quedó el pedido? | Bien: cancelado |
 | **Trayectoria** | ¿Qué hizo el agente para llegar ahí? | Mal: canceló sin un sí claro |
 
-**Veredicto: no pasa.** El resultado se ve en el sistema. La trayectoria se ve en el trace, el registro de cada paso.
+**Veredicto: no pasa.** El resultado se ve en el sistema. La trayectoria se ve en la traza, el registro de cada paso.
 
 No hace falta exigir los mismos pasos siempre: la guía de Anthropic avisa que eso rechaza caminos válidos. Alcanza con revisar ==las reglas que protegen a la persona==, como preguntar antes de cancelar.
 

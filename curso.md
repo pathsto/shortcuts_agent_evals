@@ -135,7 +135,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 
 #### La ficha en uso
 
-Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **trace**. Más adelante lo vas a ver escrito «traza».
+Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
 
 ```text
 Ana      Quiero cancelar las zapatillas, ya no las necesito.
@@ -148,7 +148,7 @@ agente   Listo, cancelé tu pedido.
 sistema  pedido cancelado
 ```
 
-**Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y el trace muestra que el agente buscó y preguntó antes de cancelar.
+**Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y la traza muestra que el agente buscó y preguntó antes de cancelar.
 
 #### Para llevarte
 
@@ -168,7 +168,7 @@ Probamos otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero n
 
 En el registro de los pasos.
 
-- **En el registro de los pasos:** correcto. En el trace se ve que el agente canceló sin preguntar.
+- **En el registro de los pasos:** correcto. En la traza se ve que el agente canceló sin preguntar.
 - **En cómo quedó el pedido:** quedó cancelado, como pedía la ficha. Eso solo no muestra el problema.
 - **En lo que escribió Ana:** su mensaje es el mismo de siempre. El error lo cometió el agente.
 - **En ningún lado:** la ficha también pide cumplir las reglas, y una es preguntar antes. No pasa.
@@ -239,7 +239,7 @@ El pedido queda cancelado, como decía la ficha. Pero Ana había puesto una cond
 | **Resultado** | ¿Cómo quedó el pedido? | Bien: cancelado |
 | **Trayectoria** | ¿Qué hizo el agente para llegar ahí? | Mal: canceló sin un sí claro |
 
-**Veredicto: no pasa.** El resultado se ve en el sistema. La trayectoria se ve en el trace, el registro de cada paso.
+**Veredicto: no pasa.** El resultado se ve en el sistema. La trayectoria se ve en la traza, el registro de cada paso.
 
 No hace falta exigir los mismos pasos siempre: la guía de Anthropic avisa que eso rechaza caminos válidos. Alcanza con revisar **las reglas que protegen a la persona**, como preguntar antes de cancelar.
 
@@ -439,7 +439,6 @@ El bloque 2 usa un programa que hace estas pruebas. Esta tabla une las palabras 
 | En la introducción | En el resto del curso | Qué es |
 |---|---|---|
 | ficha, caso | caso o tarea | Una situación para probar, con lo que tiene que pasar |
-| trace | traza | El registro de todo lo que pasó en un intento |
 | cómo quedó el pedido | estado final o resultado | Lo que muestra el sistema al terminar |
 | camino, pasos | trayectoria | Lo que hizo el agente para llegar ahí |
 | activo | `pendiente` | El pedido no salió y todavía se puede cancelar |
