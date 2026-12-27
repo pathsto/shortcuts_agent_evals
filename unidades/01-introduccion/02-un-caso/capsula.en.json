@@ -1,27 +1,27 @@
 {
-  "original": "36c2297202fc",
-  "titulo": "A complete case at the shop",
+  "original": "7409b051e047",
+  "titulo": "The sheet for a test",
   "fuentes": {
     "evals": {
-      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+      "para_que": "What an eval is, why to run one before release and the example of the agent that says it booked a flight."
     },
     "politica": {
-      "para_que": "The rule of getting an explicit yes before cancelling."
+      "para_que": "The rule of listing the action and getting an explicit yes before cancelling."
     },
     "tau": {
-      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+      "para_que": "Comparing how the system ended up with how it should have, and using pass^k to measure whether the agent gets it right every time."
     }
   },
   "preguntas": {
     "pieza": {
-      "enunciado": "In C02, which part lets you catch an agent that cancelled without asking for confirmation, even though the order ends up cancelled?",
+      "enunciado": "We test Ana’s case again. The agent looks up the order and cancels it, but never asks “Do you confirm?”. In the end, the order is cancelled. Where can you see the mistake?",
       "opciones": [
-        "The order’s expected final state",
-        "The trace, checked against the confirm rule",
-        "The input the customer types",
-        "The rubric about the message’s tone"
+        "In how the order ended up",
+        "In the record of the steps",
+        "In what Ana wrote",
+        "Nowhere: it passes the test"
       ],
-      "explicacion": "The final state would match. Only the trace shows that the cancel call didn’t follow a yes."
+      "explicacion": "- **In the record of the steps:** correct. The trace shows that the agent cancelled without asking.\n- **In how the order ended up:** it was cancelled, as the sheet required. That alone doesn’t show the problem.\n- **In what Ana wrote:** her message is the same as always. The agent made the mistake.\n- **Nowhere:** the sheet also requires following the rules, and one of them is asking first. It fails."
     }
   }
 }

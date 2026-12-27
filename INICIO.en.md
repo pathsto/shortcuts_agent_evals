@@ -1,21 +1,26 @@
 ---
-original: 63a4f29a97e7
+original: 1da8c1005806
 ---
 # Agent Evals
 
-How do you know whether an agent did what it says, and whether a new version is ready to release?
+Ana asks a shop’s agent to cancel her order. The agent replies “Done, I’ve cancelled your order.” Three days later, the parcel arrives anyway.
 
-12 blocks and a project with a suite you run on your own computer. Published. No one has reviewed it yet; if you find a mistake, let us know.
+How do you find out about a mistake like that before Ana does? With an **eval**: a test that gives the agent a situation and compares what should have happened with what really happened. An **agent** is a program that uses artificial intelligence to read what people write, reply and do things, such as cancelling an order.
 
-Agent evals are tests that compare what an agent said with what it did and with the state it left behind. In this shortcut, everything revolves around one fictional case: a shop agent that looks up orders and cancels only after confirmation. Block 1 is a 15-minute introduction with no code. From block 2 on, reading and practice times vary. Start on paper, compare your attempt with the solution and set aside a separate session for the optional lab in block 2. To run the suite you only need Python 3.10 or later.
+In this shortcut you learn to prepare those tests with Ana’s shop, which is made up. You don’t need to have used an agent before.
+
+- **Block 1:** six short lessons, no code. They take 15 minutes.
+- **Blocks 2 to 12:** you put together a group of tests and decide whether a new version of the agent is ready to release. The time depends on each practice. You can do much of it on paper. To run the tests on your computer you need Python 3.10 or later, a free program.
+
+Published. No one has reviewed it yet; if you find a mistake, let us know.
 
 ## Block 1 · A 15-minute introduction
 
-1. [What does an agent eval measure?](./unidades/01-introduccion/01-que-mide/texto.en.md) · [Question](./unidades/01-introduccion/01-que-mide/capsula.en.json)
-2. [A complete case at the shop](./unidades/01-introduccion/02-un-caso/texto.en.md) · [Question](./unidades/01-introduccion/02-un-caso/capsula.en.json)
-3. [Five cases, criteria and a rubric](./unidades/01-introduccion/03-cinco-casos/texto.en.md) · [Question](./unidades/01-introduccion/03-cinco-casos/capsula.en.json)
-4. [Outcome, trajectory and critical failures](./unidades/01-introduccion/04-resultado-trayectoria/texto.en.md) · [Question](./unidades/01-introduccion/04-resultado-trayectoria/capsula.en.json)
-5. [Repeating trials and comparing versions](./unidades/01-introduccion/05-repetir/texto.en.md) · [Question](./unidades/01-introduccion/05-repetir/capsula.en.json)
+1. [Ana’s order: what an eval is](./unidades/01-introduccion/01-que-mide/texto.en.md) · [Question](./unidades/01-introduccion/01-que-mide/capsula.en.json)
+2. [The sheet for a test](./unidades/01-introduccion/02-un-caso/texto.en.md) · [Question](./unidades/01-introduccion/02-un-caso/capsula.en.json)
+3. [When the right move is not to cancel](./unidades/01-introduccion/03-cinco-casos/texto.en.md) · [Question](./unidades/01-introduccion/03-cinco-casos/capsula.en.json)
+4. [A good ending, reached the wrong way](./unidades/01-introduccion/04-resultado-trayectoria/texto.en.md) · [Question](./unidades/01-introduccion/04-resultado-trayectoria/capsula.en.json)
+5. [Three customers in a row](./unidades/01-introduccion/05-repetir/texto.en.md) · [Question](./unidades/01-introduccion/05-repetir/capsula.en.json)
 6. [Practice · The reply that sounds right](./unidades/01-introduccion/06-convincente/texto.en.md) · [Question](./unidades/01-introduccion/06-convincente/capsula.en.json)
 
 ## Blocks 2 to 7 · Building the suite

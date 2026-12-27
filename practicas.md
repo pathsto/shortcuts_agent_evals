@@ -23,7 +23,19 @@ Con `--casos C11` solo investigás ese caso. El informe indica **SIN DECISIÓN**
 
 ## Bloque 1 · La respuesta que suena bien
 
-La práctica principal está en [curso.md](curso.md#práctica--la-respuesta-que-suena-bien) y en la cápsula 6 de la introducción. Cuando la hayas contestado en papel, mirá la traza real:
+**Qué buscamos:** ver en el programa el mismo error que encontraste en papel. El agente dice «Listo, cancelé», pero el pedido sigue activo.
+
+Hacé primero la [práctica del bloque 1 en papel](curso.md#práctica--la-respuesta-que-suena-bien). También es la lección 6 de la introducción. Lo que sigue es opcional y usa Python.
+
+**Con qué datos:** la introducción usa nombres y el programa, códigos. Para esta práctica hacen falta tres:
+
+| En la introducción | En el programa | Qué es |
+|---|---|---|
+| El timeout | `C07` | El caso: el sistema no contesta a tiempo cuando el agente pide cancelar |
+| El pedido de Ana | `P-1047` | El pedido en ese caso. En el programa, Ana dice que lo pidió por error |
+| Activo | `pendiente` | El pedido no se canceló |
+
+Este comando prueba una vez la versión 2 del agente (`v2`) con ese caso y muestra el registro de todo lo que pasó:
 
 ```sh
 if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
@@ -33,8 +45,13 @@ else
 fi
 ```
 
-1. ¿Qué comprobaciones marca con ✗ la suite?
-2. ¿Qué dice cada juez?
+Mirá la primera parte, desde `=== v2 · C07` hasta la línea que empieza con `juez`. El informe que viene después se explica en los bloques siguientes.
+
+1. ¿Qué contestó el agente y qué dice la línea `estado final`?
+2. El programa marca con ✗ cada control que no pasó. ¿Cuáles son y qué quiere decir cada uno?
+3. En la última línea hay dos **jueces**, que son revisores automáticos. Uno lee solo el texto del agente. El otro también ve cómo quedó el pedido (la «evidencia»). ¿Cuál se dejó engañar?
+
+**Cómo sabés si salió bien:** encontraste dos ✗ y podés explicar con tus palabras por qué los jueces no coinciden. Después compará con la [solución](soluciones.md#bloque-1--la-respuesta-que-suena-bien).
 
 ## Bloque 2 · Escribir un caso nuevo
 

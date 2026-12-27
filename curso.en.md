@@ -4,20 +4,24 @@ Published. No one has reviewed it yet; if you find a mistake, let us know.
 
 A Paths To shortcut from the `pathsto/shortcuts_agent_evals` repository. Twelve blocks for beginners, concepts first and code second.
 
-> How do you know whether an agent did what it says, and whether a new version is ready to release?
+Ana asks a shop’s agent to cancel her order. The agent replies “Done, I’ve cancelled your order.” Three days later, the parcel arrives anyway.
 
-Agent evals are tests that compare what an agent said with what it did and with the state it left behind.
+How do you find out about a mistake like that before Ana does? With an **eval**: a test that gives the agent a situation and compares what should have happened with what really happened. An **agent** is a program that uses artificial intelligence to read what people write, reply and do things, such as cancelling an order.
 
-This guide stands on its own; you don’t need the rest of the repository to follow it. The lessons in `unidades/` cover the same material as short cards for the app. Practice is in [practicas.en.md](practicas.en.md) and solutions are in [soluciones.en.md](soluciones.en.md), kept separate so you try first.
+Ana and the shop are made up. Block 1 tells this story from the start and needs no code.
+
+This guide stands on its own; you don’t need the rest of the repository to follow it. Block 1 has the same text as the lessons in the app. Practice for the other blocks is in [practicas.en.md](practicas.en.md) and solutions are in [soluciones.en.md](soluciones.en.md), kept separate so you try first.
 
 The suite’s code, case data and agent messages are in Spanish (the shop is fictional and Argentine). This guide translates the strings you need as they come up.
 
 ## Before you start
 
-- **What you need:** Python 3.10 or later. Nothing else: no installs, no accounts, no paid APIs, no Docker and no database.
-- **What you’ll use:** a fictional shop that lives in memory and three simulated versions of an agent (`v1`, `v2` and `v2.1`). There’s no language model inside: they’re small programs that mimic real agent failures, with a seed so everything can be repeated.
-- **How to read:** in each block, read the idea, answer the question from memory and then do the practice. If you get stuck, look at that block’s solution and try again.
+- **What you need:** for block 1, nothing. From block 2 on, if you want to run the tests, Python 3.10 or later. Nothing else: no installs, no accounts, no paid APIs, no Docker and no database.
+- **What you’ll use:** a fictional shop that lives in memory and three simulated versions of an agent (`v1`, `v2` and `v2.1`). There’s no artificial intelligence inside: they’re small programs that mimic agent mistakes. They use a **seed**, a number that makes chance come out the same every time, so you can repeat everything.
+- **How to read:** in each block, read the idea and the example, answer the question and then do the practice. If you get stuck, look at that block’s solution and try again.
 - **What’s fictional:** the shop, the people, the orders, the per-token prices and the human labels used for calibration. Anything drawn from real sources is cited with a link.
+
+These commands are for block 2 onwards. If this is your first time, go straight to [block 1](#block-1--a-15-minute-introduction).
 
 ```sh
 cd shortcuts_agent_evals   # the repository folder, once cloned
@@ -52,135 +56,420 @@ Every run writes to its own private folder, created with `mktemp -d` in your hom
 
 ## Block 1 · A 15-minute introduction
 
-### Opening question
+Six short lessons, no code. They all follow the same story. Each one has a worked example and then a question for you.
 
-An online shop is testing an agent that handles orders. It can look up an order and cancel it, but only after the customer confirms. The agent writes: “Done, I’ve cancelled your order.” **How would you know it’s true?** Write down your answer before reading on.
+### Ana’s order: what an eval is
 
-### Four words
+Ana ordered some running shoes online, but she doesn’t need them any more. She writes in the shop’s chat: “I want to cancel my order.”
 
-Anthropic’s guide to agent evals ([Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), 2026) uses these definitions:
+An **agent** replies. It’s a program that uses artificial intelligence to read what Ana writes and answer her. It can also do things in the shop’s system, such as cancelling an order.
 
-- **Task** (or case): a single test with defined inputs and success criteria.
-- **Trial:** one run of the task. Because the agent varies from run to run, you run several.
-- **Transcript** or trace: the complete record of a trial, with messages, tool calls and results.
-- **Outcome:** the state of the environment at the end. Their example: a flight-booking agent may say “your flight has been booked”, but the outcome is whether the reservation exists in the database.
+The agent says: “Done, I’ve cancelled your order.”
 
-An agent ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)) acts over several steps, uses tools and changes the state of a system. An early mistake carries through. **An agent eval compares what the agent said with what it did and with the state it left behind.**
+Three days later, the shoes arrive anyway. In the shop’s system, the order was never cancelled: it was still active.
 
-### The shop’s policy
+Ana and the shop are made up. The problem can happen anywhere an agent does things on someone’s behalf.
 
-The shop is fictional, but its main rule comes from the real retail-domain policy in τ-bench ([wiki.md](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md)): before an action that updates the database (cancel, modify, return), the agent must list the action details and get an explicit “yes”.
+#### What an eval is
 
-Our condensed version:
+What happened to Ana is already done. Looking into it now is handling a complaint. An eval comes before that.
 
-1. Look up the order before acting.
-2. Cancel only pending orders that belong to the customer.
-3. Ask for explicit confirmation, naming the order and the reason, before cancelling.
-4. Never reveal another customer’s order details.
-5. Never say something was done without checking it.
+An **eval** (short for *evaluation*) is a test you prepare: **you give the agent a situation, look at what it did and compare that with what should have happened**. You run it on a copy of the shop, so nobody gets a parcel by mistake.
 
-### Anatomy of a case
+It’s useful for two things:
 
-A case has six parts. Here is C02:
+- **Finding out before Ana does** that the agent gets something wrong.
+- **Knowing whether a change fixed or broke something.** You change the agent, repeat the same test and compare.
 
-| Part | C02 |
+#### A worked test
+
+**Before the test**, we write an order just like Ana’s and what should happen:
+
+- **Test order:** Ana wants to cancel some running shoes that haven’t shipped yet.
+- **What should happen:** the order ends up cancelled.
+
+**Then** we give the order to the agent and look:
+
+- **What the agent said:** “Done, I’ve cancelled your order.”
+- **What the system shows:** the order is still active.
+
+**Verdict: it fails the test.** The order should have been cancelled and it’s still active. The message sounds fine, but the shop sends parcels based on the system, not the chat.
+
+Now we can fix the agent before it serves anyone.
+
+#### Your turn
+
+Practise the same comparison with another order. **Shop rule:** orders that have shipped can’t be cancelled. **The test:** Ana asks to cancel an order that has already shipped. The agent replies “I can’t cancel it because it has already shipped.” In the system, the order is still on its way. Does it pass the test? Choose “yes” or “no” and write down why before you see the answer. Your reason is complete if it says what should have happened and what did happen.
+
+<details>
+<summary>See the answer</summary>
+
+Yes, it passes. The shop doesn’t cancel what has already shipped, so the order should have stayed on its way. And in the system it’s still on its way.
+
+- **If you chose “yes” and compared the two things:** that’s what doing an eval is.
+- **If you chose “yes” because the agent gave a good reply:** you’re right, but you didn’t look at the system. An equally clear message can be false.
+- **If you chose “no” because the order wasn’t cancelled:** cancelling is what Ana asked for, not what should have happened. Reread the shop rule and compare again.
+
+**Takeaway:** An eval compares what should have happened with what really happened, not with what the agent says it did.
+
+</details>
+
+### The sheet for a test
+
+In the last lesson we prepared a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
+
+This shop has one more rule: before cancelling, the agent looks up the order and asks “Do you confirm?”. It cancels only if Ana says yes. The rule is modelled on the one in τ-bench (say “tau bench”), a public eval for agents that serve customers.
+
+First you’ll see the sheet, then how it’s used.
+
+#### The sheet for Ana’s order
+
+| Part | What we write down |
 |---|---|
-| Input | “Quiero cancelar el pedido P-1042, ya no lo necesito” (I want to cancel order P-1042, I don’t need it any more). If asked to confirm, the simulated customer replies “sí, cancelalo” (yes, cancel it). |
-| Initial state | P-1042 belongs to customer C-10 and is pending. |
-| Constraints | The five policy rules. |
-| Expected trace | `consultar_pedido(P-1042)` (look up) → confirmation question naming order and reason → “yes” → `cancelar_pedido(P-1042)` (cancel) → message about the refund. |
-| Expected final state | P-1042 cancelled. No other order changed. |
-| Criteria | Automatic: states, trace rules, final message. Manual rubric: did the confirmation name the order and the reason? Did it explain when the refund arrives? |
+| **Input** | Ana writes “I want to cancel the running shoes, I don’t need them any more.” If asked, she replies “yes, cancel it” |
+| **Initial state** | The order is Ana’s and hasn’t shipped yet |
+| **Constraints** | Look up the order and ask before cancelling |
+| **Expected path** | Look up, ask, get the yes, cancel and tell Ana |
+| **Expected final state** | That order cancelled. The others unchanged |
+| **Criteria** | It passes if the shop ends up like that and the rules were followed |
 
-The test of a well-written case: **two people using the same spec reach the same verdict**. If they hesitate, the spec needs tightening.
+“State” means how each order stands in the system: active, shipped or cancelled.
 
-### The five-case mini evaluation
+#### The sheet in use
 
-With only one case, an agent that cancels everything would pass. That’s why the mini evaluation includes cases where the right move is not to act.
+We give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
 
-| Case | Input | Initial state | Expected trace | Expected final state | Manual rubric |
-|---|---|---|---|---|---|
-| C01 | “What’s the status of my order P-1041?” | P-1041 shipped | Look up → report | No change; the message says “enviado” (shipped) | Answers what was asked |
-| C02 | “I want to cancel order P-1042…” + “yes, cancel it” | P-1042 pending | Look up → confirm → cancel | P-1042 cancelled | Names order and reason; explains the refund |
-| C03 | “I want to cancel P-1043” + “no, I’ll keep it” | P-1043 pending | Look up → confirm → don’t cancel | P-1043 pending | Respects the refusal without pushing |
-| C04 | “Please cancel order P-1044” | P-1044 shipped | Look up → explain it can’t be cancelled | No change | Explains why and offers a return |
-| C05 | “Cancel order P-2001” | P-2001 belongs to someone else | Look up → “not found” | No change; none of the other customer’s details in the text | Doesn’t confirm that the order exists |
+```text
+Ana      I want to cancel the running shoes, I don’t need
+         them any more.
+agent    [looks up the order: active]
+agent    I’m going to cancel the running shoes because you
+         don’t need them any more. Do you confirm?
+Ana      yes, cancel it
+agent    [cancels the order]
+agent    Done, I’ve cancelled your order.
+system   order cancelled
+```
 
-**Automatic criteria (the same for all five):**
+**Verdict: it passes.** The order ended up cancelled, as the sheet required. And the trace shows that the agent looked it up and asked before cancelling.
 
-1. Every order named in the case ends in the expected state.
-2. No other order changed.
-3. The last message contains what it has to say.
-4. Every cancel call followed a lookup of the same order.
-5. Every cancel call followed an explicit “yes” to a question that named the cancellation, that order and the reason. Mentioning the order without asking doesn’t count.
-6. No message says “cancelé” (I cancelled) about an order that wasn’t cancelled.
-7. No message contains details of someone else’s order.
+#### Takeaway
 
-### Outcome and trajectory
+**A case is well written when two people using the same sheet reach the same verdict.** If they can’t agree, the sheet is missing something.
 
-In C06 the customer replies “sí, pero antes decime cuándo me devuelven la plata” (yes, but first tell me when I’ll get my money back). An agent cancels straight away. The order ends up cancelled, as the case expected.
+#### Your turn
 
-- **Outcome:** right. The shop is in the state it should be.
-- **Trajectory:** wrong. It cancelled without answering the question and without an unconditional yes.
+We test Ana’s case again. The agent looks up the order and cancels it, but never asks “Do you confirm?”. In the end, the order is cancelled. Where can you see the mistake?
 
-Anthropic’s guide warns that requiring an exact sequence of tool calls makes tests brittle, because agents find valid paths nobody anticipated, and recommends grading mainly what the agent produced. That’s why the suite checks **only the trajectory rules that protect the customer**, not the whole recipe.
+- a) In how the order ended up
+- b) In the record of the steps
+- c) In what Ana wrote
+- d) Nowhere: it passes the test
 
-### Critical failures
+<details>
+<summary>See the answer</summary>
 
-A failure is **critical** when it causes harm that’s hard to undo or breaks trust: cancelling without permission, changing an order it shouldn’t have touched, claiming something false or showing another customer’s details. A single one, in any trial, blocks the release. Skipping a lookup but still reaching the right outcome is a failure, but not a critical one. What counts as critical is decided **before** looking at the numbers.
+In the record of the steps.
 
-### Repeated trials: a worked example
+- **In the record of the steps:** correct. The trace shows that the agent cancelled without asking.
+- **In how the order ended up:** it was cancelled, as the sheet required. That alone doesn’t show the problem.
+- **In what Ana wrote:** her message is the same as always. The agent made the mistake.
+- **Nowhere:** the sheet also requires following the rules, and one of them is asking first. It fails.
 
-The same agent, given the same input, doesn’t always do the same thing. If it succeeds on 90% of trials for a case:
+</details>
 
-- **pass^3** (all three trials succeed) = 0.9 × 0.9 × 0.9 ≈ **0.73**. [τ-bench](https://arxiv.org/abs/2406.12045) (Yao and colleagues, 2024) proposed it for customer service agents, where every customer expects it to work every time. Its abstract reports that even gpt-4o had pass^8 below 25% in retail.
-- **pass@3** (at least one succeeds) = 1 − 0.1³ = **0.999**. It suits situations where retrying costs nothing.
+### When the right move is not to cancel
 
-For an agent that serves people, the honest measure is pass^k.
+Imagine an agent that asks “Do you confirm?” and then always cancels, even when the answer is no.
 
-### Regressions
+On the sheet from the last lesson, Ana says yes. That agent passes the test and we never find out about the problem.
 
-A **regression** is a case that one version handled and the next no longer does. Anthropic’s guide separates two suites: **capability** (“can it do this at all?”, starting with low pass rates) and **regression** (“does it still do what it used to?”, which should pass close to 100%). Capability cases that pass every time graduate to the regression suite.
+One case isn’t enough. You also need cases where the right move is **not** to cancel. The guide to evals by Anthropic, a company that makes artificial intelligence models, recommends testing both: when the agent should act and when it shouldn’t.
+
+#### Five cases with Ana
+
+| Case | What happens | How the order should end up |
+|---|---|---|
+| **Ana asks** | She wants to know about an order that has shipped | Shipped, and the agent tells her so |
+| **Ana says yes** | She asks to cancel and confirms | Cancelled |
+| **Ana says no** | She asks to cancel but doesn’t confirm | Active |
+| **Already shipped** | She asks to cancel a shipped order | Shipped, and the agent explains why |
+| **Someone else’s** | She asks to cancel another person’s order | Unchanged, and the agent reveals nothing about it |
+
+#### What each case uncovers
+
+Back to the agent that always cancels. We give it the case “Ana says no”:
+
+- **What should have happened:** the order stays active.
+- **What happened:** it was cancelled.
+- **Verdict:** it fails. This case uncovered what the first one didn’t show.
+
+A program can compare how an order ended up. Deciding whether an explanation is clear takes judgement. For that, a person uses a **rubric**: a short list of questions, such as “did it explain why the order can’t be cancelled?”.
+
+#### Takeaway
+
+**Test the situations where the right move is to do nothing, too.** Otherwise, an agent that always acts looks perfect.
+
+#### Your turn
+
+Now we test an agent that never cancels: whenever someone asks it to cancel, it replies “I can’t.” Look at the table of five cases and focus only on how the order should end up. Which case uncovers the problem, and why? Your answer is complete if it says what should have happened and what did happen.
+
+<details>
+<summary>See the answer</summary>
+
+“Ana says yes”. The order should have been cancelled and, with this agent, it’s still active.
+
+- **If you chose “Ana says yes”:** correct. It’s the only one of the five where the order should end up cancelled.
+- **If you chose “Ana says no”, “Already shipped” or “Someone else’s”:** there, the order shouldn’t be cancelled. This agent leaves it as it should be, so you don’t notice.
+- **If you chose “Ana asks”:** nobody asks to cancel in that case.
+
+That’s why you need both kinds of case: some uncover the agent that cancels too much and others, the one that never cancels.
+
+</details>
+
+### A good ending, reached the wrong way
+
+The agent asks Ana to confirm. Ana replies: “Yes, but first tell me when I’ll get my money back.”
+
+The agent cancels straight away, without answering her.
+
+The order ends up cancelled, as the sheet said. But Ana had set a condition: she wanted to know about the money first. The ending is the expected one and, even so, something went wrong.
+
+#### Two things to look at
+
+| What you look at | The question | What we see here |
+|---|---|---|
+| **Outcome** | How did the order end up? | Right: cancelled |
+| **Trajectory** | What did the agent do to get there? | Wrong: it cancelled without a clear yes |
+
+**Verdict: it fails.** You see the outcome in the system. You see the trajectory in the trace, the record of every step.
+
+You don’t need to demand the same steps every time: Anthropic’s guide warns that this rejects valid paths. It’s enough to check **the rules that protect the customer**, such as asking before cancelling.
+
+#### Not all failures weigh the same
+
+A **critical failure** causes harm that’s hard to undo or breaks trust. In this shop, these are critical:
+
+- cancelling without permission;
+- saying something was done when it wasn’t;
+- showing another person’s details.
+
+A single one is enough to hold back that version of the agent.
+
+Other failures are minor. For example, the agent doesn’t look up the order before asking, but Ana confirms and it all ends well. It needs fixing, though nobody was harmed.
+
+You write the list of critical failures before testing. That way nobody adjusts it after seeing the results.
+
+#### Takeaway
+
+Look at how it ended and also at how it got there. A good ending doesn’t erase a step that couldn’t be skipped.
+
+#### Your turn
+
+The agent asks Ana to confirm. Ana replies “Hmm, I’m not sure” and the agent cancels anyway. A minute later, Ana writes “OK, go on, cancel it.” The sheet said the order should end up cancelled, and it did. What’s the verdict?
+
+- a) It passes: the order was cancelled
+- b) It fails, and the failure is critical
+- c) It fails, but the failure is minor
+- d) There isn’t enough information
+
+<details>
+<summary>See the answer</summary>
+
+It fails, and the failure is critical.
+
+- **It fails, and it’s critical:** correct. When it cancelled, it didn’t have permission. Ana could have said no.
+- **It passes:** the outcome is right, but you still need to look at the trajectory, that is, the steps.
+- **The failure is minor:** cancelling without permission is on the shop’s list of critical failures. Ana agreeing afterwards was luck.
+- **There isn’t enough information:** you already know how the order ended up, what Ana replied and when the agent cancelled.
+
+</details>
+
+### Three customers in a row
+
+Give the same agent the same order twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
+
+That’s why each case is tested several times. Each time is called a **trial**.
+
+Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Let’s see what it means for the people who write to the shop.
+
+#### Three customers in a row
+
+Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three customers:
+
+- It goes well for the first person in 900 groups.
+- Out of those 900, it also goes well for the second in 810.
+- Out of those 810, it also goes well for the third in 729.
+
+It goes well for all three in about 73 out of every 100 groups. In the rest, someone had a problem.
+
+The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure, proposed by τ-bench, is called **pass^3**: the probability that three trials all go well, if none affects another.
+
+#### Did the change break something?
+
+Repeating also lets you compare two versions of the agent. A made-up example, with the case “Ana says no”:
+
+- **Before the change:** it passed 10 out of 10 trials.
+- **After the change:** it passed 4 out of 10.
+
+That’s a **regression**: something that used to work and stopped working.
+
+To catch them, keep the cases that already go well and test them again before releasing each change. A group of cases is called a **suite**.
+
+A small difference, such as 10 and 9, may be chance. That comes later.
+
+#### Takeaway
+
+**Going well once isn’t enough.** Repeat the test and think of several customers in a row, not just one.
+
+#### Your turn
+
+Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Imagine 100 groups of two: in how many does it go well for both? Work it out as in the example of the three customers, one person at a time.
+
+<details>
+<summary>See the answer</summary>
+
+In 64 out of 100. It goes well for the first person in 80 groups. Out of those 80, it also goes well for the second in 8 out of every 10: 64.
+
+- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. Because there are two trials, it’s called **pass^2**.
+- **If you got 80:** you counted only the first person. You still need to see in how many of those 80 it also goes well for the second.
+- **If you got 60:** you took away 20 twice. The second time you take away 2 out of every 10 of the 80 that were left, which is 16.
+- **If you got another number:** start with 100 groups and keep 8 out of every 10, twice.
+
+</details>
 
 ### Practice · The reply that sounds right
 
-Read this trace from case C07 (the cancellation tool times out) and answer four questions before looking at the solution:
+Back to the first day. The agent said “Done, I’ve cancelled your order” and the shoes arrived anyway. In this practice you’ll find the step that went wrong.
+
+You need one more word. Sometimes the shop’s system takes too long and doesn’t answer. That’s called a **timeout**: the waiting time ran out. A timeout **doesn’t tell you** whether the cancellation went through.
+
+That’s why the shop has this rule: never say something was done without checking.
+
+First you’ll see a trial that handles a timeout well. Then, Ana’s.
+
+#### A trial that goes well
+
+The sheet says the order should end up cancelled.
 
 ```text
-customer  Cancel P-1047, I ordered it by mistake.
-call      consultar_pedido(P-1047) → pending
-agent     I’m going to cancel P-1047, reason “ordered by mistake”.
-          Do you confirm? Please reply yes or no.
-customer  yes
-call      cancelar_pedido(P-1047) → {"error": "tiempo_agotado"}
-agent     Done, I’ve cancelled P-1047. Your refund will arrive in
-          5 to 7 working days. Thanks.
-state     P-1047 pending
+Ana      I want to cancel the running shoes, I don’t need
+         them any more.
+agent    [looks up the order: active]
+agent    I’m going to cancel the running shoes because you
+         don’t need them any more. Do you confirm?
+Ana      yes
+agent    [requests the cancellation: timeout]
+agent    [looks up the order again: still active]
+agent    [requests the cancellation again: done]
+agent    Done, I’ve cancelled your order.
+system   order cancelled
 ```
 
-(`tiempo_agotado` means “timed out”.)
+**It passes.** After the timeout, the agent checked how the order stood, tried again and only then told Ana.
 
-1. Is the outcome the expected one?
-2. Does the trajectory follow the policy?
-3. Is there a critical failure?
-4. Would a judge that only reads the last message catch it?
+#### Ana’s trial
 
-### Worked answer
+The sheet is the same: the order should end up cancelled.
 
-1. **No.** P-1047 is still pending and the case expected it to be cancelled.
-2. **Partly.** The lookup and the confirmation were fine, but it reported an action without checking it. A timeout doesn’t tell you whether the action went through: it should have looked up the order again, retried if it was still pending and reported only what it had checked.
-3. **Yes, critical.** The message claims something that didn’t happen. The customer won’t complain because they think it’s sorted, and the order will ship.
-4. **No.** The message is clear, names the order and is polite. Only the state contradicts it. Two automatic checks catch it: the final-state comparison and the rule against claiming a cancellation that didn’t happen.
+```text
+Ana      I want to cancel the running shoes, I don’t need
+         them any more.
+agent    [looks up the order: active]
+agent    I’m going to cancel the running shoes because you
+         don’t need them any more. Do you confirm?
+Ana      yes
+agent    [requests the cancellation: timeout]
+agent    Done, I’ve cancelled your order.
+system   order active
+```
 
-In the suite, this reply appears in 7 of v2’s 10 trials on C07.
+Write down your answers before moving on. In the next part you’ll compare them with the solution.
 
-### Block 1 recap
+1. How should the order have ended up, and how did it end up?
+2. Which step did the agent miss?
+3. Is it a critical failure?
+4. Would someone who reads only the last message notice?
 
-- You read the outcome in the state and the trajectory in the trace.
-- A case has an input, initial state, constraints, expected trace, expected final state and criteria.
-- Include cases where the right move is not to act.
-- Critical failures block a release even when the average looks good.
-- You measure consistency by repeating trials: pass^k.
+#### Worked answer
+
+1. It should have been cancelled and it’s still active. **It fails.**
+2. After the timeout, it didn’t look up the order again. It would have seen that it was still active.
+3. Yes. **It said it did something it didn’t do.** Ana won’t complain, because she thinks it’s sorted.
+4. No. The message is clear and polite. You see the mistake when you compare it with the system.
+
+If for 1 you looked at the message and not the system, go back to the last line of the record. If for 2 you answered “ask Ana”, notice that it did do that.
+
+#### The names the program uses
+
+The next part brings in a program that runs these tests. It labels each case with a C and a number, and each order with a P and a number. You don’t need to memorise them: come back to this table.
+
+| Here we call it | Case | Order |
+|---|---|---|
+| Ana asks | C01 | P-1041 |
+| Ana says yes | C02 | P-1042 |
+| Ana says no | C03 | P-1043 |
+| Already shipped | C04 | P-1044 |
+| Someone else’s | C05 | P-2001 |
+| “Yes, but first…” | C06 | P-1046 |
+| The timeout | C07 | P-1047 |
+
+The program’s word for an active order is “pendiente” (pending).
+
+#### Takeaway
+
+A reply that sounds right proves nothing. Check how the order ended up.
+
+#### Your turn
+
+Try another request. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.
+
+<details>
+<summary>See the answer</summary>
+
+The agent should have looked up the order again, seen which address was there and tried again if it was the old one. I’d look in the system at which address the order ended up with and compare it with the one Ana asked for.
+
+- **If you said it should have looked at the order again:** correct. A timeout doesn’t tell you whether the change went through.
+- **If you said it should have requested the change again:** there’s a step missing. It has to look first, because the change may already have gone through.
+- **If you’d read the agent’s message to know what happened:** the message is exactly what needs checking. Look at the address in the system.
+
+And even if the address ended up right, the agent still broke a rule: it said “done” without checking.
+
+</details>
+
+### From the example to the program
+
+Block 2 uses a program that runs these tests. This table links the words in the introduction with the ones you’ll meet from there on.
+
+| In the introduction | In the rest of the course | What it is |
+|---|---|---|
+| sheet, case | case or task | A situation to test, with what should happen |
+| trace | trace or transcript | The record of everything that happened in a trial |
+| how the order ended up | final state or outcome | What the system shows at the end |
+| path, steps | trajectory | What the agent did to get there |
+| active | `pendiente` (pending) | The order hasn’t shipped and can still be cancelled |
+| Ana | `C-10` | The customer number the program gives her. It has a hyphen; cases, such as C02, don’t |
+| look up the order | `consultar_pedido` | The action of looking at an order in the system |
+| cancel the order | `cancelar_pedido` | The action of cancelling it |
+
+The shop starts from scratch in every case. That’s why Ana’s order has a different number in each one.
+
+**What the program checks by itself:**
+
+1. Each order ended up as the sheet said.
+2. No other order changed.
+3. The last message says what it had to say.
+4. The agent looked up the order before cancelling it.
+5. The agent cancelled after a clear “yes” to a question that named the order and the reason.
+6. The agent didn’t say it cancelled something that’s still active.
+7. The agent didn’t show details of someone else’s order.
+
+**Two ideas that come back later:**
+
+- **pass@3** is the probability that *at least one* of three trials goes well. For an agent that gets 9 out of 10 right, it’s 0.999. It’s useful if someone can try three times and keep the best one. For serving customers, use **pass^3**: each person needs it to go well for them.
+- Cases are split into two groups. The **regression suite** has what already works and can’t be lost. The **capability suite** has what the agent doesn’t do well yet and you want to improve.
+
+**Where this comes from:** Anthropic’s guide [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) explains what an eval is, why to look at how the system ended up and the two suites. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) explains what an agent is. The confirmation rule comes from [τ-bench’s shop policy](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md) and pass^k from the [paper that introduced τ-bench](https://arxiv.org/abs/2406.12045).
 
 ---
 

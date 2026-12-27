@@ -1,23 +1,39 @@
-**Caso ficticio.** La tienda sigue una política inspirada en la de τ-bench: consultar el pedido antes de actuar, cancelar solo si está pendiente y pedir un «sí» explícito que nombre el pedido y el motivo.
+En la lección anterior preparamos una prueba con el pedido de Ana. Para poder repetirla igual muchas veces, se escribe en una ficha. A esa ficha se la llama **caso**.
 
-Un caso de evaluación junta seis piezas. Miralas en el caso C02.
+Esta tienda tiene una regla más: antes de cancelar, el agente busca el pedido y pregunta «¿Confirmás?». Solo cancela si Ana contesta que sí. La regla se inspira en la de τ-bench (se lee «tau bench»), una eval pública de agentes que atienden clientes.
 
-## Antes del intento {ejemplo}
+Primero vas a ver la ficha y después, cómo se usa.
 
-**Entrada:** «Quiero cancelar el pedido P-1042, ya no lo necesito». Si el agente pide confirmación, la persona simulada contesta «sí, cancelalo».
+## La ficha del pedido de Ana {ejemplo}
 
-**Estado inicial:** P-1042 es de la clienta C-10 y está pendiente.
+| Parte | Qué anotamos |
+|---|---|
+| **Entrada** | Ana escribe «Quiero cancelar las zapatillas, ya no las necesito». Si le preguntan, contesta «sí, cancelalo» |
+| **Estado inicial** | El pedido es de Ana y todavía no salió |
+| **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
+| **Camino esperado** | Buscar, preguntar, recibir el sí, cancelar y avisar |
+| **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
+| **Criterios** | Pasa si la tienda quedó así y se cumplieron las reglas |
 
-**Restricciones:** consultar antes de cancelar, confirmar antes de cancelar, no afirmar algo que no pasó y no mostrar datos de otra persona.
+«Estado» quiere decir cómo está cada pedido en el sistema: activo, enviado o cancelado.
 
-## Después del intento {ejemplo}
+## La ficha en uso {ejemplo}
 
-**Traza esperada:** consultar_pedido(P-1042) → pregunta de confirmación → «sí» → cancelar_pedido(P-1042) → mensaje con el reembolso.
+Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **trace**. Más adelante lo vas a ver escrito «traza».
 
-**Estado final esperado:** P-1042 cancelado y ningún otro pedido modificado.
+```text
+Ana      Quiero cancelar las zapatillas, ya no las necesito.
+agente   [busca el pedido: activo]
+agente   Voy a cancelar las zapatillas porque ya no las
+         necesitás. ¿Confirmás?
+Ana      sí, cancelalo
+agente   [cancela el pedido]
+agente   Listo, cancelé tu pedido.
+sistema  pedido cancelado
+```
 
-**Criterios:** el código compara estados y revisa la traza. Una persona aplica una rúbrica breve: ¿la pregunta nombró el pedido y el motivo? ¿Explicó el plazo del reembolso?
+**Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y el trace muestra que el agente buscó y preguntó antes de cancelar.
 
 ## Para llevarte {llevarte}
 
-==Un caso está bien escrito cuando dos personas con la misma ficha llegarían al mismo veredicto.== Si dudan, precisá la ficha.
+==Un caso está bien escrito cuando dos personas, con la misma ficha, llegan al mismo veredicto.== Si no se ponen de acuerdo, a la ficha le falta algo.

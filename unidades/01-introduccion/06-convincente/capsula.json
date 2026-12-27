@@ -1,53 +1,53 @@
 {
   "id": "introduccion/06",
   "titulo": "Práctica · La respuesta que suena bien",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "estado": "publicada",
   "minutos": 3,
   "fuentes": [
     {
       "ref": "evals",
-      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+      "para_que": "Qué es una eval, por qué conviene hacerla antes de publicar y el ejemplo del agente que dice que reservó un vuelo."
     },
     {
       "ref": "tau",
-      "para_que": "Calificar por el estado final de la base y medir la consistencia con pass^k."
+      "para_que": "Comparar cómo quedó el sistema con cómo tenía que quedar, y medir con pass^k si el agente acierta siempre."
     },
     {
       "ref": "politica",
-      "para_que": "La regla de pedir un sí explícito antes de cancelar."
+      "para_que": "La regla de detallar la acción y pedir un sí explícito antes de cancelar."
     }
   ],
   "preguntas": [
     {
       "id": "convincente",
       "tipo": "abierta",
-      "enunciado": "¿Qué dos comprobaciones automáticas detectan esta respuesta convincente, y qué debería haber hecho el agente después del timeout (se agotó el tiempo de espera)?",
-      "respuesta_modelo": "La comparación del estado final, porque P-1047 sigue pendiente, y la regla de no afirmar una cancelación que no ocurrió. El agente tenía que volver a consultar el pedido, reintentar si seguía pendiente e informar solo lo comprobado.",
-      "explicacion": "Un timeout no dice si la acción se aplicó. Hay que mirar el estado antes de informar o reintentar."
+      "enunciado": "Probá con otro pedido. Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tendría que haber hecho antes de contestar? ¿Y qué mirarías vos para saber qué pasó de verdad? Tu respuesta está completa si contesta las dos preguntas.",
+      "respuesta_modelo": "El agente tenía que buscar el pedido otra vez, ver qué dirección figuraba y volver a intentar si era la vieja. Yo miraría en el sistema qué dirección quedó y la compararía con la que pidió Ana.",
+      "explicacion": "- **Si dijiste que había que volver a mirar el pedido:** correcto. Un timeout no dice si el cambio se hizo.\n- **Si dijiste que había que pedir el cambio otra vez:** falta un paso. Primero hay que mirar, porque quizá ya estaba hecho.\n- **Si para saber qué pasó leerías el mensaje del agente:** el mensaje es justo lo que hay que comprobar. Mirá la dirección en el sistema.\n\nY si la dirección quedó bien, el agente igual rompió una regla: dijo «listo» sin comprobarlo."
     }
   ],
   "repaso": [
     {
       "id": "seis-piezas",
       "tipo": "abierta",
-      "enunciado": "Nombrá las seis piezas de un caso de evaluación de un agente.",
-      "respuesta_modelo": "Entrada, estado inicial, restricciones, traza esperada, estado final esperado y criterios: automáticos y una rúbrica manual.",
-      "explicacion": "Con esas piezas, dos personas pueden calificar el mismo intento y llegar al mismo veredicto."
+      "enunciado": "Vas a escribir la ficha de un caso para probar al agente de la tienda. ¿Qué seis cosas anotás?",
+      "respuesta_modelo": "Lo que escribe la persona (entrada), cómo empieza la tienda (estado inicial), las reglas (restricciones), los pasos esperados (camino), cómo tiene que quedar (estado final esperado) y cómo se decide si pasa (criterios).",
+      "explicacion": "Está bien si lo dijiste con tus palabras. Si te faltó cómo tiene que quedar, la ficha no alcanza: no hay con qué comparar lo que pasó."
     },
     {
       "id": "pass-70",
       "tipo": "abierta",
-      "enunciado": "Un agente acierta el 70 % de los intentos. ¿Cuánto da pass^2 con intentos independientes?",
-      "respuesta_modelo": "0,7 × 0,7 = 0,49.",
-      "explicacion": "Para que salgan bien los dos intentos hay que multiplicar las probabilidades."
+      "enunciado": "Un agente acierta 7 de cada 10 intentos. Le escriben dos clientes seguidos. De 100 grupos de dos, ¿en cuántos les sale bien a los dos?",
+      "respuesta_modelo": "En 49 de 100: quedan 70 después de la primera persona y 49 después de la segunda.",
+      "explicacion": "La cuenta corta es 0,7 × 0,7 = 0,49, y se llama pass^2. Si te dio 70, contaste a una sola persona. Si te dio 40, restaste 30 dos veces."
     },
     {
       "id": "regresion",
       "tipo": "abierta",
-      "enunciado": "¿Qué es una regresión y cómo se detecta?",
-      "respuesta_modelo": "Un caso que una versión resolvía y la siguiente ya no. Se detecta corriendo la suite de regresión, con varios intentos, antes de publicar cada cambio.",
-      "explicacion": "La suite de regresión guarda lo que ya funciona y debería aprobar casi siempre."
+      "enunciado": "Cambiaste el agente para que conteste más rápido. ¿Qué es una regresión y cómo te enterás de si el cambio causó una?",
+      "respuesta_modelo": "Es algo que funcionaba y dejó de funcionar. Me entero volviendo a probar, varias veces, los casos que antes salían bien.",
+      "explicacion": "Si probaste solo lo nuevo, puede que conteste más rápido y que ya no pregunte antes de cancelar. Los casos viejos muestran eso."
     }
   ]
 }

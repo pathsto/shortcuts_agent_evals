@@ -1,26 +1,26 @@
 {
   "id": "introduccion/01",
-  "titulo": "¿Qué mide una eval de agente?",
-  "version": "0.1.0",
+  "titulo": "El pedido de Ana: qué es una eval",
+  "version": "0.2.0",
   "estado": "publicada",
   "minutos": 2,
   "fuentes": [
     {
       "ref": "evals",
-      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+      "para_que": "Qué es una eval, por qué conviene hacerla antes de publicar y el ejemplo del agente que dice que reservó un vuelo."
     },
     {
       "ref": "agentes",
-      "para_que": "Qué hace distinto a un agente que usa herramientas en varios pasos."
+      "para_que": "Qué es un agente que usa herramientas en varios pasos."
     }
   ],
   "preguntas": [
     {
       "id": "estado",
       "tipo": "abierta",
-      "enunciado": "¿Qué mirarías para saber si el agente canceló el pedido de verdad?",
-      "respuesta_modelo": "El estado final del pedido en el sistema de la tienda. Si sigue pendiente, el mensaje es falso aunque suene convincente. La traza muestra si hubo una llamada a cancelar y qué devolvió.",
-      "explicacion": "El resultado es el estado del sistema al terminar el intento, no lo que el agente dice de sí mismo."
+      "enunciado": "Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que ya salió no se cancela. **La prueba:** Ana pide cancelar un pedido que ya salió. El agente contesta «No puedo cancelarlo porque ya salió». En el sistema, el pedido sigue en camino. ¿Pasa la prueba? Elegí «sí» o «no» y escribí por qué antes de ver la respuesta. Tu porqué está completo si dice qué tenía que pasar y qué pasó.",
+      "respuesta_modelo": "Sí, pasa. Como la tienda no cancela lo que ya salió, el pedido tenía que seguir en camino. Y en el sistema sigue en camino.",
+      "explicacion": "- **Si elegiste «sí» y comparaste las dos cosas:** eso es hacer una eval.\n- **Si elegiste «sí» porque el agente contestó bien:** acertaste, pero te faltó mirar el sistema. Un mensaje igual de claro puede ser falso.\n- **Si elegiste «no» porque el pedido no se canceló:** cancelar era lo que Ana pedía, no lo que tenía que pasar. Releé la regla de la tienda y volvé a comparar.\n\n**Para llevarte:** Una eval compara lo que tenía que pasar con lo que pasó de verdad, no con lo que el agente dice que hizo."
     }
   ]
 }

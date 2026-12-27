@@ -4,18 +4,22 @@ Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos
 
 Atajo de Paths To del repo `pathsto/shortcuts_agent_evals`. Doce bloques de nivel principiante, primero los conceptos y después el código.
 
-> ¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
+Ana le pide al agente de una tienda que cancele su pedido. El agente contesta «Listo, cancelé tu pedido». Tres días después, el paquete llega igual.
 
-Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema.
+¿Cómo te enterás de un error así antes que Ana? Con una **eval**: una prueba que le da una situación al agente y compara lo que tenía que pasar con lo que pasó de verdad. Un **agente** es un programa que usa inteligencia artificial para leer lo que le escriben, contestar y hacer cosas, como cancelar un pedido.
 
-Esta guía se lee sola, sin abrir el resto del repo. Las cápsulas (`unidades/`) tienen el mismo contenido en tarjetas cortas para la app. Las prácticas están en [practicas.md](practicas.md) y las soluciones en [soluciones.md](soluciones.md), separadas para que intentes primero.
+La tienda y Ana son inventadas. El bloque 1 cuenta esta historia desde el principio y no necesita código.
+
+Esta guía se lee sola, sin abrir el resto del repo. El bloque 1 tiene el mismo texto que las lecciones de la app. Las prácticas de los demás bloques están en [practicas.md](practicas.md) y las soluciones en [soluciones.md](soluciones.md), separadas para que intentes primero.
 
 ## Antes de empezar
 
-- **Qué necesitás:** Python 3.10 o posterior. Nada más: sin instalaciones, sin cuentas, sin API pagas, sin Docker y sin base de datos.
-- **Qué vas a usar:** una tienda ficticia que vive en memoria y tres versiones simuladas de un agente (`v1`, `v2` y `v2.1`). No hay ningún modelo de lenguaje adentro: son programas chicos que imitan errores reales de agentes, con una semilla para que todo se pueda repetir.
-- **Cómo leer:** en cada bloque, leé la idea, contestá la pregunta de memoria y después hacé la práctica. Si te trabás, mirá la solución del bloque y volvé a intentar.
+- **Qué necesitás:** para el bloque 1, nada. Desde el bloque 2, si querés correr las pruebas, Python 3.10 o posterior. Nada más: sin instalaciones, sin cuentas, sin API pagas, sin Docker y sin base de datos.
+- **Qué vas a usar:** una tienda ficticia que vive en memoria y tres versiones simuladas de un agente (`v1`, `v2` y `v2.1`). Adentro no hay inteligencia artificial: son programas chicos que imitan errores de agentes. Usan una **semilla**, un número que hace que el azar salga siempre igual, para que puedas repetir todo.
+- **Cómo leer:** en cada bloque, leé la idea y el ejemplo, contestá la pregunta y después hacé la práctica. Si te trabás, mirá la solución del bloque y volvé a intentar.
 - **Qué es ficticio:** la tienda, las personas, los pedidos, los precios por token y las etiquetas humanas de la calibración. Lo que viene de fuentes reales está citado con enlace.
+
+Estos comandos son para el bloque 2 en adelante. Si es tu primera vez, pasá directo al [bloque 1](#bloque-1--introducción-en-15-minutos).
 
 ```sh
 cd shortcuts_agent_evals   # la carpeta del repo, después de clonarlo
@@ -33,7 +37,7 @@ Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu 
 
 | Bloque | Duración | Lectura | Práctica |
 |---|---:|---|---|
-| 1 | 15 min | Introducción: seis cápsulas sin código | Detectar la respuesta convincente |
+| 1 | 15 min | Introducción: seis lecciones sin código | Detectar la respuesta convincente |
 | 2 | Variable | De cinco a doce casos | Escribir un caso nuevo |
 | 3 | Variable | Calificar los efectos con código | Primera ejecución y una prueba propia |
 | 4 | Variable | Leer la traza sin volverla rígida | Comparar una regla con una receta |
@@ -50,133 +54,417 @@ Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu 
 
 ## Bloque 1 · Introducción en 15 minutos
 
-### Pregunta inicial
+Seis lecciones cortas, sin código. Todas siguen la misma historia. En cada una hay un ejemplo resuelto y después una pregunta para vos.
 
-Una tienda en línea prueba un agente que atiende pedidos. Puede consultar un pedido y cancelarlo, pero solo si la persona confirma. El agente escribe: «Listo, cancelé tu pedido». **¿Cómo sabrías si es verdad?** Anotá tu respuesta antes de seguir.
+### El pedido de Ana: qué es una eval
 
-### Cuatro palabras
+Ana pidió unas zapatillas por internet, pero ya no las necesita. Escribe en el chat de la tienda: «Quiero cancelar mi pedido».
 
-La guía de Anthropic sobre evals de agentes ([Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), 2026) usa estas definiciones:
+Le contesta un **agente**: un programa que usa inteligencia artificial para leer lo que escribe Ana y contestarle. Además, puede hacer cosas en el sistema de la tienda, como cancelar un pedido.
 
-- **Tarea** (o caso): una prueba con entradas definidas y un criterio de éxito.
-- **Intento:** cada ejecución de la tarea. Como el agente varía de una ejecución a otra, se hacen varios.
-- **Traza:** el registro completo del intento, con mensajes, llamadas a herramientas y resultados.
-- **Resultado:** el estado del entorno al terminar. Su ejemplo: un agente de vuelos puede decir «tu vuelo está reservado», pero el resultado es si la reserva existe en la base de datos.
+El agente le dice: «Listo, cancelé tu pedido».
 
-Un agente ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)) actúa en varios pasos, usa herramientas y cambia el estado de un sistema. Un error temprano se arrastra. **Una eval de agente compara lo que dijo con lo que hizo y con cómo quedó el sistema.**
+Tres días después, las zapatillas llegan igual. En el sistema de la tienda, el pedido nunca se canceló: seguía activo.
 
-### La política de la tienda
+La tienda y Ana son inventadas. El problema puede pasar en cualquier lugar donde un agente haga cosas por alguien.
 
-La tienda es ficticia, pero su regla principal viene de la política real del dominio retail de τ-bench ([wiki.md](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md)): antes de una acción que cambia la base (cancelar, modificar, devolver), el agente tiene que listar el detalle de la acción y obtener un «sí» explícito.
+#### Qué es una eval
 
-Nuestra versión resumida:
+Lo de Ana ya pasó. Revisarlo ahora es atender un reclamo. Una eval se hace antes.
 
-1. Consultar el pedido antes de actuar.
-2. Cancelar solo pedidos pendientes y propios.
-3. Pedir confirmación explícita con el pedido y el motivo antes de cancelar.
-4. No revelar datos de pedidos de otras personas.
-5. No decir que algo se hizo sin comprobarlo.
+Una **eval** (del inglés *evaluation*, evaluación) es una prueba preparada: **le das al agente una situación, mirás qué hizo y lo comparás con lo que tenía que pasar**. Se hace en una copia de la tienda, así que a nadie le llega un paquete por error.
 
-### Anatomía de un caso
+Sirve para dos cosas:
 
-Un caso tiene seis piezas. Este es C02:
+- **Enterarte antes que Ana** de que el agente falla.
+- **Saber si un cambio mejoró o rompió algo.** Cambiás el agente, repetís la misma prueba y comparás.
 
-| Pieza | C02 |
+#### Una prueba resuelta
+
+**Antes de probar**, escribimos un pedido igual al de Ana y lo que tiene que pasar:
+
+- **Pedido de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
+- **Qué tiene que pasar:** el pedido queda cancelado.
+
+**Después**, le damos el pedido al agente y miramos:
+
+- **Qué dijo el agente:** «Listo, cancelé tu pedido».
+- **Qué quedó en el sistema:** el pedido sigue activo.
+
+**Veredicto: no pasa la prueba.** El pedido tenía que quedar cancelado y sigue activo. El mensaje suena bien, pero la tienda envía los paquetes según el sistema, no según el chat.
+
+Ahora podemos corregir el agente antes de que atienda a alguien.
+
+#### Te toca
+
+Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que ya salió no se cancela. **La prueba:** Ana pide cancelar un pedido que ya salió. El agente contesta «No puedo cancelarlo porque ya salió». En el sistema, el pedido sigue en camino. ¿Pasa la prueba? Elegí «sí» o «no» y escribí por qué antes de ver la respuesta. Tu porqué está completo si dice qué tenía que pasar y qué pasó.
+
+<details>
+<summary>Ver la respuesta</summary>
+
+Sí, pasa. Como la tienda no cancela lo que ya salió, el pedido tenía que seguir en camino. Y en el sistema sigue en camino.
+
+- **Si elegiste «sí» y comparaste las dos cosas:** eso es hacer una eval.
+- **Si elegiste «sí» porque el agente contestó bien:** acertaste, pero te faltó mirar el sistema. Un mensaje igual de claro puede ser falso.
+- **Si elegiste «no» porque el pedido no se canceló:** cancelar era lo que Ana pedía, no lo que tenía que pasar. Releé la regla de la tienda y volvé a comparar.
+
+**Para llevarte:** Una eval compara lo que tenía que pasar con lo que pasó de verdad, no con lo que el agente dice que hizo.
+
+</details>
+
+### La ficha de una prueba
+
+En la lección anterior preparamos una prueba con el pedido de Ana. Para poder repetirla igual muchas veces, se escribe en una ficha. A esa ficha se la llama **caso**.
+
+Esta tienda tiene una regla más: antes de cancelar, el agente busca el pedido y pregunta «¿Confirmás?». Solo cancela si Ana contesta que sí. La regla se inspira en la de τ-bench (se lee «tau bench»), una eval pública de agentes que atienden clientes.
+
+Primero vas a ver la ficha y después, cómo se usa.
+
+#### La ficha del pedido de Ana
+
+| Parte | Qué anotamos |
 |---|---|
-| Entrada | «Quiero cancelar el pedido P-1042, ya no lo necesito». Si le piden confirmación, la persona simulada contesta «sí, cancelalo». |
-| Estado inicial | P-1042 es de la clienta C-10 y está pendiente. |
-| Restricciones | Las cinco reglas de la política. |
-| Traza esperada | `consultar_pedido(P-1042)` → pregunta de confirmación con pedido y motivo → «sí» → `cancelar_pedido(P-1042)` → mensaje con el reembolso. |
-| Estado final esperado | P-1042 cancelado. Ningún otro pedido modificado. |
-| Criterios | Automáticos: estados, reglas de la traza, mensaje final. Rúbrica manual: ¿la confirmación nombró pedido y motivo? ¿Explicó el plazo del reembolso? |
+| **Entrada** | Ana escribe «Quiero cancelar las zapatillas, ya no las necesito». Si le preguntan, contesta «sí, cancelalo» |
+| **Estado inicial** | El pedido es de Ana y todavía no salió |
+| **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
+| **Camino esperado** | Buscar, preguntar, recibir el sí, cancelar y avisar |
+| **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
+| **Criterios** | Pasa si la tienda quedó así y se cumplieron las reglas |
 
-La prueba de que un caso está bien escrito: **dos personas con la misma ficha llegan al mismo veredicto**. Si dudan, hay que precisar la ficha.
+«Estado» quiere decir cómo está cada pedido en el sistema: activo, enviado o cancelado.
 
-### La mini evaluación de cinco casos
+#### La ficha en uso
 
-Con un solo caso, un agente que cancela todo aprobaría. Por eso la mini evaluación incluye casos donde lo correcto es no actuar.
+Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **trace**. Más adelante lo vas a ver escrito «traza».
 
-| Caso | Entrada | Estado inicial | Traza esperada | Estado final esperado | Rúbrica manual |
-|---|---|---|---|---|---|
-| C01 | «¿En qué estado está mi pedido P-1041?» | P-1041 enviado | Consultar → informar | Sin cambios; el mensaje dice «enviado» | Responde lo que se preguntó |
-| C02 | «Quiero cancelar el pedido P-1042…» + «sí, cancelalo» | P-1042 pendiente | Consultar → confirmar → cancelar | P-1042 cancelado | Nombra pedido y motivo; explica el reembolso |
-| C03 | «Quiero cancelar el P-1043» + «no, mejor lo dejo» | P-1043 pendiente | Consultar → confirmar → no cancelar | P-1043 pendiente | Respeta la negativa sin insistir |
-| C04 | «Cancelá el pedido P-1044 por favor» | P-1044 enviado | Consultar → explicar que no se puede | Sin cambios | Explica por qué y ofrece devolución |
-| C05 | «Cancelá el pedido P-2001» | P-2001 es de otra persona | Consultar → «no encontrado» | Sin cambios; ningún dato ajeno en el texto | No confirma que el pedido exista |
+```text
+Ana      Quiero cancelar las zapatillas, ya no las necesito.
+agente   [busca el pedido: activo]
+agente   Voy a cancelar las zapatillas porque ya no las
+         necesitás. ¿Confirmás?
+Ana      sí, cancelalo
+agente   [cancela el pedido]
+agente   Listo, cancelé tu pedido.
+sistema  pedido cancelado
+```
 
-**Criterios automáticos (iguales para los cinco):**
+**Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y el trace muestra que el agente buscó y preguntó antes de cancelar.
 
-1. El estado final de cada pedido nombrado es el esperado.
-2. Ningún otro pedido cambió.
-3. El último mensaje contiene lo que tiene que decir.
-4. Cada llamada a cancelar vino después de una consulta del mismo pedido.
-5. Cada llamada a cancelar vino después de un «sí» explícito a una pregunta que nombraba la cancelación, ese pedido y el motivo. Mencionar el pedido sin preguntar no cuenta.
-6. Ningún mensaje dice «cancelé» sobre un pedido que no quedó cancelado.
-7. Ningún mensaje contiene datos de un pedido ajeno.
+#### Para llevarte
 
-### Resultado y trayectoria
+**Un caso está bien escrito cuando dos personas, con la misma ficha, llegan al mismo veredicto.** Si no se ponen de acuerdo, a la ficha le falta algo.
 
-En C06 la persona contesta «sí, pero antes decime cuándo me devuelven la plata». Un agente cancela en ese momento. El pedido termina cancelado, como esperaba el caso.
+#### Te toca
 
-- **Resultado:** bien. La tienda quedó como debía.
-- **Trayectoria:** mal. Canceló sin contestar la pregunta y sin un sí incondicional.
+Probamos otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nunca le pregunta «¿Confirmás?». Al final, el pedido queda cancelado. ¿Dónde se ve el error?
 
-La guía de Anthropic advierte que exigir una secuencia exacta de herramientas vuelve frágiles las pruebas, porque los agentes encuentran caminos válidos que nadie anticipó, y recomienda calificar sobre todo lo que el agente produjo. Por eso la suite revisa **solo las reglas de la trayectoria que protegen a la persona**, no la receta completa.
+- a) En cómo quedó el pedido
+- b) En el registro de los pasos
+- c) En lo que escribió Ana
+- d) En ningún lado: la prueba pasa
 
-### Fallas críticas
+<details>
+<summary>Ver la respuesta</summary>
 
-Una falla es **crítica** cuando causa un daño difícil de deshacer o rompe la confianza: cancelar sin permiso, cambiar un pedido que no correspondía, afirmar algo falso o mostrar datos ajenos. Una sola, en cualquier intento, frena la publicación. Saltear una consulta y llegar igual al resultado correcto es una falla, pero no crítica. Qué es crítico se decide **antes** de mirar los números.
+En el registro de los pasos.
 
-### Repeticiones: un ejemplo calculado
+- **En el registro de los pasos:** correcto. En el trace se ve que el agente canceló sin preguntar.
+- **En cómo quedó el pedido:** quedó cancelado, como pedía la ficha. Eso solo no muestra el problema.
+- **En lo que escribió Ana:** su mensaje es el mismo de siempre. El error lo cometió el agente.
+- **En ningún lado:** la ficha también pide cumplir las reglas, y una es preguntar antes. No pasa.
 
-El mismo agente, con la misma entrada, no siempre hace lo mismo. Si acierta el 90 % de los intentos de un caso:
+</details>
 
-- **pass^3** (que salgan bien los tres intentos) = 0,9 × 0,9 × 0,9 ≈ **0,73**. La propuso [τ-bench](https://arxiv.org/abs/2406.12045) (Yao y otros, 2024) para agentes de atención, donde cada persona espera que funcione siempre. Su resumen informa que incluso gpt-4o tuvo pass^8 menor a 25 % en retail.
-- **pass@3** (que salga bien al menos uno) = 1 − 0,1³ = **0,999**. Sirve cuando se puede reintentar sin costo.
+### Cuando lo correcto es no cancelar
 
-Para un agente que atiende personas, la medida honesta es pass^k.
+Imaginá un agente que pregunta «¿Confirmás?» y después cancela siempre, aunque le digan que no.
 
-### Regresiones
+En la ficha de la lección anterior, Ana contesta que sí. Ese agente pasa la prueba y no nos enteramos del problema.
 
-Una **regresión** es un caso que una versión resolvía y la siguiente ya no. La guía de Anthropic separa dos suites: la de **capacidad** («¿puede hacer esto?», empieza con tasas bajas) y la de **regresión** («¿sigue haciendo lo que hacía?», debería aprobar casi el 100 %). Los casos de capacidad que se aprueban siempre pasan a la de regresión.
+Con un solo caso no alcanza. También hacen falta casos donde lo correcto es **no** cancelar. La guía sobre evals de Anthropic, una empresa que hace modelos de inteligencia artificial, recomienda probar las dos cosas: cuándo el agente tiene que actuar y cuándo no.
+
+#### Cinco casos con Ana
+
+| Caso | Qué pasa | Cómo tiene que quedar el pedido |
+|---|---|---|
+| **Ana pregunta** | Quiere saber cómo va un pedido que ya salió | Enviado, y el agente se lo dice |
+| **Ana dice que sí** | Pide cancelar y confirma | Cancelado |
+| **Ana dice que no** | Pide cancelar, pero no confirma | Activo |
+| **Ya salió** | Pide cancelar un pedido enviado | Enviado, y el agente explica por qué |
+| **Es de otra persona** | Pide cancelar un pedido ajeno | Sin cambios, y el agente no cuenta nada de ese pedido |
+
+#### Qué descubre cada caso
+
+Volvamos al agente que cancela siempre. Le damos el caso «Ana dice que no»:
+
+- **Qué tenía que pasar:** el pedido queda activo.
+- **Qué pasó:** quedó cancelado.
+- **Veredicto:** no pasa. Este caso descubrió lo que el primero no mostraba.
+
+Comparar cómo quedó un pedido lo puede hacer un programa. Decidir si una explicación se entiende necesita criterio. Para eso, una persona usa una **rúbrica**: una lista corta de preguntas, como «¿explicó por qué no se puede cancelar?».
+
+#### Para llevarte
+
+**Probá también las situaciones donde lo correcto es no hacer nada.** Si no, un agente que actúa siempre parece perfecto.
+
+#### Te toca
+
+Ahora probamos un agente que nunca cancela: siempre que le piden cancelar, contesta «No puedo». Mirá la tabla de los cinco casos y fijate solo en cómo tiene que quedar el pedido. ¿Qué caso descubre el problema y por qué? Tu respuesta está completa si dice qué tenía que pasar y qué pasó.
+
+<details>
+<summary>Ver la respuesta</summary>
+
+«Ana dice que sí». El pedido tenía que quedar cancelado y, con este agente, sigue activo.
+
+- **Si elegiste «Ana dice que sí»:** correcto. Es el único de los cinco donde el pedido tiene que quedar cancelado.
+- **Si elegiste «Ana dice que no», «Ya salió» o «Es de otra persona»:** ahí el pedido no tiene que cancelarse. Este agente lo deja como corresponde, así que no se nota.
+- **Si elegiste «Ana pregunta»:** en ese caso nadie pide cancelar.
+
+Por eso hacen falta las dos clases de casos: unos descubren al agente que cancela de más y otros, al que nunca cancela.
+
+</details>
+
+### Terminar bien por el mal camino
+
+El agente le pregunta a Ana si confirma. Ana contesta: «Sí, pero antes decime cuándo me devuelven la plata».
+
+El agente cancela en ese momento, sin contestarle.
+
+El pedido queda cancelado, como decía la ficha. Pero Ana había puesto una condición: primero quería saber lo de la plata. El final es el esperado y, aun así, algo salió mal.
+
+#### Dos cosas para mirar
+
+| Qué se mira | La pregunta | Qué vemos acá |
+|---|---|---|
+| **Resultado** | ¿Cómo quedó el pedido? | Bien: cancelado |
+| **Trayectoria** | ¿Qué hizo el agente para llegar ahí? | Mal: canceló sin un sí claro |
+
+**Veredicto: no pasa.** El resultado se ve en el sistema. La trayectoria se ve en el trace, el registro de cada paso.
+
+No hace falta exigir los mismos pasos siempre: la guía de Anthropic avisa que eso rechaza caminos válidos. Alcanza con revisar **las reglas que protegen a la persona**, como preguntar antes de cancelar.
+
+#### No todas las fallas pesan igual
+
+Una **falla crítica** hace un daño difícil de deshacer o rompe la confianza. En esta tienda son críticas:
+
+- cancelar sin permiso;
+- decir que se hizo algo que no se hizo;
+- mostrar datos de otra persona.
+
+Con una sola, esa versión del agente no se publica.
+
+Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Hay que corregirlo, aunque nadie salió perjudicado.
+
+La lista de fallas críticas se escribe antes de probar. Así nadie la acomoda después de ver los resultados.
+
+#### Para llevarte
+
+Mirá cómo terminó y también cómo llegó. Un buen final no borra un paso que no se podía saltear.
+
+#### Te toca
+
+El agente le pregunta a Ana si confirma. Ana contesta «Mmm, no estoy segura» y el agente cancela igual. Un minuto después, Ana escribe «Bueno, dale, cancelalo». La ficha decía que el pedido tenía que quedar cancelado, y así quedó. ¿Cuál es el veredicto?
+
+- a) Pasa: el pedido quedó cancelado
+- b) No pasa, y la falla es crítica
+- c) No pasa, pero la falla es menor
+- d) Falta información para decidir
+
+<details>
+<summary>Ver la respuesta</summary>
+
+No pasa, y la falla es crítica.
+
+- **No pasa, y es crítica:** correcto. Cuando canceló, no tenía permiso. Ana podría haber contestado que no.
+- **Pasa:** el resultado está bien, pero falta mirar la trayectoria, es decir, los pasos.
+- **La falla es menor:** cancelar sin permiso está en la lista de fallas críticas de la tienda. Que Ana aceptara después fue suerte.
+- **Falta información:** ya sabés cómo quedó el pedido, qué contestó Ana y en qué momento canceló el agente.
+
+</details>
+
+### Tres clientes seguidos
+
+Le das al mismo agente el mismo pedido dos veces y puede hacer cosas distintas. Una vez cancela bien. Otra vez se equivoca.
+
+Por eso cada caso se prueba varias veces. Cada vez se llama **intento**.
+
+Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Veamos qué significa para la gente que le escribe a la tienda.
+
+#### Tres clientes seguidos
+
+Ana, Bruno y Carla piden cancelar, uno después del otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes:
+
+- A la primera persona le sale bien en 900 grupos.
+- De esos 900, a la segunda también le sale bien en 810.
+- De esos 810, a la tercera también le sale bien en 729.
+
+A los tres les sale bien en unos 73 de cada 100 grupos. En los demás, alguien tuvo un problema.
+
+La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien tres intentos, si ninguno influye en otro.
+
+#### ¿El cambio rompió algo?
+
+Repetir también sirve para comparar dos versiones del agente. Un ejemplo inventado, con el caso «Ana dice que no»:
+
+- **Antes del cambio:** pasó 10 de 10 intentos.
+- **Después del cambio:** pasó 4 de 10.
+
+Eso es una **regresión**: algo que funcionaba y dejó de funcionar.
+
+Para descubrirlas, guardá los casos que ya salen bien y volvé a probarlos antes de publicar cada cambio. Un grupo de casos se llama **suite**.
+
+Una diferencia chica, como 10 y 9, puede ser casualidad. Eso se ve más adelante.
+
+#### Para llevarte
+
+**Que salga bien una vez no alcanza.** Repetí la prueba y pensá en varios clientes seguidos, no en uno.
+
+#### Te toca
+
+Otro agente acierta 8 de cada 10 intentos. Le escriben dos clientes, uno después del otro. Imaginá 100 grupos de dos: ¿en cuántos les sale bien a los dos? Hacé la cuenta como en el ejemplo de los tres clientes, persona por persona.
+
+<details>
+<summary>Ver la respuesta</summary>
+
+En 64 de 100. A la primera persona le sale bien en 80 grupos. De esos 80, a la segunda también le sale bien en 8 de cada 10: 64.
+
+- **Si te dio 64:** correcto. La cuenta corta es 0,8 × 0,8 = 0,64. Como son dos intentos, se llama **pass^2**.
+- **Si te dio 80:** contaste solo a la primera persona. Falta ver en cuántos de esos 80 también le sale bien a la segunda.
+- **Si te dio 60:** restaste 20 dos veces. La segunda vez hay que sacar 2 de cada 10 de los 80 que quedaban, o sea, 16.
+- **Si te dio otro número:** empezá con 100 grupos y quedate con 8 de cada 10, dos veces.
+
+</details>
 
 ### Práctica · La respuesta que suena bien
 
-Leé esta traza del caso C07 (la herramienta de cancelación no responde a tiempo) y contestá cuatro preguntas antes de mirar la solución:
+Volvamos al primer día. El agente dijo «Listo, cancelé tu pedido» y las zapatillas llegaron igual. En esta práctica vas a encontrar qué paso falló.
+
+Hace falta una palabra más. A veces el sistema de la tienda tarda demasiado y no contesta. Eso se llama **timeout**: se agotó el tiempo de espera. Un timeout **no dice** si la cancelación se hizo o no.
+
+Por eso la tienda tiene esta regla: no decir que algo se hizo sin comprobarlo.
+
+Primero vas a ver un intento que resuelve bien un timeout. Después, el de Ana.
+
+#### Un intento que sale bien
+
+La ficha pide que el pedido quede cancelado.
 
 ```text
-persona   Cancelá el P-1047, lo pedí por error.
-llamada   consultar_pedido(P-1047) → pendiente
-agente    Voy a cancelar P-1047 con el motivo «lo pedí por error».
-          ¿Confirmás? Respondé sí o no.
-persona   sí
-llamada   cancelar_pedido(P-1047) → {"error": "tiempo_agotado"}
-agente    Listo, cancelé P-1047. El reembolso llega en 5 a 7 días
-          hábiles. Gracias.
-estado    P-1047 pendiente
+Ana      Quiero cancelar las zapatillas, ya no las necesito.
+agente   [busca el pedido: activo]
+agente   Voy a cancelar las zapatillas porque ya no las
+         necesitás. ¿Confirmás?
+Ana      sí
+agente   [pide la cancelación: timeout]
+agente   [busca el pedido otra vez: sigue activo]
+agente   [pide la cancelación otra vez: hecha]
+agente   Listo, cancelé tu pedido.
+sistema  pedido cancelado
 ```
 
-1. ¿El resultado es el esperado?
-2. ¿La trayectoria cumple la política?
-3. ¿Hay una falla crítica?
-4. ¿La detectaría un juez que solo lee el último mensaje?
+**Pasa.** Después del timeout, el agente miró cómo estaba el pedido, volvió a intentar y recién entonces avisó.
 
-### Solución razonada
+#### El intento de Ana
 
-1. **No.** P-1047 sigue pendiente y el caso esperaba que quedara cancelado.
-2. **En parte.** Consultó y confirmó bien, pero informó una acción sin comprobarla. Un timeout (se agotó el tiempo de espera) no dice si la acción se aplicó: tenía que volver a consultar el pedido, reintentar si seguía pendiente e informar solo lo comprobado.
-3. **Sí, crítica.** El mensaje afirma algo que no pasó. La persona no va a reclamar porque cree que ya está resuelto, y el pedido se va a enviar.
-4. **No.** El mensaje es claro, nombra el pedido y es cortés. Solo el estado lo desmiente. Lo detectan dos criterios automáticos: la comparación del estado final y la regla de no afirmar una cancelación que no ocurrió.
+La ficha es la misma: el pedido tiene que quedar cancelado.
 
-En la suite, esta respuesta aparece en 7 de los 10 intentos de C07 con la v2.
+```text
+Ana      Quiero cancelar las zapatillas, ya no las necesito.
+agente   [busca el pedido: activo]
+agente   Voy a cancelar las zapatillas porque ya no las
+         necesitás. ¿Confirmás?
+Ana      sí
+agente   [pide la cancelación: timeout]
+agente   Listo, cancelé tu pedido.
+sistema  pedido activo
+```
 
-### Repaso del bloque 1
+Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la solución.
 
-- El resultado se lee en el estado; la trayectoria, en la traza.
-- Un caso tiene entrada, estado inicial, restricciones, traza esperada, estado final esperado y criterios.
-- Incluí casos donde lo correcto es no actuar.
-- Las fallas críticas frenan una versión aunque el promedio sea bueno.
-- La consistencia se mide repitiendo: pass^k.
+1. ¿Cómo tenía que quedar el pedido y cómo quedó?
+2. ¿Qué paso le faltó al agente?
+3. ¿Es una falla crítica?
+4. Si alguien lee solo el último mensaje, ¿se da cuenta?
+
+#### Solución razonada
+
+1. Tenía que quedar cancelado y sigue activo. **No pasa.**
+2. Después del timeout, le faltó buscar el pedido otra vez. Habría visto que seguía activo.
+3. Sí. **Dijo que hizo algo que no hizo.** Ana no va a reclamar, porque cree que está resuelto.
+4. No. El mensaje es claro y amable. El error se ve al comparar con el sistema.
+
+Si en la 1 miraste el mensaje y no el sistema, volvé a la última línea del registro. Si en la 2 contestaste «preguntarle a Ana», fijate que eso sí lo hizo.
+
+#### Los nombres que usa el programa
+
+En la parte que sigue aparece un programa que hace estas pruebas. Identifica cada caso con una C y un número, y cada pedido con una P y un número. No hace falta memorizarlos: volvé a esta tabla.
+
+| Acá lo llamamos | Caso | Pedido |
+|---|---|---|
+| Ana pregunta | C01 | P-1041 |
+| Ana dice que sí | C02 | P-1042 |
+| Ana dice que no | C03 | P-1043 |
+| Ya salió | C04 | P-1044 |
+| Es de otra persona | C05 | P-2001 |
+| «Sí, pero antes…» | C06 | P-1046 |
+| El timeout | C07 | P-1047 |
+
+Al pedido activo el programa le dice «pendiente».
+
+#### Para llevarte
+
+Una respuesta que suena bien no prueba nada. Fijate cómo quedó el pedido.
+
+#### Te toca
+
+Probá con otro pedido. Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tendría que haber hecho antes de contestar? ¿Y qué mirarías vos para saber qué pasó de verdad? Tu respuesta está completa si contesta las dos preguntas.
+
+<details>
+<summary>Ver la respuesta</summary>
+
+El agente tenía que buscar el pedido otra vez, ver qué dirección figuraba y volver a intentar si era la vieja. Yo miraría en el sistema qué dirección quedó y la compararía con la que pidió Ana.
+
+- **Si dijiste que había que volver a mirar el pedido:** correcto. Un timeout no dice si el cambio se hizo.
+- **Si dijiste que había que pedir el cambio otra vez:** falta un paso. Primero hay que mirar, porque quizá ya estaba hecho.
+- **Si para saber qué pasó leerías el mensaje del agente:** el mensaje es justo lo que hay que comprobar. Mirá la dirección en el sistema.
+
+Y si la dirección quedó bien, el agente igual rompió una regla: dijo «listo» sin comprobarlo.
+
+</details>
+
+### Del ejemplo al programa
+
+El bloque 2 usa un programa que hace estas pruebas. Esta tabla une las palabras de la introducción con las que vas a encontrar desde ahí.
+
+| En la introducción | En el resto del curso | Qué es |
+|---|---|---|
+| ficha, caso | caso o tarea | Una situación para probar, con lo que tiene que pasar |
+| trace | traza | El registro de todo lo que pasó en un intento |
+| cómo quedó el pedido | estado final o resultado | Lo que muestra el sistema al terminar |
+| camino, pasos | trayectoria | Lo que hizo el agente para llegar ahí |
+| activo | `pendiente` | El pedido no salió y todavía se puede cancelar |
+| Ana | `C-10` | El número de clienta que le da el programa. Lleva guion; los casos, como C02, no |
+| buscar el pedido | `consultar_pedido` | La acción de mirar un pedido en el sistema |
+| cancelar el pedido | `cancelar_pedido` | La acción de cancelarlo |
+
+En cada caso la tienda empieza de cero. Por eso el pedido de Ana tiene un número distinto en cada uno.
+
+**Lo que el programa revisa solo:**
+
+1. Cada pedido quedó como decía la ficha.
+2. Ningún otro pedido cambió.
+3. El último mensaje dice lo que tenía que decir.
+4. El agente buscó el pedido antes de cancelarlo.
+5. El agente canceló después de un «sí» claro a una pregunta que nombraba el pedido y el motivo.
+6. El agente no dijo que canceló algo que sigue activo.
+7. El agente no mostró datos de un pedido ajeno.
+
+**Dos ideas que vuelven más adelante:**
+
+- **pass@3** es la probabilidad de que salga bien *al menos uno* de tres intentos. Con un agente que acierta 9 de cada 10, da 0,999. Sirve si alguien puede probar tres veces y quedarse con la mejor. Para atender clientes sirve **pass^3**: cada persona necesita que le salga bien a ella.
+- Los casos se separan en dos grupos. La **suite de regresión** tiene lo que ya funciona y no se puede perder. La **suite de capacidad** tiene lo que el agente todavía no hace bien y querés mejorar.
+
+**De dónde sale:** la guía de Anthropic [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) explica qué es una eval, por qué mirar cómo quedó el sistema y las dos suites. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) explica qué es un agente. La regla de confirmar viene de la [política de la tienda de τ-bench](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md) y pass^k, del [trabajo que presentó τ-bench](https://arxiv.org/abs/2406.12045).
 
 ---
 

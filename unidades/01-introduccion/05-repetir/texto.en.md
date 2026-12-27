@@ -1,18 +1,37 @@
 ---
-original: a77bc96d582c
+original: 4a2a0915f363
 ---
-The same agent, given the same input, doesn’t always do the same thing. That’s why each case is run several times.
+Give the same agent the same order twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
 
-## A worked example {ejemplo}
+That’s why each case is tested several times. Each time is called a **trial**.
 
-If an agent succeeds on 90% of the trials for a case, the chance that three independent trials all succeed is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure is called **pass^3**. τ-bench proposed it for customer service agents, where every customer expects the agent to work every time.
+Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Let’s see what it means for the people who write to the shop.
 
-The counterpart is **pass@3**: at least one of the three succeeds. At 90% per trial that’s 1 − 0.1³ = 0.999. It suits situations where retrying costs nothing.
+## Three customers in a row {ejemplo}
 
-## Comparing versions
+Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three customers:
 
-A **regression** is a case that one version handled and the next one no longer does. Keep the cases that already work in a regression suite that should pass almost every time, and run it before every change. ==A case that passed once may fail next time: measure consistency, not luck.==
+- It goes well for the first person in 900 groups.
+- Out of those 900, it also goes well for the second in 810.
+- Out of those 810, it also goes well for the third in 729.
+
+It goes well for all three in about 73 out of every 100 groups. In the rest, someone had a problem.
+
+The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure, proposed by τ-bench, is called **pass^3**: the probability that three trials all go well, if none affects another.
+
+## Did the change break something? {ejemplo}
+
+Repeating also lets you compare two versions of the agent. A made-up example, with the case “Ana says no”:
+
+- **Before the change:** it passed 10 out of 10 trials.
+- **After the change:** it passed 4 out of 10.
+
+That’s a **regression**: something that used to work and stopped working.
+
+To catch them, keep the cases that already go well and test them again before releasing each change. A group of cases is called a **suite**.
+
+A small difference, such as 10 and 9, may be chance. That comes later.
 
 ## Takeaway {llevarte}
 
-Run each case several times and look at pass^k when the customer needs it to work every time.
+==Going well once isn’t enough.== Repeat the test and think of several customers in a row, not just one.
