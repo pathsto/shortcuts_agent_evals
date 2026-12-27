@@ -1,6 +1,6 @@
 {
   "id": "suite/02",
-  "titulo": "Calificar los efectos con código",
+  "titulo": "Comprobar con un programa cómo quedó el pedido",
   "version": "0.1.0",
   "estado": "publicada",
   "minutos": 3,

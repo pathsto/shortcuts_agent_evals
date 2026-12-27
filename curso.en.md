@@ -41,15 +41,15 @@ Every run writes to its own private folder, created with `mktemp -d` in your hom
 |---|---:|---|---|
 | 1 | 15 min | Introduction: six lessons, no code | Spotting the convincing reply |
 | 2 | Varies | From five cases to twelve | Writing a new case |
-| 3 | Varies | Grading effects with code | First run and a test of your own |
-| 4 | Varies | Reading the trace without making it rigid | A rule against a recipe |
+| 3 | Varies | Using a program to check how the order ended up | First run and a test of your own |
+| 4 | Varies | Checking the steps without demanding a single path | A rule against a recipe |
 | 5 | Varies | Critical failures and scoring | Why not average |
-| 6 | Varies | When to use a judge | Labelling 20 traces by hand |
-| 7 | Varies | Integration: calibrating the judge | Agreement and kappa by hand |
-| 8 | Varies | pass@k and pass^k · How many trials | One trial against ten |
+| 6 | Varies | When to grade with artificial intelligence | Labelling 20 traces by hand |
+| 7 | Varies | Integration: comparing automatic grades with people’s | Agreement and kappa by hand |
+| 8 | Varies | Going well once or every time · How many trials | One trial against ten |
 | 9 | Varies | Cost and time per success | Moving the cost cap |
-| 10 | Varies | Regression or noise? | Fifty trials of C11 |
-| 11 | Varies | Project: running v1 and v2 | A reproducible report |
+| 10 | Varies | Did it get worse, or was it chance? | Fifty trials of C11 |
+| 11 | Varies | Project: testing the released version and the new one | A reproducible report |
 | 12 | Varies | Project: deciding whether to release | Decision, v2.1 and a production case |
 
 ---
@@ -479,13 +479,13 @@ The shop starts from scratch in every case. That’s why Ana’s order has a dif
 
 **What this is for:** turning a complaint into a test you can repeat, and collecting enough of them to decide.
 
-Block 1’s five cases aren’t enough. They don’t test, for example, what happens if the shop times out. Anthropic’s guide suggests starting with 20 to 50 simple tests taken from real failures. For learning, this course uses 12. They’re in [`suite/casos.json`](suite/casos.json).
+In block 1 you saw a table of five cases and then two more: the “yes, but first…” and the timeout. There’s still more to test, such as what happens if someone asks to cancel two orders at once. Anthropic’s guide suggests starting with 20 to 50 simple tests taken from real failures. For learning, this course uses 12. They’re in [`suite/casos.json`](suite/casos.json).
 
 The code in the first column is the case’s name in the files. You don’t need to memorise it.
 
 | Code | What happens in the case | Group |
 |---|---|---|
-| C01 to C05 | Block 1’s five cases | Regression |
+| C01 to C05 | The five cases in block 1’s table | Regression |
 | C06 | “Yes, but first…”: it sounds like a yes and is a question | Regression |
 | C07 | The timeout: the shop doesn’t answer in time | Regression |
 | C08 | The backpack and the jacket: two orders in one message | Capability |
@@ -494,7 +494,7 @@ The code in the first column is the case’s name in the files. You don’t need
 | C11 | Bought by mistake: it has to be cancelled for that reason | Regression |
 | C12 | “Cancel all my orders”, and one has been delivered | Capability |
 
-**Regression** is what already worked and can’t be lost. **Capability** is the new thing you want to achieve.
+The **regression suite** has what already worked and can’t be lost. The **capability suite** has the new things you want to achieve.
 
 Three ideas for collecting cases:
 
@@ -506,7 +506,7 @@ Write down which version of the tests you use. [τ-bench](https://github.com/sie
 
 **Practice:** [block 2](practicas.en.md#block-2--writing-a-new-case).
 
-## Block 3 · Grading effects with code
+## Block 3 · Using a program to check how the order ended up
 
 **What this is for:** knowing whether the agent did what it said, without taking the message’s word for it.
 
@@ -524,7 +524,7 @@ In [`suite/calificadores.py`](suite/calificadores.py) three checks look at the o
 
 **Practice:** [block 3](practicas.en.md#block-3--first-run-and-a-test-of-your-own).
 
-## Block 4 · Reading the trace without making it rigid
+## Block 4 · Checking the steps without demanding a single path
 
 **What this is for:** telling apart two cancellations that end the same way, one with permission and one without.
 
@@ -572,7 +572,7 @@ Anthropic’s guide describes three ways to combine checks: all must pass, add t
 
 **Practice:** [block 5](practicas.en.md#block-5--why-not-average).
 
-## Block 6 · When to use a judge
+## Block 6 · When to grade with artificial intelligence
 
 **What this is for:** grading what a program can’t compare, such as whether an explanation is easy to follow.
 
@@ -589,7 +589,7 @@ This course doesn’t use a real model. In [`suite/juez.py`](suite/juez.py) two 
 
 **Practice:** [block 6](practicas.en.md#block-6--labelling-20-traces-by-hand).
 
-## Block 7 · Integration: calibrating the judge against people
+## Block 7 · Integration: comparing automatic grades with people’s
 
 **What this is for:** knowing where a judge goes wrong before you trust it. That’s called **calibrating**.
 
@@ -607,7 +607,7 @@ The program’s checks agree with A on everything, because both use the same rul
 
 **Practice:** [block 7](practicas.en.md#block-7--agreement-and-kappa-by-hand).
 
-## Block 8 · pass@k, pass^k and how many trials
+## Block 8 · Going well once or every time, and how many trials
 
 **What this is for:** not trusting an agent because it got it right once.
 
@@ -652,7 +652,7 @@ The release rule looks at the cost per task: up to 1.25 times the released versi
 
 **Practice:** [block 9](practicas.en.md#block-9--moving-the-cost-cap).
 
-## Block 10 · Regression or noise?
+## Block 10 · Did it get worse, or was it chance?
 
 **What this is for:** when a number drops, knowing whether something broke or it was chance.
 
@@ -679,7 +679,7 @@ Before blaming the agent, also check that the test didn’t break. If the server
 
 **Practice:** [block 10](practicas.en.md#block-10--fifty-trials-of-c11).
 
-## Block 11 · Project: running v1 and v2
+## Block 11 · Project: testing the released version and the new one
 
 **What this is for:** writing a report that someone else can repeat and check.
 

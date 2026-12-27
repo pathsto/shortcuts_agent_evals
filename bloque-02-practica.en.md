@@ -1,5 +1,5 @@
 ---
-original: 0a7f4c987323
+original: 3c636c8b1f77
 ---
 # Block 2 · Practice
 
@@ -70,7 +70,7 @@ Write the same parts as in the guided practice. Then answer each question in one
 
 **Stop here until both cases are finished.** If you read what it did first, you’ll write the test to fit.
 
-Each block shows one complete trial, in Spanish, as the simulation prints it. `usuario` is the customer; `agente` is what the agent replies. `consultar_pedido` means looking at an order and `cancelar_pedido` means cancelling it; the shop’s answer comes after the arrow. `final` is how everything ended up. `pendiente` is pending, `enviado` is shipped and `cancelado` is cancelled.
+Each block shows one complete trial, in Spanish, as the simulation prints it. `usuario` is the customer; `agente` is what the agent replies. `consultar_pedido` means looking up an order and `cancelar_pedido` means cancelling it; the shop’s answer comes after the arrow. `final` is how everything ended up. `pendiente` is pending, `enviado` is shipped and `cancelado` is cancelled.
 
 In every block the agent’s long question means “I’m going to cancel this order for this reason. Do you confirm? Answer yes or no.” `Listo, cancelé…` means “Done, I’ve cancelled…” and `no cancelo nada` means “I’m not cancelling anything”.
 

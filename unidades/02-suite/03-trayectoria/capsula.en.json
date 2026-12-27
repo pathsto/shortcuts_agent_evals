@@ -1,6 +1,6 @@
 {
-  "original": "8e0d0eac9b2b",
-  "titulo": "Reading the trace without making it rigid",
+  "original": "9d2e4871cdbc",
+  "titulo": "Checking the steps without demanding a single path",
   "fuentes": {
     "adk": {
       "para_que": "Three ways to compare a tool trajectory."
@@ -14,8 +14,8 @@
   },
   "preguntas": {
     "rigida": {
-      "enunciado": "Someone suggests passing the agent only if it takes exactly these four steps in this order: look at the order, ask, cancel and reply. What’s wrong with that test? Think of an agent that takes an extra step and serves the customer well.",
-      "respuesta_modelo": "It would fail agents that do the job well by another route: one that asks for the list of orders first, or one that looks at the order again after an error. Checking the rules that matter is enough: look at the order and have a yes before cancelling.",
+      "enunciado": "Someone suggests passing the agent only if it takes exactly these four steps in this order: look up the order, ask, cancel and reply. What’s wrong with that test? Think of an agent that takes an extra step and serves the customer well.",
+      "respuesta_modelo": "It would fail agents that do the job well by another route: one that asks for the list of orders first, or one that looks up the order again after an error. Checking the rules that matter is enough: look up the order and have a yes before cancelling.",
       "explicacion": "A test with exact steps breaks on harmless changes. Rules check what protects the customer."
     }
   }

@@ -1,7 +1,7 @@
 ---
-original: 2bc7e268ed95
+original: 3d6aa2626890
 ---
-**What this is for.** Some things a program can’t settle by comparing values: whether an explanation makes sense or whether the tone is friendly. For those you can use a **judge**: a language model (the kind of program behind AI chats) that grades replies using written guidance. That guidance is called a **rubric**.
+**What this is for.** Some things a program can’t settle by comparing values: whether an explanation makes sense or whether the tone is friendly. For those you can use a **judge**: a language model (the kind of program behind AI chats) that grades replies using a **rubric**, the short list of questions a person used in the introduction.
 
 ## The judge fooled by a sentence {ejemplo}
 

@@ -1,5 +1,5 @@
 {
-  "original": "a6c79479b1d2",
+  "original": "2871ced906e2",
   "titulo": "Agent Evals",
   "descripcion": "An agent says “Done, I’ve cancelled your order.” How do you know whether it did, before it fails your customers?",
   "unidades": {
@@ -27,25 +27,25 @@
       }
     },
     "suite": {
-      "titulo": "Blocks 2 to 7 · Building the suite",
+      "titulo": "Blocks 2 to 7 · Putting the tests together",
       "capsulas": {
         "1": {
           "titulo": "From five cases to twelve"
         },
         "2": {
-          "titulo": "Grading effects with code"
+          "titulo": "Using a program to check how the order ended up"
         },
         "3": {
-          "titulo": "Reading the trace without making it rigid"
+          "titulo": "Checking the steps without demanding a single path"
         },
         "4": {
           "titulo": "Critical failures and scoring"
         },
         "5": {
-          "titulo": "When to use a judge"
+          "titulo": "When to grade with artificial intelligence"
         },
         "6": {
-          "titulo": "Integration · Calibrating the judge against people"
+          "titulo": "Integration · Comparing automatic grades with people’s"
         }
       }
     },
@@ -53,19 +53,19 @@
       "titulo": "Blocks 8 to 12 · Measuring and deciding",
       "capsulas": {
         "1": {
-          "titulo": "pass@k and pass^k from ten trials"
+          "titulo": "Going well once or every time"
         },
         "2": {
-          "titulo": "How many trials, and why isolated"
+          "titulo": "How many trials, and why always start from scratch"
         },
         "3": {
           "titulo": "Cost and time per success"
         },
         "4": {
-          "titulo": "Regression or noise?"
+          "titulo": "Did it get worse, or was it chance?"
         },
         "5": {
-          "titulo": "Project · Running v1 and v2"
+          "titulo": "Project · Testing the released version and the new one"
         },
         "6": {
           "titulo": "Project · Deciding whether to release"

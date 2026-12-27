@@ -1,6 +1,6 @@
 {
-  "original": "8437f02c243d",
-  "titulo": "How many trials, and why isolated",
+  "original": "a61278186049",
+  "titulo": "How many trials, and why always start from scratch",
   "fuentes": {
     "inspect": {
       "para_que": "Repeating each sample (epochs) and reducing the trials."

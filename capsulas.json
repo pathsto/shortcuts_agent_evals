@@ -59,7 +59,7 @@
     {
       "id": "suite",
       "numero": 2,
-      "titulo": "Bloques 2 a 7 · Construir la suite",
+      "titulo": "Bloques 2 a 7 · Armar el grupo de pruebas",
       "icono": "flechas",
       "color": "verde",
       "capsulas": [
@@ -70,12 +70,12 @@
         },
         {
           "numero": 2,
-          "titulo": "Calificar los efectos con código",
+          "titulo": "Comprobar con un programa cómo quedó el pedido",
           "carpeta": "02-efectos"
         },
         {
           "numero": 3,
-          "titulo": "Leer la traza sin volverla rígida",
+          "titulo": "Revisar los pasos sin exigir un solo camino",
           "carpeta": "03-trayectoria"
         },
         {
@@ -85,12 +85,12 @@
         },
         {
           "numero": 5,
-          "titulo": "Cuándo usar un juez",
+          "titulo": "Cuándo calificar con inteligencia artificial",
           "carpeta": "05-jueces"
         },
         {
           "numero": 6,
-          "titulo": "Integración · Calibrar el juez con personas",
+          "titulo": "Integración · Comparar las notas automáticas con las de personas",
           "carpeta": "06-calibrar",
           "tipo": "integracion"
         }
@@ -105,12 +105,12 @@
       "capsulas": [
         {
           "numero": 1,
-          "titulo": "pass@k y pass^k con diez intentos",
+          "titulo": "Que salga bien una vez o todas las veces",
           "carpeta": "01-pass-k"
         },
         {
           "numero": 2,
-          "titulo": "Cuántos intentos, y por qué aislados",
+          "titulo": "Cuántos intentos, y por qué empezar siempre de cero",
           "carpeta": "02-intentos"
         },
         {
@@ -120,12 +120,12 @@
         },
         {
           "numero": 4,
-          "titulo": "¿Regresión o ruido?",
+          "titulo": "¿Empeoró o fue casualidad?",
           "carpeta": "04-regresiones"
         },
         {
           "numero": 5,
-          "titulo": "Proyecto · Ejecutar la v1 y la v2",
+          "titulo": "Proyecto · Probar la versión publicada y la nueva",
           "carpeta": "05-proyecto"
         },
         {

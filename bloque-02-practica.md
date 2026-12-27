@@ -67,7 +67,7 @@ Escribí las mismas partes que en la práctica guiada. Después contestá cada p
 
 **Pará acá hasta terminar las dos fichas.** Si leés antes lo que hizo, vas a escribir la prueba a su medida.
 
-Cada bloque muestra un intento completo. `usuario` es la persona; `agente`, lo que contesta el agente. `consultar_pedido` es mirar un pedido y `cancelar_pedido`, cancelarlo; después de la flecha está lo que contestó la tienda. `final` es cómo quedó todo.
+Cada bloque muestra un intento completo. `usuario` es la persona; `agente`, lo que contesta el agente. `consultar_pedido` es buscar un pedido y `cancelar_pedido`, cancelarlo; después de la flecha está lo que contestó la tienda. `final` es cómo quedó todo.
 
 **Qué buscás:** decidir si cada intento aprueba y si hay una falla crítica. **Con qué datos:** tu ficha y la tabla de controles de la lectura. Para que tus resultados coincidan con los de la solución, pedí que el último mensaje contenga `no cancelo` en el caso de la duda, y `P-1082` y `reembolso` en el de los dos pedidos.
 

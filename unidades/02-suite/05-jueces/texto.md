@@ -1,4 +1,4 @@
-**Para qué sirve.** Hay cosas que un programa no puede comparar con una cuenta: si una explicación se entiende o si el tono es amable. Para eso se puede usar un **juez**: un modelo de lenguaje (el tipo de programa que está detrás de los chats de IA) que califica respuestas con una guía escrita. Esa guía se llama **rúbrica**.
+**Para qué sirve.** Hay cosas que un programa no puede comparar con una cuenta: si una explicación se entiende o si el tono es amable. Para eso se puede usar un **juez**: un modelo de lenguaje (el tipo de programa que está detrás de los chats de IA) que califica respuestas con una **rúbrica**, la lista corta de preguntas que en la introducción usaba una persona.
 
 ## El juez al que engañó una frase {ejemplo}
 

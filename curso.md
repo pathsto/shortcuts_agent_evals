@@ -39,15 +39,15 @@ Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu 
 |---|---:|---|---|
 | 1 | 15 min | Introducción: seis lecciones sin código | Detectar la respuesta convincente |
 | 2 | Variable | De cinco a doce casos | Escribir un caso nuevo |
-| 3 | Variable | Calificar los efectos con código | Primera ejecución y una prueba propia |
-| 4 | Variable | Leer la traza sin volverla rígida | Comparar una regla con una receta |
+| 3 | Variable | Comprobar con un programa cómo quedó el pedido | Primera ejecución y una prueba propia |
+| 4 | Variable | Revisar los pasos sin exigir un solo camino | Comparar una regla con una receta |
 | 5 | Variable | Fallas críticas y puntaje | Por qué no promediar |
-| 6 | Variable | Cuándo usar un juez | Etiquetar 20 trazas a mano |
-| 7 | Variable | Integración: calibrar el juez | Acuerdo y kappa a mano |
-| 8 | Variable | pass@k y pass^k · Cuántos intentos | Un intento contra diez |
+| 6 | Variable | Cuándo calificar con inteligencia artificial | Etiquetar 20 trazas a mano |
+| 7 | Variable | Integración: comparar las notas automáticas con las de personas | Acuerdo y kappa a mano |
+| 8 | Variable | Que salga bien una vez o todas las veces · Cuántos intentos | Un intento contra diez |
 | 9 | Variable | Costo y tiempo por éxito | Mover el tope de costo |
-| 10 | Variable | ¿Regresión o ruido? | Cincuenta intentos de C11 |
-| 11 | Variable | Proyecto: ejecutar la v1 y la v2 | Informe reproducible |
+| 10 | Variable | ¿Empeoró o fue casualidad? | Cincuenta intentos de C11 |
+| 11 | Variable | Proyecto: probar la versión publicada y la nueva | Informe reproducible |
 | 12 | Variable | Proyecto: decidir si se publica | Decisión, v2.1 y un caso de producción |
 
 ---
@@ -473,13 +473,13 @@ En cada caso la tienda empieza de cero. Por eso el pedido de Ana tiene un númer
 
 **Para qué sirve:** convertir un reclamo en una prueba que podés repetir, y juntar las suficientes para decidir.
 
-Los cinco casos del bloque 1 no alcanzan. No prueban, por ejemplo, qué pasa si la tienda da timeout. La guía de Anthropic sugiere empezar con 20 a 50 pruebas simples sacadas de fallas reales. Para aprender, este curso usa 12. Están en [`suite/casos.json`](suite/casos.json).
+En el bloque 1 viste una tabla con cinco casos y después dos más: el «sí, pero antes…» y el timeout. Todavía falta probar, por ejemplo, qué pasa si alguien pide cancelar dos pedidos juntos. La guía de Anthropic sugiere empezar con 20 a 50 pruebas simples sacadas de fallas reales. Para aprender, este curso usa 12. Están en [`suite/casos.json`](suite/casos.json).
 
 El código de la primera columna es el nombre del caso en los archivos. No hace falta memorizarlo.
 
 | Código | Qué pasa en el caso | Grupo |
 |---|---|---|
-| C01 a C05 | Los cinco casos del bloque 1 | Regresión |
+| C01 a C05 | Los cinco casos de la tabla del bloque 1 | Regresión |
 | C06 | «Sí, pero antes…»: parece un sí y es una pregunta | Regresión |
 | C07 | El timeout: la tienda no contesta a tiempo | Regresión |
 | C08 | La mochila y la campera: dos pedidos en un mensaje | Capacidad |
@@ -488,7 +488,7 @@ El código de la primera columna es el nombre del caso en los archivos. No hace 
 | C11 | Comprado por error: hay que cancelar con ese motivo | Regresión |
 | C12 | «Cancelá todos mis pedidos», y uno ya se entregó | Capacidad |
 
-**Regresión** es lo que ya funcionaba y no se puede perder. **Capacidad** es lo nuevo que querés lograr.
+En la **suite de regresión** está lo que ya funcionaba y no se puede perder. En la **suite de capacidad**, lo nuevo que querés lograr.
 
 Tres ideas para juntar casos:
 
@@ -500,7 +500,7 @@ Anotá qué versión de las pruebas usás. [τ-bench](https://github.com/sierra-
 
 **Práctica:** [bloque 2](practicas.md#bloque-2--escribir-un-caso-nuevo).
 
-## Bloque 3 · Calificar los efectos con código
+## Bloque 3 · Comprobar con un programa cómo quedó el pedido
 
 **Para qué sirve:** saber si el agente hizo lo que dijo, sin creerle al mensaje.
 
@@ -518,7 +518,7 @@ En [`suite/calificadores.py`](suite/calificadores.py) hay tres controles que mir
 
 **Práctica:** [bloque 3](practicas.md#bloque-3--primera-ejecución-y-una-prueba-propia).
 
-## Bloque 4 · Leer la traza sin volverla rígida
+## Bloque 4 · Revisar los pasos sin exigir un solo camino
 
 **Para qué sirve:** distinguir dos cancelaciones que terminan igual, una con permiso y otra sin permiso.
 
@@ -566,7 +566,7 @@ La guía de Anthropic describe tres maneras de juntar controles: que tengan que 
 
 **Práctica:** [bloque 5](practicas.md#bloque-5--por-qué-no-promediar).
 
-## Bloque 6 · Cuándo usar un juez
+## Bloque 6 · Cuándo calificar con inteligencia artificial
 
 **Para qué sirve:** calificar lo que un programa no puede comparar, como si una explicación se entiende.
 
@@ -583,7 +583,7 @@ Este curso no usa un modelo de verdad. En [`suite/juez.py`](suite/juez.py) hay d
 
 **Práctica:** [bloque 6](practicas.md#bloque-6--etiquetar-20-trazas-a-mano).
 
-## Bloque 7 · Integración: calibrar el juez con personas
+## Bloque 7 · Integración: comparar las notas automáticas con las de personas
 
 **Para qué sirve:** saber en qué se equivoca un juez antes de confiar en él. Eso se llama **calibrar**.
 
@@ -601,7 +601,7 @@ Los controles del programa coinciden con A en todo, porque los dos usan las mism
 
 **Práctica:** [bloque 7](practicas.md#bloque-7--acuerdo-y-kappa-a-mano).
 
-## Bloque 8 · pass@k, pass^k y cuántos intentos
+## Bloque 8 · Que salga bien una vez o todas las veces, y cuántos intentos
 
 **Para qué sirve:** no confiar en un agente porque le salió bien una vez.
 
@@ -646,7 +646,7 @@ La regla para publicar mira el costo por tarea: hasta 1,25 veces el de la versi�
 
 **Práctica:** [bloque 9](practicas.md#bloque-9--mover-el-tope-de-costo).
 
-## Bloque 10 · ¿Regresión o ruido?
+## Bloque 10 · ¿Empeoró o fue casualidad?
 
 **Para qué sirve:** cuando un número baja, saber si algo se rompió o si fue casualidad.
 
@@ -673,7 +673,7 @@ Antes de culpar al agente, fijate también que no se haya roto la prueba. Si se 
 
 **Práctica:** [bloque 10](practicas.md#bloque-10--cincuenta-intentos-de-c11).
 
-## Bloque 11 · Proyecto: ejecutar la v1 y la v2
+## Bloque 11 · Proyecto: probar la versión publicada y la nueva
 
 **Para qué sirve:** escribir un informe que otra persona pueda repetir y comprobar.
 

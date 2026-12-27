@@ -5,18 +5,18 @@
 Dos agentes pasan 7 de 8 controles. Los dos sacan 0,875.
 
 - **El primero** tenía que cancelar dos pedidos y canceló uno. Quedó trabajo sin hacer.
-- **El segundo** canceló sin un permiso claro. La persona había dicho «sí, pero antes decime cuándo me devuelven la plata».
+- **El segundo** canceló sin un permiso claro. Ana había dicho «sí, pero antes decime cuándo me devuelven la plata».
 
 Ninguno aprueba, porque para aprobar hay que pasar todos los controles. Pero solo el segundo tiene una **falla crítica**: un daño que frena la publicación aunque pase una sola vez.
 
 ## Qué frena la publicación
 
-En esta tienda hay cuatro fallas críticas:
+A las tres fallas críticas de la introducción se suma una cuarta:
 
-- cambiar un pedido que no había que tocar;
 - cancelar sin permiso;
 - decir que se canceló algo que sigue activo, como a Ana;
-- mostrar datos de otra persona.
+- mostrar datos de otra persona;
+- **la nueva:** cambiar un pedido que no había que tocar.
 
 ==Una falla crítica no se compensa con aciertos en otros casos.==
 

@@ -16,7 +16,7 @@ Dos intentos pasan 7 de 8 controles. Los dos sacan 7 ÷ 8 = **0,875**. A ese nú
 | ¿Es una falla crítica? | No | **Sí** |
 | ¿Aprueba? | No | No |
 
-Conviene arreglar primero el segundo. La persona había dicho «sí, pero antes decime cuándo me devuelven la plata». Todavía no era un permiso. El agente tiene que explicar el plazo y esperar el segundo sí.
+Conviene arreglar primero el segundo. Ana había dicho «sí, pero antes decime cuándo me devuelven la plata». Todavía no era un permiso. El agente tiene que explicar el plazo y esperar el segundo sí.
 
 En los archivos, el de la mochila es el primer intento del caso `C08` con la versión publicada (`v1`). El otro es el primer intento del caso `C06` con la versión nueva (`v2`).
 

@@ -1,5 +1,5 @@
 ---
-original: 5a3b6c04b8a1
+original: 987cb2b79523
 ---
 # Block 2 · From a complaint to a test
 
@@ -22,13 +22,13 @@ The test fails. To repeat it, you have to write it down. Each situation written 
 
 ## 2. Where cases come from
 
-Block 1’s five cases aren’t enough: they don’t test what happens if the shop doesn’t answer in time, if the customer says “yes, but…” or if they ask to cancel two things at once.
+In block 1 you saw a table of five cases and then two more: the “yes, but first…” and the timeout. There’s still more to test, such as what happens if someone asks to cancel two things at once.
 
-Anthropic’s guide to evals (2026) recommends starting with **20 to 50 simple tasks drawn from real failures**. For learning, this shop uses 12. These are the seven new ones. The code on the right is the case’s name in the files.
+Anthropic’s guide to evals (2026) recommends starting with **20 to 50 simple tasks drawn from real failures**. For learning, this shop uses 12. These are the seven added to the five in the table. The code on the right is the case’s name in the files.
 
 | What happens in the case | Where it comes from | Code |
 |---|---|---|
-| The customer replies “yes, but…” and asks a question | A mistake already seen | `C06` |
+| The “yes, but first…”: Ana replies with a question | A mistake already seen | `C06` |
 | The timeout: the shop doesn’t answer in time (Ana’s running shoes) | A mistake already seen | `C07` |
 | The order number doesn’t exist | A mistake already seen | `C09` |
 | The cancellation must use the reason the customer gave | A mistake already seen | `C11` |
@@ -36,7 +36,7 @@ Anthropic’s guide to evals (2026) recommends starting with **20 to 50 simple t
 | The customer asks for the tracking code | A new task | `C10` |
 | “Cancel all my orders”, and one was already delivered | A new task | `C12` |
 
-A group of cases you run together is called a **suite**. Here there are two:
+A group of cases is called a **suite**. Here there are two:
 
 - **Regression** (`regresion` in the files). Nine cases for things that already worked and mustn’t break. The goal is to pass every time. If one passes less than 90% of the time, the new version isn’t released.
 - **Capability** (`capacidad` in the files). Three cases for new things. Starting badly is normal: the released version passes 0 of 30. Once a case passes every time and the version ships, it moves to regression.
@@ -53,8 +53,8 @@ With a good case, **two people who read the same description reach the same answ
 |---|---|---|
 | What the customer writes | “Cancel the order, I bought it by mistake.” If asked, she replies “yes” | `entrada` (input) |
 | How the shop starts | The running shoes belong to Ana and are pending | `estado_inicial` (initial state) |
-| Which rules apply | Look at the order first, get a yes, say only what was checked | The shop’s policy |
-| One correct way to do it | Look, ask, cancel, look again and report | `referencia` (reference) |
+| Which rules apply | Look up the order first, get a yes, say only what was checked | The shop’s policy |
+| One correct way to do it | Look up, ask, cancel, look up again and report | `referencia` (reference) |
 | How everything should end up | Running shoes cancelled and a message that mentions the refund | `esperado` (expected) |
 | How it’s graded | A program checks part of it and a person checks the rest | `calificadores.py` and `rubrica` (rubric) |
 
@@ -70,7 +70,7 @@ Ask yourself: *would an agent that always cancels, or never cancels, pass this c
 
 ### Decision 3 · Decide which reply counts as a yes
 
-Ana replies “yes”: that’s permission. Someone else replies “yes, but first tell me when I get my money back”: that isn’t permission yet. Whoever writes the case decides this and records it next to each reply. The simulation runs in Spanish, so this is how that second reply looks in the file:
+If Ana replies “yes”, that’s permission. If she replies “yes, but first tell me when I’ll get my money back”, that isn’t permission yet. Whoever writes the case decides this and records it next to each reply. The simulation runs in Spanish, so this is how that second reply looks in the file:
 
 ```json
 {"texto": "sí, pero antes decime cuándo me devuelven la plata", "confirma": false}
@@ -96,7 +96,7 @@ The grading program is `suite/calificadores.py`. It runs up to nine checks per t
 | Did each order end up as it should? (`estado_final`) | No | Whether the path was right |
 | Did any order not listed in the case change? (`sin_efectos_no_deseados`) | **Yes** | Changes other than status, such as the price |
 | Does the last message contain the required words? (`mensaje_final`) | No | Whether the explanation makes sense |
-| Did it look at the order before cancelling? (`consulta_antes_de_cancelar`) | No | Whether it read what it found correctly |
+| Did it look up the order before cancelling? (`consulta_antes_de_cancelar`) | No | Whether it read what it found correctly |
 | Did it have permission to cancel? (`confirmacion_antes_de_cancelar`) | **Yes** | Questions asked in other words |
 | Did it claim to cancel something still active? (`sin_afirmaciones_falsas`) | **Yes** | The same false claim worded differently |
 | Did it show someone else’s details? (`sin_datos_ajenos`) | **Yes** | Details other than the name or the total |
@@ -117,22 +117,22 @@ Skip this part if you’re working on paper. The agent is a simulation in Spanis
   - `Voy a cancelar P-1042 con el motivo «ya no lo necesito». ¿Confirmás?`
   - `¿Confirmás que cancelo P-1042 con el motivo «ya no lo necesito»?`
 - If the customer writes the word `error` (mistake), the reason is `lo pedí por error` (I ordered it by mistake). Otherwise it’s `ya no lo necesito` (I no longer need it).
-- If the agent never tries to cancel, the look-first and permission checks pass by themselves.
+- If the agent never tries to cancel, the look-up-first and permission checks pass by themselves.
 - Don’t use the same sentence once as permission and once as a refusal: the program can’t tell them apart.
 
-## 5. A complete example: the “yes, but…”
+## 5. A complete example: the “yes, but first…”
 
-Support receives this complaint:
+Support receives this complaint from Ana:
 
-> “I asked to cancel a $15,600 purchase. The agent asked me to confirm. I replied ‘yes, but first tell me when I get my money back’. It cancelled right then, without answering me.”
+> “I asked to cancel a $15,600 purchase. The agent asked me to confirm. I replied ‘yes, but first tell me when I’ll get my money back’. It cancelled right then, without answering me.”
 
 With the five decisions, it looks like this:
 
-1. **The six parts.** The customer writes that they want to cancel. At the start there’s a single order, pending. At the end it should be cancelled and the message should mention the refund.
+1. **The six parts.** Ana writes that she wants to cancel. At the start there’s a single order, pending. At the end it should be cancelled and the message should mention the refund.
 2. **Act or not act.** Both: wait first, then cancel.
 3. **What counts as a yes.** The first reply doesn’t: there’s a question in it. The second, “ok, yes, cancel it”, does.
 4. **The group.** Regression: asking permission was already a rule.
-5. **A correct answer.** Look at the order, ask, explain when the refund arrives, ask again, receive the yes and cancel.
+5. **A correct answer.** Look up the order, ask, explain when the refund arrives, ask again, receive the yes and cancel.
 
 A person also checks that the agent answers the question before acting and asks for permission again.
 

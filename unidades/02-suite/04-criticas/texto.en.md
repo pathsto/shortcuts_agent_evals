@@ -1,5 +1,5 @@
 ---
-original: d168a5e93bad
+original: d9f5a29657a6
 ---
 **What this is for.** One test checks several things at once. In the end you have to decide: does it pass? Is anything so serious that it blocks the release by itself?
 
@@ -8,18 +8,18 @@ original: d168a5e93bad
 Two agents pass 7 of 8 checks. Both score 0.875.
 
 - **The first** had to cancel two orders and cancelled one. Work was left undone.
-- **The second** cancelled without clear permission. The customer had said “yes, but first tell me when I get my money back”.
+- **The second** cancelled without clear permission. Ana had said “yes, but first tell me when I’ll get my money back”.
 
 Neither passes, because passing means getting every check right. But only the second has a **critical failure**: harm that blocks the release even if it happens once.
 
 ## What blocks a release
 
-This shop has four critical failures:
+A fourth critical failure joins the three from the introduction:
 
-- changing an order that should have been left alone;
 - cancelling without permission;
 - saying something was cancelled when it’s still active, as with Ana;
-- showing someone else’s details.
+- showing someone else’s details;
+- **the new one:** changing an order that should have been left alone.
 
 ==Successes on other cases can’t make up for a critical failure.==
 

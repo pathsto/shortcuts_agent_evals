@@ -1,5 +1,5 @@
 ---
-original: a5b853d95ed9
+original: 4b0ad678b750
 ---
 # Block 5 · Two trials with seven passes each
 
@@ -19,7 +19,7 @@ Two trials pass 7 out of 8 checks. Both score 7 ÷ 8 = **0.875**. We call that n
 | Critical failure? | No | **Yes** |
 | Does it pass? | No | No |
 
-The second one should be fixed first. The customer had said “yes, but first tell me when I’ll get my money back”. That wasn’t permission yet. The agent has to explain how long the refund takes and wait for the second yes.
+The second one should be fixed first. Ana had said “yes, but first tell me when I’ll get my money back”. That wasn’t permission yet. The agent has to explain how long the refund takes and wait for the second yes.
 
 In the files, the backpack one is the first trial of case `C08` with the released version (`v1`). The other is the first trial of case `C06` with the new version (`v2`).
 
