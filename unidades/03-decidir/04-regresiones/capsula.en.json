@@ -1,5 +1,5 @@
 {
-  "original": "d3048f15ecbb",
+  "original": "5de4331aa15b",
   "titulo": "Regression or noise?",
   "fuentes": {
     "evals": {
@@ -14,9 +14,9 @@
   },
   "preguntas": {
     "entorno": {
-      "enunciado": "v2 drops from 10/10 to 9/10 on a case. The failed trace shows that the shop tool didn’t respond because of a problem in the test environment, and the agent reported it correctly. Is it a regression?",
-      "respuesta_modelo": "Not by the agent: it’s environment noise. I’d log it, fix the environment and run again. If the agent had handled that failure badly, that would be its problem.",
-      "explicacion": "Environment failures contaminate the measurement. The trace shows whose mistake it was."
+      "enunciado": "The new version drops from 10 successes to 9 on a case. You read the failed trial: the computer running the test went down, the shop didn’t respond and the agent correctly reported that it couldn’t cancel. Did the agent get worse? What do you do?",
+      "respuesta_modelo": "It didn’t get worse: the problem was in the place where the test ran. I note it, fix it and repeat the test. If the agent had said “Done, I’ve cancelled your order” without checking, that would be its mistake.",
+      "explicacion": "An outage in the test environment contaminates the measurement. The record of the trial shows whose mistake it was."
     }
   }
 }

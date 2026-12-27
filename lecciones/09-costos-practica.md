@@ -1,40 +1,70 @@
 # Con guía: mové el límite en papel
 
-Una variante de la v2.1 lee 1200 unidades de instrucciones en cada paso. Cada millón de unidades de entrada cuesta 3 dólares. Si un intento pasa de dos pasos a cinco, ¿cuánto aumenta el gasto solo por releer esas instrucciones?
+**Para qué sirve.** Vas a ver cómo unos pasos de más cambian el costo, y cómo la decisión depende de qué costo mirás.
 
-La variante aprueba los 120 intentos y cumple las demás reglas. Cuesta 0,01460 dólares por tarea. La v1 cuesta 0,00959 por tarea y 0,01323 por éxito. Dividí el costo por tarea de la variante por el de la v1. ¿Cumple el tope oficial de 1,25? ¿Y uno hipotético de 1,55? Se acepta la igualdad y se compara antes de redondear. Los precios impresos están redondeados, pero alcanzan para distinguir estos dos límites. Por último, probá en papel un tope de 1,25 sobre el costo por éxito.
+**Qué buscás:** saber si una variante del agente cumple el límite de costo.
 
-## Sin ayuda: clasificación de devoluciones
+**Un ejemplo resuelto.** Leer 1000 tokens más, a 3 dólares el millón, cuesta 1000 × 3 / 1 000 000 = 0,003 dólares.
 
-Dos versiones ficticias procesan las mismas 200 solicitudes. A, la actual, gasta 16 dólares, aprueba 120 y consume 360 segundos en total. B gasta 20 dólares, aprueba 180 y consume 450 segundos. Ninguna tiene fallas críticas. El presupuesto admite hasta 1,25 veces el gasto por tarea de A y exige como máximo 2,6 segundos de trabajo por éxito.
+**Primera parte: los pasos.** La variante lee 1200 tokens de instrucciones en cada paso. Un intento pasa de dos pasos a cinco. ¿Cuánto más cuesta, contando solo la relectura de las instrucciones?
 
-Prepará una tabla con costos y tiempos por tarea y por éxito. Recomendá una versión según esos dos límites. ¿Podés prometer que el 95 % de las solicitudes terminará en 2,6 segundos o menos? Defendé tu respuesta.
+**Segunda parte: el límite.** Aprueba los 120 intentos y cumple las demás reglas.
 
-# Otra práctica: evaluación de un agente de catalogación
+| | Por tarea (USD) | Por éxito (USD) |
+|---|---:|---:|
+| Publicada (`v1`) | 0,00959 | 0,01323 |
+| Variante | 0,01460 | Calculalo |
 
-Una cooperativa de bibliotecas evalúa dos versiones de un agente que cataloga fotografías históricas. Una tarea es una ejecución sobre una fotografía. La tarea es un éxito si esa ejecución produce una ficha que pasa la validación de fecha, autoría y ubicación.
+1. Dividí el costo por tarea de la variante por el de la publicada. ¿Cumple el límite de 1,25? Si da justo 1,25, vale. Compará antes de redondear.
+2. ¿Y si el límite fuera 1,55?
+3. ¿Y si el límite de 1,25 fuera sobre el costo por éxito?
 
-Todos los datos son inventados. Las versiones A y B de esta práctica no son las de la clasificación de devoluciones. Las soluciones de las dos prácticas se abren juntas; la de esta va al final.
+**Cómo sabés si salió bien:** podés decir qué pregunta contesta cada límite, además de si se cumple.
 
-## Datos de la corrida
+## Sin ayuda: ordenar devoluciones
 
-Las dos versiones recibieron las mismas fotografías. Las cifras incluyen todos los reintentos: cada reintento suma una tarea intentada y su gasto ya está dentro del costo total. Por eso, 80 cuenta ejecuciones, no fotografías distintas. El costo total incluye tanto las ejecuciones exitosas como las fallidas.
+**Qué buscás:** recomendar una de dos versiones de un agente que ordena pedidos de devolución.
 
-| Versión | Tareas intentadas | Éxitos | Costo total del agente (USD) |
+**Con qué datos:** son inventados. Las dos procesan las mismas 200 solicitudes y ninguna tiene fallas críticas.
+
+| Versión | Gasto total (USD) | Aprobadas | Tiempo total |
+|---|---:|---:|---:|
+| A, la actual | 16 | 120 | 360 s |
+| B | 20 | 180 | 450 s |
+
+**Los límites:** el gasto por tarea puede ser hasta 1,25 veces el de A, y el trabajo por éxito, hasta 2,6 segundos.
+
+1. Calculá costo y tiempo, por tarea y por éxito, de cada versión.
+2. Recomendá una según los dos límites.
+3. ¿Podés prometer que el 95 % de las solicitudes va a terminar en 2,6 segundos o menos?
+
+**Cómo sabés si salió bien:** tu tabla tiene ocho números, y para la 3 explicás qué dato falta o qué muestra el que tenés.
+
+# Otra práctica: fotos antiguas en una biblioteca
+
+**Qué buscás:** decidir cuál de dos versiones conviene cuando cada error además cuesta trabajo de una persona.
+
+**La situación.** Unas bibliotecas usan un agente para catalogar fotos históricas. Un intento sale bien si la ficha que arma tiene bien la fecha, el autor y el lugar. Todo es inventado, y estas versiones A y B no son las de las devoluciones.
+
+**Con qué datos:** las dos versiones recibieron las mismas fotos.
+
+| Versión | Intentos | Éxitos | Costo total del agente (USD) |
 |---|---:|---:|---:|
 | A | 80 | 40 | 160 |
 | B | 80 | 64 | 240 |
 
-Cada ejecución fallida requiere una revisión manual que cuesta **5 USD**, aunque un reintento posterior de la misma fotografía salga bien. Ese cargo no está incluido en el costo total del agente de la tabla.
-
-Para el lote de 80 tareas intentadas de cada versión, con estas mismas cifras, el presupuesto admite un gasto total de hasta **330 USD**, sumando el agente y las revisiones manuales. Entre las versiones que cumplen el presupuesto, la cooperativa elige la de menor costo total.
+- El costo total incluye todos los intentos: los que salieron bien, los que salieron mal y los repetidos. Por eso 80 cuenta intentos, no fotos.
+- Cada intento que sale mal lo revisa una persona, y eso cuesta **5 USD**. Se paga aunque después un nuevo intento con la misma foto salga bien. No está en la tabla.
+- **Presupuesto:** hasta **330 USD** por versión, sumando agente y revisiones. Entre las que entran, se elige la más barata.
 
 ## Consignas
 
-1. Calculá el costo por tarea intentada y el costo por éxito de cada versión. Escribí el numerador, el denominador y las unidades de cada cuenta.
-2. Ordená las versiones de menor a mayor según cada costo. Compará los dos órdenes y explicá cómo se relacionan con los conteos o las tasas de éxito.
-3. Calculá el gasto total de cada versión, incluidas las revisiones manuales, y recomendá una versión bajo la condición de presupuesto dada. Fundamentá la recomendación con las cuentas.
-4. Indicá un dato concreto que cambiaría tu recomendación y mostrá con una cuenta cómo cambiaría.
-5. Explicá cómo informarías el costo por éxito si una versión tuviera cero éxitos.
+1. Calculá el costo por tarea y el costo por éxito de cada versión. Escribí qué dividís por qué.
+2. Ordená las versiones de más barata a más cara según cada costo. ¿Por qué cambia el orden?
+3. Sumá las revisiones y recomendá una versión.
+4. Elegí un dato que, si fuera otro, cambiaría tu recomendación. Mostralo con una cuenta.
+5. ¿Qué escribirías como costo por éxito si una versión no tuviera ninguno?
 
-Expresá los costos unitarios (por tarea o por éxito) en USD con dos decimales; los totales pueden ir en USD enteros cuando son exactos. Conservá los valores exactos durante las cuentas y redondeá solo el resultado final; si necesitás un valor intermedio aproximado, usá al menos cuatro decimales.
+Usá dos decimales para los costos por tarea y por éxito. Redondeá solo al final.
+
+**Cómo sabés si salió bien:** la recomendación sale de comparar los totales con 330, no de un solo cociente. En la solución hay una tabla para revisar tu respuesta.

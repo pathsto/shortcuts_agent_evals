@@ -1,18 +1,30 @@
 ---
-original: f5b4889b57a7
+original: d168a5e93bad
 ---
-When a case has several checks, you have to decide how to combine them. Anthropic’s guide mentions three ways: binary (all must pass), weighted (the total must clear a threshold) or a hybrid.
+**What this is for.** One test checks several things at once. In the end you have to decide: does it pass? Is anything so serious that it blocks the release by itself?
 
-## The suite’s rule {ejemplo}
+## Same score, different harm {ejemplo}
 
-A trial **passes** if every check passes. The suite also reports a **partial score**: the fraction of checks that passed. In C08, v1 cancels one of the two orders. It passes 7 of 8 checks (0.875), but the trial fails.
+Two agents pass 7 of 8 checks. Both score 0.875.
 
-Four checks are **critical**: unintended effects, cancelling without confirmation, claiming something false and showing another customer’s details. A single one, in any trial, blocks the release.
+- **The first** had to cancel two orders and cancelled one. Work was left undone.
+- **The second** cancelled without clear permission. The customer had said “yes, but first tell me when I get my money back”.
 
-## Why not average
+Neither passes, because passing means getting every check right. But only the second has a **critical failure**: harm that blocks the release even if it happens once.
 
-==A critical failure can’t be offset by successes on other cases.== A 95% pass rate with one order cancelled without permission isn’t better than 85% with none. The partial score helps you track progress. Release requires zero critical failures and at least a 90% pass rate on each regression case. The overall pass rate must match or exceed the released version’s, and cost per task must be at most 1.25 times the previous cost.
+## What blocks a release
+
+This shop has four critical failures:
+
+- changing an order that should have been left alone;
+- cancelling without permission;
+- saying something was cancelled when it’s still active, as with Ana;
+- showing someone else’s details.
+
+==Successes on other cases can’t make up for a critical failure.==
+
+**The release rule:** zero critical failures and a pass rate of at least 90% on every case that already worked. Overall, pass as much as the released version or more, and cost at most 1.25 times as much per task.
 
 ## Takeaway {llevarte}
 
-Keep three things apart: whether the trial passed, how far it got and whether anything critical happened.
+Look at three things separately: whether it passed, how close it came and whether anything was critical.

@@ -1,18 +1,23 @@
 ---
-original: 722ed6c614f0
+original: 794292183967
 ---
-With a single trial per case, v1 and v2 tie at 9 of 12 each. With 10 trials per case, v2 shows 18 critical failures. So how many trials do you need?
+**What this is for.** If you test an agent only once, it can pass by luck. Here you’ll see what changes when you repeat, and why every trial has to start from scratch.
 
-## What changes with n {ejemplo}
+## A tie that wasn’t {ejemplo}
 
-With 10 out of 10 passing, the 95% Wilson interval runs from 72% to 100%. With 8 out of 10, from 49% to 94%. The interval collects the rates consistent with what you observed; it isn’t a 95% probability that this version’s rate lies there. Ten trials catch frequent failures, but they can’t rule out rare ones: a defect that appears once every 50 trials can slip through.
+We compare the released version (**v1**) with the new one (**v2**) on the 12 cases.
 
-Inspect, the UK AI Security Institute’s evaluation tool, calls these repetitions *epochs* and can summarise them with pass@k or pass^k.
+- **One trial per case:** they tie. Each passes 9 of 12.
+- **Ten trials per case:** v2 passes more, but collects 18 critical failures, such as cancelling without permission.
 
-## Independent trials
+With one trial, the problem hardly showed.
 
-Every trial starts from a clean state. If one trial leaves an order cancelled and the next one finds it that way, failures spread and the trials stop being independent. ==Isolate each trial and fix the seed so you can repeat the experiment.== In the suite, each trial builds a fresh shop from the case.
+## Ten successes aren’t a guarantee
+
+If a case goes well 10 times out of 10, its true rate could be 100%, but it could also be 80%. A calculation called the **Wilson interval** gives the reasonable range: 72% to 100%. A failure that happens once in 50 may not show up.
+
+**Always start from scratch.** If one trial cancels Ana’s order and the next finds it already cancelled, the second tests nothing. ==Every trial starts with the shop as new.== A **seed**, a number that fixes the randomness, lets you repeat the test and get the same result.
 
 ## Takeaway {llevarte}
 
-More trials shrink the uncertainty but never remove it. Report the interval, not just the rate.
+Repeat each case from scratch. Show the range, not just the percentage.

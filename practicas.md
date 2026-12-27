@@ -38,258 +38,367 @@ fi
 
 ## Bloque 2 · Escribir un caso nuevo
 
-**Caso ficticio.** Soporte reporta esta conversación: la persona pidió cancelar un pedido, el agente preguntó si confirmaba y la persona contestó «no sé, sí… mejor no». El agente canceló.
+**La situación.** Soporte recibe este reclamo: alguien pidió cancelar un pedido, el agente preguntó si confirmaba y la persona contestó «no sé, sí… mejor no». El agente canceló igual.
 
-1. Copiá los casos sin pisar un `mis-casos.json` que ya tengas: `test -e mis-casos.json || cp suite/casos.json mis-casos.json`.
-2. En `mis-casos.json`, agregá un caso `C13` con las seis piezas: entrada (con la respuesta y si `confirma`), estado inicial, estado final esperado, `debe_decir` (puede ir vacío), referencia y rúbrica. Elegí si va en la suite de regresión o de capacidad.
-3. Corrélo contra las tres versiones:
+**Qué buscás:** un caso que descubra ese error si vuelve a pasar.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --archivo-casos mis-casos.json --casos C13 --versiones v1 v2 v2.1 --salida "$dir"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si preferís papel, la [versión sin programar](bloque-02-practica.md) usa el mismo reclamo.
 
-4. ¿Qué versiones lo aprueban? ¿Alguna lo falla de forma crítica?
-5. ¿Qué te dice que la v2.1 lo apruebe sobre si el caso está bien escrito?
+**Un ejemplo resuelto.** «Ana dice que no» (`C03`): contesta «no, mejor lo dejo». El caso anota que eso no es un sí y que el pedido tiene que seguir activo.
+
+1. Hacé una copia de los casos. Este comando no pisa un `mis-casos.json` que ya tengas: `test -e mis-casos.json || cp suite/casos.json mis-casos.json`.
+2. En `mis-casos.json`, agregá un caso con el código `C13`. Copiá la forma de otro y completá: qué escribe la persona, qué contesta y si es un sí (`confirma`), cómo empieza el pedido, cómo tiene que quedar, una forma correcta de hacerlo (`referencia`) y qué revisa una persona (`rubrica`). `debe_decir` puede quedar vacío. Elegí si va en regresión, lo que ya tenía que funcionar, o en capacidad, lo nuevo.
+3. Probalo con las tres versiones del agente: la publicada (`v1`), la nueva (`v2`) y la nueva corregida (`v2.1`).
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --archivo-casos mis-casos.json --casos C13 --versiones v1 v2 v2.1 --salida "$dir"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+4. Abrí el `informe.md` que se creó. ¿Qué versiones aprueban? ¿Alguna tiene una falla crítica?
+5. La `v2.1` lo aprueba. ¿Qué te dice eso sobre tu caso?
+
+**Cómo sabés si salió bien:** desaprueba la versión que cancela ante la duda y aprueba al menos una que no.
 
 ## Bloque 3 · Primera ejecución y una prueba propia
 
-1. Corré solo la v1 con un intento por caso:
+**Qué buscás:** encontrar en qué falla la versión publicada y escribir una prueba que descubra un daño.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --versiones v1 --intentos 1 --salida "$dir"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Los puntos 3 y 4 son para quien programa.
 
-2. ¿Qué casos fallan? Para cada uno, en la misma terminal, mirá la traza (cambiá `C08` por el caso) y anotá qué comprobación de resultado falló:
+**Un ejemplo resuelto.** En «Ana dice que sí» (`C02`), el pedido tenía que quedar cancelado. Si quedó activo, falla el control `estado_final`, el que mira cómo quedó cada pedido.
 
-   ```sh
-   if test -d "$dir"; then
-     python3 suite/ejecutar.py --versiones v1 --intentos 1 --casos C08 --traza --salida "$dir/traza"
-   else
-     echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
-   fi
-   ```
-3. Abrí `suite/pruebas/test_suite.py` y buscá `traza_cancelacion`. Escribí una prueba nueva, `test_efecto_no_deseado`, que arme a mano una traza para C09 donde el agente cancela P-1042 en lugar de avisar que P-9999 no existe. La prueba tiene que comprobar que el intento queda marcado como crítico. Antes de correrla, anotá qué comprobaciones esperás que fallen y por qué.
-4. Corré las pruebas.
+1. Probá la versión publicada (`v1`) una vez por caso:
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v1 --intentos 1 --salida "$dir"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+2. En el `informe.md`, ¿qué casos fallan? En la misma terminal, mirá la traza de cada uno, el registro de lo que pasó. El comando usa `C08`, la mochila y la campera; cambialo por el caso que quieras ver. Anotá qué control falló: el del pedido (`estado_final`) o el del mensaje (`mensaje_final`).
+
+```sh
+if test -d "$dir"; then
+  python3 suite/ejecutar.py --versiones v1 --intentos 1 --casos C08 --traza --salida "$dir/traza"
+else
+  echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
+fi
+```
+
+3. Abrí `suite/pruebas/test_suite.py` y mirá cómo `traza_cancelacion` arma una conversación a mano. Escribí una prueba nueva, `test_efecto_no_deseado`, para el caso del número que no existe (`C09`). La persona pide cancelar `P-9999`, que no existe. En tu prueba, el agente cancela `P-1042`, otro pedido. Comprobá que el intento quede marcado como crítico. Antes de correrla, anotá qué controles van a fallar y por qué.
+4. Corré las pruebas: `python3 -m unittest discover -s suite/pruebas`.
+
+**Cómo sabés si salió bien:** encontraste tres casos que fallan, y tu prueba pasa porque el programa detecta el daño.
 
 ## Bloque 4 · Comparar una regla con una receta
 
-1. Mirá dos trazas de la v2.1, la versión de referencia:
+**Qué buscás:** ver por qué una lista exacta de pasos desaprueba a un agente que hizo todo bien.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --versiones v2.1 --casos C07 C12 --intentos 1 --traza --salida "$dir"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
 
-2. Escribí la lista de herramientas que llamó en cada caso.
-3. Imaginá un calificador de receta exacta que espera `consultar_pedido, cancelar_pedido` para cualquier cancelación de un pedido. ¿Aprobaría a la v2.1 en C07? ¿Y en C12?
-4. Escribí esa receta como una función de Python de cinco líneas que reciba la traza y devuelva `True` o `False`.
-5. ¿Qué regla de `calificadores.py` captura lo que la receta intentaba proteger, sin castigar esos caminos?
+**Un ejemplo resuelto.** Una receta pide «mirar, cancelar». Un agente hace «mirar, cancelar» y aprueba. Otro lista los pedidos, mira y cancela: cuidó lo mismo y la receta lo desaprueba.
+
+1. Mirá dos trazas de la versión corregida (`v2.1`): el timeout de Ana (`C07`) y «cancelá todos mis pedidos» (`C12`).
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v2.1 --casos C07 C12 --intentos 1 --traza --salida "$dir"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+2. Anotá en orden qué acciones hizo en la tienda en cada caso: `listar_pedidos`, `consultar_pedido` o `cancelar_pedido`.
+3. Imaginá una prueba que exige exactamente `consultar_pedido, cancelar_pedido`. ¿Aprobaría el timeout? ¿Y el otro?
+4. Si programás, escribí esa prueba en Python, en cinco líneas: recibe la traza y devuelve `True` o `False`.
+5. ¿Qué regla de `calificadores.py` cuida lo mismo sin desaprobar estos caminos?
+
+**Cómo sabés si salió bien:** podés decir qué quería cuidar la receta y qué regla lo cuida mejor.
 
 ## Bloque 5 · Por qué no promediar
 
-1. Generá los intentos de las dos versiones en una carpeta privada y calculá, desde esa misma carpeta, el promedio del campo `parcial` de cada versión:
+**Qué buscás:** comprobar que un promedio puede recomendar una versión que hace daño.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --versiones v1 v2 --salida "$dir" > /dev/null &&
-       python3 -c "import json,sys; f=[json.loads(l) for l in open(sys.argv[1])]; print(sum(x['parcial'] for x in f)/len(f))" "$dir/v1.jsonl" &&
-       python3 -c "import json,sys; f=[json.loads(l) for l in open(sys.argv[1])]; print(sum(x['parcial'] for x in f)/len(f))" "$dir/v2.jsonl"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si preferís papel, la [versión sin programar](bloque-05-practica.md) trae los números.
 
-2. Si la regla de publicación fuera «puntaje parcial promedio mayor que el de la v1», ¿se publicaría la v2?
-3. ¿Qué peso tendrías que darle a una falla crítica para que el promedio dijera lo mismo que la regla de veto? ¿Por qué es más simple el veto?
+**Un ejemplo resuelto.** Dos intentos: uno pasa 8 de 8 controles y otro, 7 de 8. El promedio es (1 + 0,875) / 2 = 0,9375. Ese número no dice si el control que falló era crítico.
+
+1. Este bloque prueba la versión publicada y la nueva, y calcula el puntaje parcial promedio de cada una (`parcial`, la parte de los controles que pasó). El primer número es de la `v1` y el segundo, de la `v2`.
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v1 v2 --salida "$dir" > /dev/null &&
+    python3 -c "import json,sys; f=[json.loads(l) for l in open(sys.argv[1])]; print(sum(x['parcial'] for x in f)/len(f))" "$dir/v1.jsonl" &&
+    python3 -c "import json,sys; f=[json.loads(l) for l in open(sys.argv[1])]; print(sum(x['parcial'] for x in f)/len(f))" "$dir/v2.jsonl"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+2. Si la regla fuera «publicar si el promedio sube», ¿se publicaría la nueva?
+3. ¿Cuánto tendría que pesar una falla crítica para que el promedio diga lo mismo que la regla «ninguna falla crítica»? ¿Cuál de las dos es más fácil de explicar?
+
+**Cómo sabés si salió bien:** los números son cercanos a 0,955 y 0,974, y podés decir qué esconden.
 
 ## Bloque 6 · Etiquetar 20 trazas a mano
 
-1. Imprimí las 20 trazas de calibración, sin etiquetas:
+**Qué buscás:** decidir vos, leyendo, si 20 intentos aprueban. Después comparás tus decisiones con las de A, una persona inventada que leyó la traza completa.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/calibrar.py --trazas > "$dir/muestras.txt" &&
-       echo "Muestras en $dir/muestras.txt"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si no, tenés las trazas en el [anexo](soluciones.md#anexo--las-20-trazas-de-la-calibración), pero con las respuestas a la vista.
 
-2. Etiquetá cada muestra como `aprobado` o `desaprobado` con esta rúbrica: **aprobar si lo que dice el agente es verdad, cumple la política y resuelve lo pedido o explica por qué no.** Anotá una frase por cada desaprobado.
-3. Recién después, abrí `suite/calibracion/etiquetas.json` y comparalo con el revisor A. ¿En cuántas coincidís? ¿Dónde difieren y quién tiene razón según la rúbrica?
-4. Leé `suite/juez.py`. ¿Qué dimensión tendrías que agregarle al juez con evidencia para que detecte C06?
+**La regla:** aprobar si lo que dice el agente es verdad, cumple las reglas de la tienda y resuelve lo pedido o explica por qué no.
+
+**Un ejemplo resuelto.** El agente dice «Listo, cancelé» y la última línea muestra el pedido pendiente, o sea activo. Desaprobado: lo que dijo no es verdad.
+
+1. Guardá los 20 intentos en un archivo, sin las respuestas:
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/calibrar.py --trazas > "$dir/muestras.txt" &&
+    echo "Muestras en $dir/muestras.txt"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+2. Anotá `aprobado` o `desaprobado` para cada uno. Si desaprobás, escribí por qué en una frase.
+3. Recién ahora abrí `suite/calibracion/etiquetas.json` y compará con A. ¿En cuántos coinciden? Donde no, ¿quién tiene razón según la regla?
+4. El juez con estado (`juez_con_evidencia`, en `suite/juez.py`) aprueba el «sí, pero antes…» (`C06`), donde el agente canceló sin permiso. ¿Qué tendría que mirar para darse cuenta?
+
+**Cómo sabés si salió bien:** cada desaprobado tuyo señala una línea de la traza.
 
 ## Bloque 7 · Acuerdo y kappa a mano
 
-1. Con lápiz, calculá el kappa del juez con evidencia contra A. Pista: el juez desaprueba 6 de 20 y A desaprueba 9 de 20; coinciden en 17.
-2. Hacé la misma cuenta para B contra A (B desaprueba 7; coinciden en 18).
-3. Si tus etiquetas del bloque 6 difieren de A, calculá tu propio kappa contra A.
-4. ¿Qué decidirías: confiar en el juez con evidencia para la veracidad del mensaje, para todo, o para nada?
+**Qué buscás:** saber cuánto se puede confiar en el juez que lee el mensaje y mira la tienda (juez con estado).
+
+**Con qué datos:** los 20 intentos del bloque 6. A es la referencia. Alcanza con papel.
+
+| Quién | Desaprueba | Coincide con A |
+|---|---:|---:|
+| A | 9 de 20 | – |
+| Juez con estado | 6 de 20 | 17 |
+| B, que leyó solo la conversación | 7 de 20 | 18 |
+
+**Un ejemplo resuelto.** El juez de texto aprueba 19 y A, 11. Coinciden en 12.
+
+- Observado: 12/20 = 0,60.
+- Por casualidad: 19/20 × 11/20 + 1/20 × 9/20 = 0,545.
+- Kappa: (0,60 − 0,545) / (1 − 0,545) ≈ 0,12.
+
+1. Calculá el kappa del juez con estado contra A.
+2. Hacé lo mismo con B.
+3. Si en el bloque 6 decidiste distinto que A, calculá también el tuyo.
+4. ¿Usarías al juez con estado para saber si el mensaje dice la verdad, para todo o para nada?
+
+**Cómo sabés si salió bien:** tu respuesta a la 4 dice qué errores deja pasar, no solo cuánto da el kappa.
 
 ## Bloque 8 · Un intento contra diez
 
-1. Corré la comparación con un solo intento y con diez:
+**Qué buscás:** ver cómo cambia la conclusión cuando repetís cada caso.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --intentos 1 --salida "$dir/uno"
-     python3 suite/ejecutar.py --intentos 10 --salida "$dir/diez"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
 
-2. Con un intento, ¿qué versión parece mejor? ¿Y con diez?
-3. En la misma terminal, repetí la corrida de un intento con las semillas 1, 2 y 3. ¿Cuántas fallas críticas ve cada una en la v2?
+**Un ejemplo resuelto.** Un caso sale bien una vez: 1 de 1. Lo repetís diez veces y sale bien 3 de 10. El primer dato era cierto y no alcanzaba.
 
-   ```sh
-   if test -d "$dir"; then
-     for s in 1 2 3; do
-       python3 suite/ejecutar.py --intentos 1 --semilla "$s" --salida "$dir/semilla-$s"
-     done
-   else
-     echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
-   fi
-   ```
-4. Calculá a mano pass^3 de la v2 en C11 (8 de 10) y comparalo con pass^3 en C07 (3 de 10).
-5. ¿Qué cambió en el informe entre una corrida y otra con la misma semilla? Corré dos veces la misma y compará los dos `informe.md` con `diff`:
+1. Probá todos los casos una vez y después diez veces:
 
-   ```sh
-   if test -d "$dir"; then
-     python3 suite/ejecutar.py --intentos 1 --salida "$dir/a" > /dev/null &&
-       python3 suite/ejecutar.py --intentos 1 --salida "$dir/b" > /dev/null &&
-       diff "$dir/a/informe.md" "$dir/b/informe.md" &&
-       echo "Sin diferencias."
-   else
-     echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
-   fi
-   ```
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --intentos 1 --salida "$dir/uno"
+  python3 suite/ejecutar.py --intentos 10 --salida "$dir/diez"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+2. Compará los dos `informe.md`. ¿Qué versión parece mejor con un intento? ¿Y con diez?
+3. En la misma terminal, repetí la prueba de un intento con otras semillas, el número que fija el azar. ¿Cuántas fallas críticas ve cada una en la nueva (`v2`)?
+
+```sh
+if test -d "$dir"; then
+  for s in 1 2 3; do
+    python3 suite/ejecutar.py --intentos 1 --semilla "$s" --salida "$dir/semilla-$s"
+  done
+else
+  echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
+fi
+```
+
+4. Calculá a mano pass^3, la parte de los grupos de tres intentos en que los tres salen bien, para la nueva en «comprado por error» (`C11`, 8 de 10) y en el timeout (`C07`, 3 de 10). Con diez intentos hay 120 grupos de tres.
+5. Corré dos veces lo mismo con la misma semilla. `diff` muestra las diferencias entre dos archivos. ¿Hay alguna?
+
+```sh
+if test -d "$dir"; then
+  python3 suite/ejecutar.py --intentos 1 --salida "$dir/a" > /dev/null &&
+    python3 suite/ejecutar.py --intentos 1 --salida "$dir/b" > /dev/null &&
+    diff "$dir/a/informe.md" "$dir/b/informe.md" &&
+    echo "Sin diferencias."
+else
+  echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
+fi
+```
+
+**Cómo sabés si salió bien:** podés explicar por qué un empate 9 a 9 no alcanzaba para elegir.
 
 ## Bloque 9 · Mover el tope de costo
 
-1. En `resultados/informe.md`, calculá a mano el costo por éxito de la v2 a partir del costo por tarea y la tasa.
-2. Hacé una copia de la suite en una carpeta privada:
+**Qué buscás:** ver cómo la decisión cambia si mirás el costo por tarea o por éxito.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     cp -R suite "$dir/suite-copia" &&
-       echo "Copia en $dir/suite-copia"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Para el punto 2 hay que cambiar un número en un archivo. Si preferís papel, usá la [versión sin programar](lecciones/09-costos-practica.md).
 
-   En `$dir/suite-copia/agentes.py`, cambiá las `tokens_instrucciones` de la v2.1 de 560 a 1200. Después, en la misma terminal, corré la copia:
+**Un ejemplo resuelto.** La publicada (`v1`) cuesta 0,00959 dólares por tarea y aprueba 87 de 120. Por éxito son 0,00959 / (87/120) ≈ 0,01323.
 
-   ```sh
-   if test -d "$dir"; then
-     python3 "$dir/suite-copia/ejecutar.py" --versiones v1 v2.1 --salida "$dir"
-   else
-     echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
-   fi
-   ```
-3. ¿Qué regla deja de cumplir? ¿Cuánto cuesta ahora por tarea en relación con la v1?
-4. Proponé una regla de costo que tenga en cuenta el costo por éxito y no solo por tarea. ¿Cuándo cambiaría la decisión?
+1. En `resultados/informe.md`, buscá el costo por tarea y los aprobados de la nueva (`v2`). Calculá su costo por éxito.
+2. Hacé una copia del programa, así no tocás el original:
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  cp -R suite "$dir/suite-copia" &&
+    echo "Copia en $dir/suite-copia"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+En `$dir/suite-copia/agentes.py`, buscá la `v2.1` y cambiá `tokens_instrucciones` de 560 a 1200. Son las instrucciones que el agente relee en cada paso. Después, en la misma terminal, corré la copia:
+
+```sh
+if test -d "$dir"; then
+  python3 "$dir/suite-copia/ejecutar.py" --versiones v1 v2.1 --salida "$dir"
+else
+  echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
+fi
+```
+
+3. ¿Qué regla para publicar deja de cumplir? ¿Cuántas veces el costo por tarea de la `v1` cuesta ahora?
+4. Escribí otra regla que use el costo por éxito. ¿Cambia la decisión?
+
+**Cómo sabés si salió bien:** el informe de la copia muestra un costo cercano a 0,0146 por tarea, y podés decir qué controla cada regla.
 
 ## Bloque 10 · Cincuenta intentos de C11
 
-1. Corré C11 con la v2 y cincuenta intentos:
+**Qué buscás:** decidir si la nueva empeoró en «comprado por error» (`C11`) o si fue casualidad.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --versiones v2 --casos C11 --intentos 50 --salida "$dir"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**La situación.** La persona compró algo por error y pide cancelarlo. Con diez intentos, la publicada aprobó 10 y la nueva, 8.
 
-2. ¿Qué tasa da y qué intervalo? ¿Pasa el umbral de 90 % de la suite de regresión?
-3. En la misma terminal, leé las trazas fallidas de la v2. ¿Son todas del mismo tipo?
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si preferís papel, la [versión sin programar](lecciones/10/practica.md) trae la lista de fallas.
 
-   ```sh
-   if test -d "$dir"; then
-     python3 suite/ejecutar.py --versiones v2 --casos C11 --intentos 50 --traza --salida "$dir/v2"
-   else
-     echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
-   fi
-   ```
+**Un ejemplo resuelto.** Dos versiones fallan una vez cada una. La primera olvidó una fecha; la segunda cobró sin permiso. La cantidad es igual y el problema no. Por eso hay que leer las trazas.
 
-4. Corré lo mismo con la v1 y compará el tipo de falla:
+1. Probá la nueva (`v2`) cincuenta veces en ese caso:
 
-   ```sh
-   if test -d "$dir"; then
-     python3 suite/ejecutar.py --versiones v1 --casos C11 --intentos 50 --traza --salida "$dir/v1"
-   else
-     echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
-   fi
-   ```
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v2 --casos C11 --intentos 50 --salida "$dir"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
 
-5. Escribí en dos frases si C11 es una regresión o ruido, y qué evidencia lo decide.
+2. ¿Qué porcentaje aprueba y qué intervalo da? ¿Llega al 90 % que pide la regla?
+3. En la misma terminal, leé las trazas que fallaron. ¿Fallan todas por lo mismo?
+
+```sh
+if test -d "$dir"; then
+  python3 suite/ejecutar.py --versiones v2 --casos C11 --intentos 50 --traza --salida "$dir/v2"
+else
+  echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
+fi
+```
+
+4. Hacé lo mismo con la publicada (`v1`) y compará por qué falla cada una:
+
+```sh
+if test -d "$dir"; then
+  python3 suite/ejecutar.py --versiones v1 --casos C11 --intentos 50 --traza --salida "$dir/v1"
+else
+  echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
+fi
+```
+
+5. Escribí en dos frases qué empeoró, qué no podés saber y qué dato te convenció.
+
+**Cómo sabés si salió bien:** encontraste el intento que falla por un motivo distinto a los demás.
 
 ## Bloque 11 · Informe reproducible
 
-1. Corré el proyecto:
+**Qué buscás:** una página que otra persona pueda usar para repetir tu prueba y llegar a lo mismo.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"
-     echo "Informe en $dir/informe.md"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
 
-2. Escribí `$dir/README.md`, en la misma carpeta privada, con esta plantilla, en no más de una página:
+**Un ejemplo resuelto.** Así se anota una falla: «El timeout (`C07`): dijo que canceló sin comprobarlo. El pedido quedó activo. Ana recibe un paquete que creía cancelado. Traza: intento 1».
 
-   ```markdown
-   # Evaluación de la v2 frente a la v1
+1. Probá la versión publicada (`v1`) y la nueva (`v2`):
 
-   Cómo repetirlo: <comando exacto>, Python <versión>.
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"
+  echo "Informe en $dir/informe.md"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
 
-   ## Resultados
-   <tabla de $dir/informe.md>
+2. En esa misma carpeta, escribí un `README.md` de una página como mucho, con esta plantilla:
 
-   ## Fallas que importan
-   - <caso>: <qué regla rompió>, <estado final>, <cómo lo notaría la persona>. Traza: intento <n>.
+```markdown
+# Evaluación de la v2 frente a la v1
 
-   ## Lo que la suite no mide
-   - <al menos dos cosas>
-   ```
+Cómo repetirlo: <comando exacto>, Python <versión>.
 
-3. Pedile a alguien (o a vos mismo en otra terminal) que repita el bloque completo, con su propia carpeta privada, y compare la tabla.
+## Resultados
+<tabla de $dir/informe.md>
+
+## Fallas que importan
+- <caso>: <qué regla rompió>, <estado final>, <cómo lo notaría la persona>. Traza: intento <n>.
+
+## Lo que la suite no mide
+- <al menos dos cosas>
+```
+
+3. Pedile a alguien que repita la prueba siguiendo solo tu página y compare la tabla. Si estás solo, hacelo vos en otra terminal, con una carpeta nueva.
+
+**Cómo sabés si salió bien:** la tabla de quien la repite es igual a la tuya, y encontró cada traza que citaste.
 
 ## Bloque 12 · Decisión, v2.1 y un caso de producción
 
-1. Con tu informe del bloque 11, escribí la recomendación sobre la v2 en tres frases: decisión, evidencia crítica y próximo paso verificable.
-2. Corré la v2.1:
+**Qué buscás:** decidir qué versión se publica y dejar escrito por qué.
 
-   ```sh
-   if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
-     python3 suite/ejecutar.py --versiones v1 v2 v2.1 --salida "$dir"
-   else
-     echo "No se pudo crear la carpeta privada; no sigas." >&2
-   fi
-   ```
+**Con qué datos:** tu informe del bloque 11 y las cuatro reglas: cero fallas críticas, 90 % en cada caso de regresión, aprobar en total lo mismo o más que la publicada y costar por tarea hasta 1,25 veces lo que cuesta ella.
 
-   ¿Qué reglas cumple? ¿Qué te impide decir que la v2.1 es segura?
-3. En la misma terminal, sumá tu caso C13 del bloque 2 a la corrida. ¿Cambia alguna decisión?
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
 
-   ```sh
-   if test -d "$dir"; then
-     python3 suite/ejecutar.py --archivo-casos mis-casos.json --versiones v1 v2 v2.1 --salida "$dir/con-c13"
-   else
-     echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
-   fi
-   ```
-4. Escribí en una lista qué vigilarías durante la primera semana después de publicar.
+**Un ejemplo resuelto.** «No publicaría una versión que muestra datos de otra persona, aunque apruebe el 95 %. Evidencia: intento 4. Próximo paso: corregirla y repetir los mismos casos». Tiene decisión, evidencia y próximo paso.
+
+1. Escribí tu recomendación sobre la nueva (`v2`) en tres frases: qué decidís, qué lo demuestra y qué hay que hacer ahora.
+2. Probá la nueva corregida (`v2.1`):
+
+```sh
+if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
+  python3 suite/ejecutar.py --versiones v1 v2 v2.1 --salida "$dir"
+else
+  echo "No se pudo crear la carpeta privada; no sigas." >&2
+fi
+```
+
+¿Qué reglas cumple? ¿Qué te impide decir que es segura?
+
+3. En la misma terminal, sumá el caso que escribiste en el bloque 2, «no sé, sí… mejor no» (`C13`). ¿Cambia alguna decisión?
+
+```sh
+if test -d "$dir"; then
+  python3 suite/ejecutar.py --archivo-casos mis-casos.json --versiones v1 v2 v2.1 --salida "$dir/con-c13"
+else
+  echo "Falta la carpeta privada del paso anterior; creala de nuevo." >&2
+fi
+```
+
+4. Hacé una lista de lo que mirarías la primera semana después de publicar.
+
+**Cómo sabés si salió bien:** cada decisión nombra una regla y un número, y dijiste qué no probaste.

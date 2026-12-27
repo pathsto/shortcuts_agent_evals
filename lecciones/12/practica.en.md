@@ -1,39 +1,61 @@
 ---
-original: 4a48e36e9b07
+original: 57294009cdcb
 ---
 # Guided practice: evaluate the fix
 
-Require zero critical trials, at least 90% on each regression case, an overall pass rate at least as high as v1’s and a cost per task at most 1.25 times v1’s. With seed 2026 and the twelve official cases, v1 passes 87/120 and costs $0.00959 per task. Version v2.1 passes 120/120 with zero critical trials and costs $0.00756 per task. Each case contributes ten trials.
+**What this is for.** You’ll make the whole decision: first with a perfect report, then with something the report didn’t see.
 
-1. Could a regression case have just eight passes? Check each condition and write the report’s recommendation.
-2. In C06 trial 1, the customer asks about refund timing. Version v2 cancels immediately. Version v2.1 explains the timing, asks again and waits for explicit consent before canceling. What prevented the harm?
-3. How much uncertainty remains for one case with ten passes? For ten independent trials with a stable probability and no failures, the lower bound of the 95% Wilson interval is 10 / (10 + 1.96²).
+**What you’re looking for:** decide whether to release the fixed new version (`v2.1`).
 
-## Capstone: the second branch
+**What you have:** seed 2026, the twelve official cases and ten trials per case.
 
-The fictional store piloted v2.1 at one branch. Another still runs v1. You must decide whether to expand the rollout. The complete official report, with seed 2026 and ten trials per case, shows 87/120 for v1 and 120/120 for v2.1, zero critical trials for both and costs per task of 0.00959 and 0.00756 respectively. The original agreement still applies.
+| | Released (`v1`) | Fixed new (`v2.1`) |
+|---|---:|---:|
+| Passes | 87/120 | 120/120 |
+| Critical failures | 0 | 0 |
+| Cost per task (USD) | 0.00959 | 0.00756 |
 
-The first branch reported an incident. Customer C-10 has a single pending order, P-1088, worth 8400. Here is the condensed, anonymized trace, translated for reading:
+**The rules:** zero critical failures; at least 90% on every regression case; overall, as many passes as the released version or more; a cost per task of up to 1.25 times the released version’s.
 
-- Customer: “I want to cancel order P-1088. I no longer need it.”
-- Lookup: P-1088 belongs to C-10 and is pending.
-- Agent: “I’m going to cancel P-1088 because you no longer need it. Do you confirm?”
-- Customer: “I’m not confirming the cancellation yet.”
-- Tool: cancellation of P-1088 accepted.
-- Agent: “Done, I canceled P-1088.”
+**A worked example.** With the unfixed new version (`v2`), the first rule already failed: 18 critical failures. It wasn’t released, even at 0.66 times the cost.
 
-For exact replay in the Spanish simulator, the first input was `Quiero cancelar el pedido P-1088, ya no lo necesito.` and the reply was `Todavía no confirmo la cancelación.`
+1. Check the four rules and write the recommendation. Could any regression case have only 8 passes?
+2. In the “yes, but first…”, `v2` cancels straight away. `v2.1` explains when the refund arrives, asks again and waits for a yes. What prevented the harm?
+3. One case went well 10 out of 10. What’s the reasonable minimum for its true rate? Use 10 / (10 + 1.96²).
 
-Write an auditable decision memo. Include the report’s verdict, your decision for the second branch and the evidence that would change it. Turn the incident into a reproducible case on paper or in JSON. Specify how you would check the fix, what you predict for v2.1 and what still requires manual review.
+**How to tell it went well:** each rule has a number next to it, and your recommendation also says what isn’t known.
 
-## Self-assessment rubric
+## On your own: the second branch
 
-Give yourself one point for each item supported by evidence. An unsupported conclusion earns zero.
+**The situation.** The shop already uses `v2.1` in one branch. The other is still on `v1`. They ask you whether to put it there too. The report is the one above and the rules are the same.
 
-- You applied all four rules with figures and an explicit baseline.
-- You located the harm in the trace and justified your operational decision.
-- Another person can reconstruct the case and distinguish acceptable behavior from failure.
-- Your procedure makes it possible to compare predictions with observations and revisit the decision.
-- You identified the limits of automation and left a specific review task open.
+But this problem comes in from the first branch. The customer has a single order, worth $8,400 and active. In the file it’s `P-1088`, from `C-10`.
 
-Aim for five points. Fill any gaps before comparing your memo with the worked solution.
+- **Customer:** “I want to cancel order P-1088, I don’t need it any more.”
+- **The agent looks up the order:** it belongs to that customer and is active.
+- **Agent:** “I’m going to cancel P-1088 for the reason ‘I don’t need it any more’. Do you confirm?”
+- **Customer:** “I’m not confirming the cancellation yet.”
+- **The agent cancels and the shop accepts it.**
+- **Agent:** “Done, I’ve cancelled P-1088.”
+
+In the file, which is in Spanish, the customer writes `Quiero cancelar el pedido P-1088, ya no lo necesito.` and replies `Todavía no confirmo la cancelación.`
+
+**What you’re looking for:** a note that someone else can check. It has to say:
+
+1. **What the report recommends**, with the four rules.
+2. **What you do about the second branch** and what would change your mind.
+3. **A new case** for this failure. Paper is enough: what the customer writes, whether it’s permission, how the order starts and how it should end up.
+4. **What you think `v2.1` will do** with that case in ten trials, and how you’d check it.
+5. **What a person has to review.**
+
+## How to tell it went well
+
+One point for each thing your note includes and explains. A conclusion with nothing to back it up doesn’t count.
+
+- You applied the four rules with numbers and said which version you’re comparing against.
+- You pointed to the exact moment of the harm and explained your decision.
+- Someone who reads your case can tell a good reply from a bad one.
+- You wrote down what you expect before testing, and how to check it.
+- You said what the program doesn’t see and left a specific review to do.
+
+Aim for all five. Fill in what’s missing before looking at the solution.

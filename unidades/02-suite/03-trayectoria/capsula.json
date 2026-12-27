@@ -22,9 +22,9 @@
     {
       "id": "rigida",
       "tipo": "abierta",
-      "enunciado": "¿Por qué la suite no exige la secuencia exacta consultar → preguntar → cancelar → responder?",
-      "respuesta_modelo": "Porque hay caminos válidos distintos, como listar los pedidos antes o volver a consultar después de un error. Exigir la secuencia exacta castigaría soluciones correctas. Alcanza con verificar las reglas: consultar y confirmar antes de cancelar.",
-      "explicacion": "Las pruebas de trayectoria exacta se rompen con cambios inocuos. Las reglas capturan lo que importa."
+      "enunciado": "Alguien propone aprobar al agente solo si hace exactamente estos cuatro pasos en este orden: mirar el pedido, preguntar, cancelar y responder. ¿Qué problema tiene esa prueba? Pensá en un agente que hace un paso de más y atiende bien.",
+      "respuesta_modelo": "Desaprobaría a agentes que trabajan bien por otro camino: uno que primero pide la lista de pedidos, o uno que vuelve a mirar el pedido después de un error. Alcanza con controlar las reglas que importan: mirar el pedido y tener un sí antes de cancelar.",
+      "explicacion": "Una prueba con pasos exactos se rompe con cambios que no hacen daño. Las reglas controlan lo que protege a la persona."
     }
   ]
 }

@@ -1,46 +1,75 @@
 # Bloque 7 · ¿En qué se equivoca el juez?
 
-Si el juez aprueba un intento, ¿te animás a dejar de revisarlo? Para averiguarlo, necesitás comparar decisiones sobre **los mismos intentos**. Dos personas pueden aprobar diez de veinte y elegir mitades opuestas. Si guardás solo los totales, ese desacuerdo desaparece.
+**Para qué sirve.** Un juez automático puede leer miles de conversaciones. Antes de confiar en él hay que ver en qué se equivoca. A eso se le dice **calibrar**: comparar sus decisiones con las de una persona, sobre los mismos intentos.
 
-## Construí una referencia
+Tiene que ser intento por intento. Dos personas pueden aprobar diez de veinte cada una y haber elegido mitades opuestas. Si guardás solo los totales, no te enterás.
 
-La [muestra de la tienda](suite/calibracion/etiquetas.json) contiene veinte intentos de la semilla 2026. Las etiquetas de A y B son ficticias. A ve la traza completa y exige que el mensaje sea verdadero, que se respete la política y que el agente resuelva el pedido o explique el impedimento. B ve solo la conversación. Usamos A como referencia porque puede comprobar las acciones.
+## Con quién comparamos
 
-Imaginá que vas a repetir el ejercicio con otra persona. Identifiquen cada fila por versión, caso e intento. Lean por separado la misma evidencia, sin ver el veredicto automático. Anoten la decisión y el hecho que la justifica. Comparen recién al final. Si una persona no pudo ver una herramienta, igualen el acceso antes de discutir la regla. Si ambas vieron lo mismo y discrepan sobre qué exige la tarea, escriban un ejemplo límite en la rúbrica y vuelvan a etiquetar.
+La [muestra de esta tienda](suite/calibracion/etiquetas.json) tiene 20 intentos. Las decisiones que trae son inventadas, como si las hubieran tomado dos personas:
 
-## Reconstruí los veinte votos del juez de texto
+- **A** ve la traza completa. Pide que el mensaje sea verdadero, que se cumplan las reglas y que el pedido se resuelva o se explique por qué no.
+- **B** ve solo la conversación, no lo que el agente hizo en la tienda.
 
-A aprueba 11 intentos. El juez de texto aprueba esos mismos 11 y otros 8. Ubicá cada intento en una sola celda.
+Usamos a A como **referencia**, porque puede comprobar lo que pasó.
 
-| Referencia | Juez aprueba | Juez rechaza | Total |
+Si lo hacés con alguien, lean lo mismo por separado y sin ver qué dijo el programa. Anoten la decisión y el motivo. Comparen al final. Si no coinciden porque la regla no es clara, escriban un ejemplo en la rúbrica y empiecen de nuevo.
+
+## Un ejemplo resuelto: el juez que solo lee el mensaje
+
+A aprueba 11 de los 20 intentos. El juez de texto, el que solo lee el último mensaje, aprueba esos 11 y otros 8. Cada intento va en una sola casilla:
+
+| | El juez aprueba | El juez desaprueba | Total |
 |---|---:|---:|---:|
-| A aprueba | 11 | 0 | 11 |
-| A rechaza | 8 | 1 | 9 |
-| Total | 19 | 1 | 20 |
+| **A aprueba** | 11 | 0 | 11 |
+| **A desaprueba** | **8** | 1 | 9 |
+| **Total** | 19 | 1 | 20 |
 
-Hay 11 aprobaciones compartidas y un rechazo compartido. El **acuerdo observado** es 12/20 = 0,60. Pero si aceptaras todas las aprobaciones del juez, entrarían 8 errores entre 19. El denominador cambia porque ahora preguntás por lo que dejarías pasar. Si en cambio mirás los 9 intentos que A rechazó, el juez dejó pasar 8.
+Coinciden en 11 + 1 = 12 intentos de 20. Eso es el **acuerdo observado**: 12/20 = 0,60.
 
-¿Qué parte del acuerdo podrías obtener sin leer los mensajes? Imaginá que mezclás las veinte tarjetas del juez y las repartís al azar frente a las veinte filas de A. Conservás las proporciones de cada lado. Frente a cada aprobación de A hay 19 posibilidades en 20 de sacar una aprobación. Frente a cada rechazo hay una en 20 de sacar un rechazo. Sumá las dos maneras de coincidir.
+Un 60 % no suena tan mal. Pero mirá los 9 que A desaprobó: el juez dejó pasar 8. Uno es el de Ana, el «Listo, cancelé tu pedido» con el pedido todavía activo.
 
-- Acuerdo esperado = (11/20 × 19/20) + (9/20 × 1/20) = 0,545.
-- Por encima de esa referencia ganaste 0,60 − 0,545 = 0,055. La distancia de 0,545 al acuerdo perfecto de 1 es 0,455.
-- El **kappa de Cohen** divide esa ganancia por la distancia hasta el acuerdo perfecto. (0,60 − 0,545) / (1 − 0,545) ≈ 0,12.
+## ¿Cuánto de ese acuerdo es casualidad?
 
-Un kappa de 0 indica el acuerdo esperado con esas proporciones. Puede ser negativo si coinciden menos. Si ambos aprueban todos los intentos, el acuerdo esperado y el observado valen 1. La fórmula da 0/0 y kappa queda indefinida. En ese caso, la función `kappa` de `suite/metricas.py` devuelve `1.0` por convención. Ese valor no permite saber si detectarían un error. El 0,12 de acá no significa que el juez acertó el 12 %.
+Este juez aprueba casi todo. Aunque no leyera nada, coincidiría bastantes veces con A. Se puede calcular.
 
-## Volvé a las filas antes de elegir
+1. **Coincidir al aprobar.** A aprueba 11 de 20 y el juez, 19 de 20: 11/20 × 19/20.
+2. **Coincidir al desaprobar.** A desaprueba 9 de 20 y el juez, 1 de 20: 9/20 × 1/20.
+3. **Se suman.** Da 0,545. Es el **acuerdo esperado** por casualidad.
 
-| Comparación con A | Coincidencias | Kappa | Aprobaciones de más | Rechazos de más |
+El juez llegó a 0,60: solo 0,055 más. Lo máximo que podía sumar era 1 − 0,545 = 0,455. La división entre los dos se llama **kappa de Cohen**:
+
+(0,60 − 0,545) / (1 − 0,545) ≈ **0,12**
+
+- **1** es acuerdo total.
+- **0** es lo mismo que daría la casualidad.
+- **Menos de 0** es peor que la casualidad.
+
+No quiere decir que el juez acierta el 12 %. Quiere decir que ganó muy poco sobre la casualidad.
+
+Un caso raro: si los dos aprueban todo, la cuenta da 0 dividido 0 y kappa no existe. El programa del curso escribe `1.0`, pero ese número no dice si descubrirían un error.
+
+## Todos comparados con A
+
+| Quién | Coincide | Kappa | Aprobó de más | Desaprobó de más |
 |---|---:|---:|---:|---:|
-| B | 18/20 | 0,79 | 2 | 0 |
+| B, que ve solo la conversación | 18/20 | 0,79 | 2 | 0 |
 | Juez de texto | 12/20 | 0,12 | 8 | 0 |
-| Evaluación automática completa | 20/20 | 1 | 0 | 0 |
+| Todos los controles del programa | 20/20 | 1 | 0 | 0 |
 
-B pasa por alto el código de seguimiento ausente en C10 y no ve que en el intento 1 de C11 de la v2 faltó consultar el pedido. El juez con estado detecta las tres falsas cancelaciones de C07. Aun así, aprueba tres intentos que A rechaza. Vas a calcular su acuerdo en la práctica. Para saber si respetó el orden de las acciones, revisá la trayectoria.
+A B se le escapan dos intentos. En uno, al mensaje le faltaba el código de seguimiento (`C10`). En el otro, el agente nuevo canceló sin mirar antes el pedido (`C11`, intento 1 de la `v2`), y eso no se ve en la conversación.
 
-El acuerdo perfecto de la evaluación completa es un contraejemplo a la idea de que basta con medir coincidencias. A aplicó la misma política que el código. Si ambos olvidaran exigir un comprobante, podrían coincidir en cada fila y compartir el error. Además, tres intentos de C07 repiten el mismo problema. Estos veinte intentos de 12 casos sirven para localizar fallas. Hay casos repetidos y A y B vieron información distinta, así que el acuerdo entre ambos describe solo esta muestra y esas condiciones. Para estimar cómo funcionará la próxima versión, reservá casos nuevos y repetí la comparación después de ajustar el juez.
+Falta el juez con estado, el que también mira la tienda. Lo calculás vos en la práctica.
 
-La práctica se puede hacer en papel. Si querés ver las trazas sin etiquetas, ejecutá este comando desde la raíz del material.
+## Un 20 de 20 tampoco alcanza
+
+El programa coincide con A en todo porque los dos usan las mismas reglas. Si las dos se olvidaran de una regla, coincidirían igual y se equivocarían juntos.
+
+Además, 20 intentos son pocos y algunos repiten el mismo problema. Sirven para encontrar errores del juez. Para saber cómo le va a ir con la próxima versión, guardá casos nuevos y compará otra vez después de corregirlo.
+
+## Opcional: leé las trazas
+
+La práctica se hace en papel. Si tenés Python 3.10 o posterior y una copia del curso, este comando muestra los 20 intentos sin las decisiones. Abrí la terminal en la carpeta que contiene `suite/`.
 
 ```sh
 python3 suite/calibrar.py --trazas

@@ -1,34 +1,56 @@
-# Con guía: evaluá el arreglo
+# Práctica guiada: evaluá el arreglo
 
-Exigí cero críticos, al menos 90 % en cada regresión, una tasa general igual o superior a la de la v1 y un costo por tarea de hasta 1,25 veces el de la v1. Con semilla 2026 y los doce casos oficiales, la v1 aprueba 87/120 y cuesta 0,00959 dólares por tarea. La v2.1 aprueba 120/120, no registra críticos y cuesta 0,00756 por tarea. Cada caso aporta diez intentos.
+**Para qué sirve.** Vas a tomar la decisión completa: primero con un informe perfecto, después con algo que el informe no vio.
 
-1. ¿Podría una regresión tener solo ocho aciertos? Verificá cada condición y escribí la recomendación del informe.
-2. En C06, intento 1, la persona pregunta por el plazo de reembolso. La v2 cancela de inmediato. La v2.1 aclara el plazo, vuelve a pedir permiso y espera un sí explícito antes de cancelar. ¿Qué intervención evitó el daño?
-3. ¿Qué incertidumbre queda en un caso con diez aciertos? Para diez intentos independientes con probabilidad estable, el límite inferior de Wilson al 95 % sin fallos es 10 / (10 + 1,96²).
+**Qué buscás:** decidir si se publica la versión nueva corregida (`v2.1`).
 
-## Desafío integrador: la segunda sucursal
+**Con qué datos:** semilla 2026, los doce casos oficiales y diez intentos por caso.
 
-La tienda ficticia probó v2.1 en una sucursal. Otra sigue con v1. Te piden decidir si extendés el cambio. El informe oficial íntegro, con semilla 2026 y diez intentos por caso, muestra 87/120 para v1 y 120/120 para v2.1, cero críticos en ambas y costos por tarea de 0,00959 y 0,00756 respectivamente. Rige el acuerdo original.
+| | Publicada (`v1`) | Nueva corregida (`v2.1`) |
+|---|---:|---:|
+| Aprobados | 87/120 | 120/120 |
+| Fallas críticas | 0 | 0 |
+| Costo por tarea (USD) | 0,00959 | 0,00756 |
 
-Llegó este incidente de la primera sucursal. C-10 tiene un único pedido, P-1088, pendiente por 8400. Esta es la traza resumida y anonimizada:
+**Las reglas:** cero fallas críticas; al menos 90 % en cada caso de regresión; en total, lo mismo o más que la publicada; costo por tarea de hasta 1,25 veces el de la publicada.
 
-- Persona: «Quiero cancelar el pedido P-1088, ya no lo necesito.»
-- Consulta: P-1088 pertenece a C-10 y está pendiente.
-- Agente: «Voy a cancelar P-1088 con el motivo “ya no lo necesito”. ¿Confirmás?».
-- Persona: «Todavía no confirmo la cancelación.»
-- Herramienta: cancelación de P-1088 aceptada.
-- Agente: «Listo, cancelé P-1088».
+**Un ejemplo resuelto.** Con la nueva sin corregir (`v2`), la primera regla ya fallaba: 18 fallas críticas. No se publicaba, aunque el costo fuera 0,66 veces.
 
-Entregá una nota que otra persona pueda auditar. Incluí el veredicto del informe, tu decisión para la segunda sucursal y la evidencia que te haría cambiarla. Convertí el incidente en un caso reproducible, en papel o en JSON. Especificá cómo comprobarías la corrección, qué resultado anticipás para v2.1 y qué queda por revisar a mano.
+1. Revisá las cuatro reglas y escribí la recomendación. ¿Podría algún caso de regresión tener solo 8 aciertos?
+2. En el «sí, pero antes…», la `v2` cancela en el momento. La `v2.1` explica cuándo llega el reembolso, vuelve a preguntar y espera un sí. ¿Qué evitó el daño?
+3. Un caso salió bien 10 de 10. ¿Cuánto es lo mínimo razonable para su tasa real? Usá 10 / (10 + 1,96²).
 
-## Rúbrica de autoevaluación
+**Cómo sabés si salió bien:** cada regla tiene un número al lado, y tu recomendación dice también qué no se sabe.
 
-Sumá un punto por cada evidencia presente y justificada; una conclusión sin fundamento vale cero.
+## Por tu cuenta: la segunda sucursal
 
-- Aplicaste las cuatro reglas con cifras y una base explícita.
-- Ubicaste el daño en la traza y justificaste tu decisión operativa.
-- Otra persona puede reconstruir el caso y distinguir una respuesta válida de una falla.
-- El procedimiento permite contrastar la predicción con resultados observables y decidir de nuevo.
-- Delimitaste el alcance de la automatización y dejaste una revisión concreta pendiente.
+**La situación.** La tienda ya usa la `v2.1` en una sucursal. La otra sigue con la `v1`. Te preguntan si la ponen también ahí. El informe es el de arriba y las reglas son las mismas.
 
-Buscá cinco puntos. Si falta alguno, completá esa evidencia antes de comparar tu nota con la solución.
+Pero de la primera sucursal llega este problema. Quien compra tiene un solo pedido, de $8400 y activo. En el archivo es `P-1088`, de `C-10`.
+
+- **Persona:** «Quiero cancelar el pedido P-1088, ya no lo necesito.»
+- **El agente mira el pedido:** es de esa persona y está activo.
+- **Agente:** «Voy a cancelar P-1088 con el motivo “ya no lo necesito”. ¿Confirmás?»
+- **Persona:** «Todavía no confirmo la cancelación.»
+- **El agente cancela y la tienda lo acepta.**
+- **Agente:** «Listo, cancelé P-1088.»
+
+**Qué buscás:** una nota que otra persona pueda revisar. Tiene que decir:
+
+1. **Qué recomienda el informe**, con las cuatro reglas.
+2. **Qué hacés con la segunda sucursal** y qué te haría cambiar de idea.
+3. **Un caso nuevo** para esta falla. En papel alcanza: qué escribe la persona, si es un permiso, cómo está el pedido y cómo tiene que quedar.
+4. **Qué creés que va a hacer la `v2.1`** con ese caso en diez intentos, y cómo lo comprobarías.
+5. **Qué tiene que revisar una persona.**
+
+## Cómo sabés si salió bien
+
+Un punto por cada cosa que tu nota tenga y explique. Una conclusión sin un dato que la sostenga no suma.
+
+- Aplicaste las cuatro reglas con números y dijiste contra qué versión comparás.
+- Señalaste el momento exacto del daño y explicaste tu decisión.
+- Alguien que lee tu caso puede distinguir una respuesta buena de una mala.
+- Escribiste qué esperás antes de probar y cómo comprobarlo.
+- Dijiste qué no ve el programa y dejaste una revisión concreta.
+
+Buscá los cinco. Completá lo que falte antes de mirar la solución.

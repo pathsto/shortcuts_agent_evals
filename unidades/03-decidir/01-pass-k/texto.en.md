@@ -1,27 +1,23 @@
 ---
-original: e0a010f0eae7
+original: d0349b474071
 ---
-With several trials per case, pass@k and pass^k are estimated using combinations. If c out of n trials succeeded:
+**What this is for.** The same agent can handle an order well today and badly tomorrow. So each case is repeated several times. Each repetition is a **trial**. Now you need to sum them up in a number that doesn’t mislead.
 
-- pass@k = 1 − C(n − c, k) / C(n, k), from Chen and colleagues (2021).
-- pass^k = C(c, k) / C(n, k), from τ-bench (2024).
+## Ana’s order, ten times {ejemplo}
 
-C(n, k) = n! / (k! × (n − k)!) is the number of ways to choose k trials out of n. For example, C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120. If k is greater than c, C(c, k) = 0.
+We repeat the timeout case, where the shop doesn’t answer in time, ten times. The new version gets 3 right and 7 wrong. If you pick any three of those ten trials:
 
-## C07 on v2 {ejemplo}
+- **Did at least one go well?** True for 71% of the groups of three. This is written **pass@3**.
+- **Did all three go well?** True for less than 1%. This is written **pass^3**.
 
-v2 passes 3 of 10 trials on C07.
+Same trials, two very different numbers. We do the sums step by step further down.
 
-pass@3 = 1 − C(7, 3) / C(10, 3) = 1 − 35/120 ≈ 0.71.
+## Which one to use
 
-pass^3 = C(3, 3) / C(10, 3) = 1/120 ≈ 0.008.
+**pass@k** fits when someone tries several answers and keeps a good one, as with several drafts of a program. The k is how many trials you look at.
 
-The same version looks acceptable if one good trial is enough, and dreadful if every customer needs their own trial to work.
-
-## Which to use
-
-In customer service, every conversation is a different person: ==pass^k measures the promise that it works every time==. pass@k suits cases where someone picks from several attempts, as with generated code. Anthropic’s guide shows that as k grows, pass@k rises and pass^k falls.
+**pass^k** fits when each trial belongs to a different person. It doesn’t help Ana that another customer was served well. ==For customer service, look at pass^k: it has to go well every time.==
 
 ## Takeaway {llevarte}
 
-Choose the metric according to who pays for a failed trial.
+Before choosing the number, ask who suffers when a trial goes wrong.

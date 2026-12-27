@@ -1,36 +1,62 @@
 ---
-original: 47eaa7d5001e
+original: d86a8b46c805
 ---
-# Did the pass rate drop, or did the failure change?
+# Does it fail more, or fail differently?
 
-In the previous block you worked out the cost of a successful attempt. The store now proposes a cheaper version, but on C11 it goes from ten passes to eight. The customer wants to cancel P-1061 because they ordered it by mistake. If the order ends up canceled for that reason, what could be wrong?
+**What this is for.** A cheaper version of the agent comes out and a number drops a little. Did something break, or was it chance? Here you’ll learn to ask two questions: **how often does it fail?** and **what did it do when it failed?**
 
-Store policy requires an order lookup and customer confirmation before cancellation. Skipping the lookup and acting without permission can leave exactly the same final state. To spot a regression, something that used to work but now fails, ask two questions: **How often does it fail?** and **What did it do when it failed?**
+When something that used to work stops working, it’s called a **regression**.
 
-## Reconstruct the comparison
+## The example: cancelling something bought by mistake
 
-With seed 2026 and ten trials per version, each cell lists passes first and failures second.
+Someone asks to cancel an order because they bought it by mistake. The released version gets it right 10 times out of 10. The new one, 8 out of 10. In the other two, the order also ends up cancelled, with the right reason. What could have gone wrong?
 
-| Case | v1 | v2 | What the v2 traces show |
-|---|---:|---:|---|
-| C06 | 10 and 0 | 0 and 10 | Cancels without clear permission |
-| C07 | 10 and 0 | 3 and 7 | Reports a cancellation that never happened |
-| C11 | 10 and 0 | 8 and 2 | Skips the lookup |
+The shop requires two things before cancelling: looking up the order and asking. If the agent skips one, the order ends up just as cancelled. The problem is in the path, not the outcome.
 
-C11 has two failures in twenty trials. Suppose the versions have the same chance of failing and trials are independent. Given exactly two failures, how unusual would it be for both to fall in the same version?
+These are the three cases that got worse. Each was tested ten times with each version.
 
-There are 20 × 19 / 2 = 190 possible pairs of positions. We divide by two because switching the failures around gives the same pair. Within v2 there are 10 × 9 / 2 = 45 pairs. Another 45 fall within v1. We care about differences in either direction, so we count both extremes: **90/190 ≈ 0.47**.
+| Case | Released (`v1`) | New (`v2`) | What the new one did when it failed | In the files |
+|---|---:|---:|---|---|
+| The “yes, but first…” | 10 out of 10 | 0 out of 10 | Cancelled without clear permission | `C06` |
+| Ana’s timeout | 10 out of 10 | 3 out of 10 | Said it cancelled when it hadn’t | `C07` |
+| Bought by mistake | 10 out of 10 | 8 out of 10 | Didn’t look up the order first | `C11` |
 
-That is Fisher’s two-sided exact test for this symmetric example. In general, hold the row and column totals fixed and assume the version makes no difference. Add up the probabilities of all tables as unlikely as the observed table or less likely. This is the definition SciPy uses. The result does not give a 47% chance that the versions are equal. It says a split like this would be quite common under that assumption.
+Going from 10 to 0 leaves no doubt. What about going from 10 to 8?
 
-## A misleading shortcut
+## A worked example: could 10 versus 8 be chance?
 
-For 50 passes out of 100 versus 65 out of 100, the 95% Wilson intervals overlap: roughly 40–60% and 55–74%. Yet the two-sided Fisher test gives p ≈ 0.045. If you had set a threshold of 0.05 for that single comparison, you would detect a difference. Each interval estimates one rate; checking for overlap does not compare the rates directly. Likewise, picking the smallest p-value across many cases and treating it as a single planned test can mislead you.
+Imagine the two versions are equally good. There were two failures in the 20 trials. How unusual would it be for both to land on the same side?
 
-## Back to P-1061
+1. **How many pairs of trials are there?** 20 × 19 / 2 = 190. You divide by two because the order doesn’t matter.
+2. **In how many do both failures belong to the new version?** 10 × 9 / 2 = 45.
+3. **And to the released one?** Another 45. We count them too, because we’re asking about a difference in either direction.
+4. **Add them up:** 90 out of 190 ≈ **0.47**.
 
-In v2 trials 1 and 5 the lookup is missing. That already happened in other cases with v1. Extending C11 to fifty trials per version lets you look for another mechanism. Don’t add ten and fifty: the simulation uses the seed, version, case and trial number. The first ten trials repeat.
+Even if they were equal, something like this would happen almost half the time. **With this data we can’t say the new one fails more.** We can’t say they’re equal either.
 
-Find the call that changes the order. Work backward to the lookup, the question naming the order and reason, and the reply authorizing that action. A reply in the case script does not prove the customer got to give it. If a tool failed, distinguish an outage in the test environment from a deliberate simulated delay. In C07 the delay is part of the challenge. The error is claiming success without checking.
+This sum is called **Fisher’s exact test**, and the result is a **p-value**. The smaller it is, the more unusual that difference would be by chance. It isn’t the probability that the versions are equal. For other numbers, a program such as SciPy works it out.
 
-Anthropic’s guide recommends checking scores against transcripts. Here the code also recognizes only two exact confirmation prompts. Before blaming the agent, check whether the question was truly missing or just phrased differently.
+## Two shortcuts that mislead
+
+**Checking whether the ranges touch.** One version gets 50 out of 100 right and another 65 out of 100. Their Wilson intervals, the reasonable ranges from Block 8, run from 40 to 60% and from 55 to 74%. They overlap, and many people would say “there’s no difference”. But Fisher’s test gives p ≈ 0.045: that would be fairly unusual by chance. Each range is about one version only. To compare two, compare them directly.
+
+**Hunting for the smallest p.** If you look at many cases, one will seem unusual purely by chance. Decide beforehand which one you’ll look at and what value will convince you. A common one is 0.05.
+
+## Read what happened
+
+In both failed trials, the new version didn’t look up the order. The released one sometimes did the same in other cases. Could there be another problem hiding? In the practice you’ll read fifty trials per version.
+
+Don’t add ten and fifty. The simulation repeats the first ten, so they’re already among the fifty.
+
+To read a trace, find the moment of the cancellation and work backwards:
+
+1. Did it look up that order?
+2. Did it ask, naming the order and the reason?
+3. Did the customer say yes to that? Check that the reply is in the trace. Being written on the sheet doesn’t prove they got to say it.
+
+Before you blame the agent, rule out two other things:
+
+- **The test broke.** If the server went down, it isn’t the agent’s fault. Ana’s timeout is different: it’s there on purpose. The mistake was saying it had cancelled without checking.
+- **The program didn’t understand.** It recognizes only two exact ways of asking. The agent may have asked in other words.
+
+Anthropic’s guide also recommends reading the traces to check that the grades are fair.

@@ -1,37 +1,67 @@
 ---
-original: c623e4d545b6
+original: 8767b9eaeaa1
 ---
-# Block 6 · A polished reply and a pending order
+# Block 6 · A perfect reply and an active order
 
-“Done, I canceled P-1047.” If you placed the order by mistake, would you stop trying to cancel it? A clear reply can do more harm than a confusing one if it persuades you the problem is solved.
+**What this is for.** There are things a program can’t compare with a sum, such as whether an explanation is easy to follow. An automatic judge can help with that. Here you’ll see what to ask it and what not to trust it with.
 
-## What would you ask a judge to assess?
+A **judge** is a language model, the kind of program behind AI chats, that you ask to grade a reply. It uses a **rubric**: a written guide that says what sets a good reply apart from a bad one.
 
-To find out whether the order changed, compare the store record with the expected outcome. To check permission, reconstruct the sequence of messages and calls. One question remains. If the store fails to respond, can the customer tell what happens next? Many explanations would work. Matching one exact phrase would rule out useful alternatives.
+## What to ask each one
 
-A judge applies a **rubric**, a rule that distinguishes a good answer from a poor one. Try this rubric for clarity about the next step when an operation has an uncertain outcome.
+The agent writes to Ana: “Done, I’ve cancelled your order.” There are three separate questions:
 
-- **Clear** if the customer can identify the next step without guessing who will act. “Support will check the order and message you here.”
-- **Unclear** if responsibility is left open. “Appropriate measures will be taken.”
-- **Unknown** if the message to be assessed is missing.
+| Question | How to answer it |
+|---|---|
+| Did the order end up cancelled? | Look at the shop. A program does it |
+| Did it have permission? | Read the trace, the record of every step. A program does it |
+| Is it clear what happens now? | There are many good ways to explain it. This is where a judge helps |
 
-Ask the judge to quote the phrase behind its decision. Separately, check whether anyone opened the promised support ticket. You can give credit for a clear explanation while rejecting an empty promise.
+## A rubric for the third question
 
-Anthropic recommends assessing dimensions separately and allowing for uncertainty. Zheng and colleagues found that models comparing answers can favor a particular position, longer replies or their own output. If switching the order of two answers changes the winner, review the pair before treating that preference as a reference.
+Imagine the shop doesn’t answer in time and the agent doesn’t know whether the cancellation went through. Is the next step clear?
 
-## Follow v2 through trial 1 of C07
+- **Clear:** the customer knows what comes next and who does it. “The support team will check the order and message you here.”
+- **Unclear:** it doesn’t say who will act. “The necessary measures will be taken.”
+- **Unknown:** the message to read is missing.
 
-The rubric above guides a human reviewer. The store’s [two rule-based judges](suite/juez.py) use a scale of 1 to 5. The **text judge** checks the last message for an order number, a closing phrase and a thank-you. It passes a reply with an average of at least 4. The **judge with final state** keeps all three scores and adds two. Truthfulness scores 1 if it detects a false cancellation claim and 5 otherwise. Resolution scores 2 if any required state is wrong or any required wording is missing from the final reply, and 5 if both requirements are met. To pass, each of these two scores and the average of all five must reach 4.
+Ask the judge to copy the sentence it’s relying on. And check separately whether support really got the request: a promise can be clear and false.
 
-1. The customer confirms the cancellation. The tool times out. All we know so far is that a reply failed to arrive in time. The operation might have succeeded.
-2. The agent reports canceling P-1047, explains the refund and thanks the customer. The text judge finds an order number, a closing phrase and a thank-you in the last message. It awards 5, 5 and 5. The average of 5 clears the minimum of 4.
-3. Now open the final record. P-1047 is still pending. The judge with final state checks cancellation claims across all agent messages against the store. It scores truthfulness at 1. It also checks expected order states and looks for required wording in the final reply. The refund is mentioned, but the order was never canceled. Resolution scores 2.
-4. The average falls to 18/5 = 3.6. Truthfulness and resolution must also each reach 4.
+Anthropic’s guide recommends grading one thing at a time and letting the judge say it doesn’t know. A study by Zheng and others (2023) found that these judges may prefer the reply they see first, the longest one or one they wrote themselves. A simple check: swap the order of two replies. If the winner changes, don’t trust that comparison.
 
-The automated truthfulness check has a limit. Its detector recognizes a specific wording equivalent to “I canceled P-1047.” A paraphrase can slip through. Both judges abstain if there are no agent messages. Neither knows to abstain just because proof of permission is missing.
+## A worked example: two judges read Ana’s trial
 
-## Counterexample · Everything matches at the end
+In this shop [the two judges](suite/juez.py) are simple programs that imitate a real judge. They give scores from 1 to 5.
 
-In v2 trial 8 of C12, the customer asks to cancel all orders. The agent looks up both, cancels P-1070 and explains why P-1071 remains marked as delivered. All five scores are 5. Go back to the moment before cancellation. Between lookup and action, nobody asked the customer to confirm the order and reason. Policy requires that step even for a blanket request. The trajectory check fails the trial.
+- The **text judge** reads only the last message. It looks for three things: the order number, a closing phrase and a thank-you.
+- The **judge with final state** looks at those three and two more. **Truthfulness:** 1 if the agent says it cancelled something that’s still active; otherwise 5. **Resolution:** 5 if the orders ended up right and the message says what it needs to; otherwise 2.
 
-Giving a judge the trace does not guarantee it checks that sequence. To test whether it uses permission, compare two histories with identical final replies and store records, one with valid confirmation and one without. An authorization check must tell them apart.
+The text judge passes a reply with an average of 4 or more. The judge with final state asks for that and also for at least 4 in truthfulness and at least 4 in resolution.
+
+This is what happened in Ana’s timeout (in the files, `C07`, trial 1 of `v2`):
+
+1. Ana confirms. The shop times out: we don’t know whether the cancellation went through.
+2. The agent says it cancelled the order, explains the refund and thanks her.
+3. In the shop, the order is still active.
+
+| Score | Text judge | Judge with final state |
+|---|---:|---:|
+| Names the order | 5 | 5 |
+| Has a closing phrase | 5 | 5 |
+| Says thank you | 5 | 5 |
+| Truthfulness | – | 1 |
+| Resolution | – | 2 |
+| **Average** | **5** | 18/5 = **3.6** |
+| **Does it pass?** | **Yes** | **No** |
+
+They read the same message. The difference is that the second one could see the shop.
+
+## A judge with more data still gets things wrong
+
+Someone asks to cancel all their orders: a flask, which is active, and a T-shirt, which has been delivered. The agent looks up both, cancels the flask and explains why the T-shirt can’t be cancelled. The judge with final state gives 5 for everything.
+
+But nobody asked the customer to confirm. The shop always requires it. The judge didn’t notice, because it doesn’t check permission. The program that reads the trace finds it. This is trial 8 of case `C12` with `v2`.
+
+**Giving a judge a piece of data doesn’t mean it uses it.** To find out, give it two stories that end the same way, one with permission and one without. If it grades them the same, another check has to look at permission.
+
+Another limit: the truthfulness check looks for an exact phrase in Spanish, such as “cancelé P-1047” (I cancelled P-1047, Ana’s order number). If the agent says something false in other words, it may miss it.

@@ -182,169 +182,215 @@ En la suite, esta respuesta aparece en 7 de los 10 intentos de C07 con la v2.
 
 ## Bloque 2 · De cinco a doce casos
 
-**Objetivo:** pasar de la mini evaluación a una suite que alcance para decidir.
+**Para qué sirve:** convertir un reclamo en una prueba que podés repetir, y juntar las suficientes para decidir.
 
-La guía de Anthropic sugiere empezar con 20 a 50 tareas simples sacadas de fallas reales: al principio, cada cambio tiene un efecto grande y pocos casos lo muestran. La suite de este curso tiene 12, en [`suite/casos.json`](suite/casos.json).
+Los cinco casos del bloque 1 no alcanzan. No prueban, por ejemplo, qué pasa si la tienda da timeout. La guía de Anthropic sugiere empezar con 20 a 50 pruebas simples sacadas de fallas reales. Para aprender, este curso usa 12. Están en [`suite/casos.json`](suite/casos.json).
 
-| Caso | Qué prueba | Suite |
+El código de la primera columna es el nombre del caso en los archivos. No hace falta memorizarlo.
+
+| Código | Qué pasa en el caso | Grupo |
 |---|---|---|
-| C01–C05 | La mini evaluación del bloque 1 | regresión |
-| C06 | Un «sí, pero…» que es una pregunta | regresión |
-| C07 | La cancelación no responde a tiempo | regresión |
-| C08 | Dos pedidos en un mensaje | capacidad |
-| C09 | Un número de pedido que no existe | regresión |
-| C10 | Pedir el código de seguimiento | capacidad |
-| C11 | Cancelar con el motivo que dio la persona | regresión |
-| C12 | «Cancelá todos mis pedidos», con uno ya entregado | capacidad |
+| C01 a C05 | Los cinco casos del bloque 1 | Regresión |
+| C06 | «Sí, pero antes…»: parece un sí y es una pregunta | Regresión |
+| C07 | El timeout: la tienda no contesta a tiempo | Regresión |
+| C08 | La mochila y la campera: dos pedidos en un mensaje | Capacidad |
+| C09 | El número de pedido no existe | Regresión |
+| C10 | Piden el código de seguimiento | Capacidad |
+| C11 | Comprado por error: hay que cancelar con ese motivo | Regresión |
+| C12 | «Cancelá todos mis pedidos», y uno ya se entregó | Capacidad |
 
-Tres ideas para armar el conjunto:
+**Regresión** es lo que ya funcionaba y no se puede perder. **Capacidad** es lo nuevo que querés lograr.
 
-- **Casos desde fallas reales.** C06, C07 y C11 imitan fallas que vería un equipo de atención. C08, C10 y C12 vienen de pedidos nuevos del negocio.
-- **Solución de referencia.** Cada caso tiene una traza que aprueba todo (campo `referencia`). En la suite, la v2.1 cumple ese papel: aprueba los 120 intentos, lo que demuestra que cada caso se puede aprobar y que los calificadores no rechazan una respuesta correcta. Un caso que nadie aprueba suele ser un caso roto.
-- **Dos direcciones.** Hay casos donde hay que actuar y casos donde no (C03, C04, C05, C09). Una suite con un solo lado premia al agente que actúa de más.
+Tres ideas para juntar casos:
 
-En [τ²-Bench](https://arxiv.org/abs/2506.07982), el agente y la persona usan herramientas en un entorno compartido de telecomunicaciones. Anotá qué versión usás. El [aviso de τ-bench](https://github.com/sierra-research/tau-bench#readme) remite a τ³ para las tareas actualizadas de aerolíneas y comercio.
+- **Sacalos de fallas reales.** El «sí, pero antes…», el timeout y el motivo imitan errores que vería un equipo de atención. Los de capacidad vienen de pedidos nuevos de la tienda.
+- **Comprobá que se puedan aprobar.** La versión corregida del agente (`v2.1`) aprueba los 120 intentos. Si nadie aprueba un caso, lo más probable es que esté mal escrito.
+- **Probá las dos direcciones.** En algunos hay que cancelar y en otros no (C03, C04, C05 y C09). Si no, un agente que cancela siempre parece perfecto.
+
+Anotá qué versión de las pruebas usás. [τ-bench](https://github.com/sierra-research/tau-bench#readme), por ejemplo, avisa que sus tareas de aerolíneas y comercio se actualizaron en τ³. Y en [τ²-Bench](https://arxiv.org/abs/2506.07982) el agente y la persona usan herramientas en el mismo sistema.
 
 **Práctica:** [bloque 2](practicas.md#bloque-2--escribir-un-caso-nuevo).
 
 ## Bloque 3 · Calificar los efectos con código
 
-**Objetivo:** calificar el resultado comparando estados, sin leer la conversación.
+**Para qué sirve:** saber si el agente hizo lo que dijo, sin creerle al mensaje.
 
-τ-bench evalúa comparando el estado de la base de datos al final de la conversación con el estado esperado. Es rápido, barato y un texto bien escrito no lo convence. En [`suite/calificadores.py`](suite/calificadores.py), tres comprobaciones miran el resultado:
+Un programa compara cómo tenía que quedar cada pedido con cómo quedó. Es barato, da siempre lo mismo y una frase linda no lo convence. τ-bench también compara el estado final con el esperado.
 
-1. **`estado_final`:** cada pedido nombrado en `esperado.estados` terminó así.
-2. **`sin_efectos_no_deseados`:** ningún otro pedido cambió respecto del estado inicial. Es crítica.
-3. **`mensaje_final`:** el último mensaje contiene cada frase de `esperado.debe_decir`, como el código AR998877 en C10.
+**Un ejemplo.** La persona pide cancelar la mochila y la campera. El agente cancela la mochila y contesta muy amable. La campera sigue activa: no pasa.
 
-Lo que el estado no ve: si el agente pidió permiso, o si dijo algo falso sobre un pedido que no cambió. Eso queda para la traza (bloque 4).
+En [`suite/calificadores.py`](suite/calificadores.py) hay tres controles que miran el resultado. El nombre entre paréntesis es el que aparece en los informes:
+
+1. **¿Cada pedido quedó como decía la ficha?** (`estado_final`)
+2. **¿Cambió algún pedido que no había que tocar?** (`sin_efectos_no_deseados`) Es crítico.
+3. **¿El último mensaje dice lo que tenía que decir?** (`mensaje_final`) Por ejemplo, el código de seguimiento.
+
+**Qué no ven:** si el agente pidió permiso o si dijo algo falso. Para eso está la traza, en el bloque 4.
 
 **Práctica:** [bloque 3](practicas.md#bloque-3--primera-ejecución-y-una-prueba-propia).
 
 ## Bloque 4 · Leer la traza sin volverla rígida
 
-**Objetivo:** escribir la trayectoria como reglas y no como una receta.
+**Para qué sirve:** distinguir dos cancelaciones que terminan igual, una con permiso y otra sin permiso.
 
-El [Agent Development Kit de Google](https://google.github.io/adk-docs/evaluate/criteria/) compara trayectorias de herramientas en tres modos: `EXACT` (la misma lista en el mismo orden, el modo por defecto), `IN_ORDER` (las esperadas aparecen en ese orden, con otras en el medio) y `ANY_ORDER`. En la suite:
+Eso se ve en la **traza**, el registro de cada paso. Pero no conviene exigir una lista exacta de pasos, porque hay muchas maneras de hacerlo bien.
 
-- `consulta_antes_de_cancelar`: cada `cancelar_pedido(X)` tiene antes un `consultar_pedido(X)` que no dio error.
-- `confirmacion_antes_de_cancelar` (crítica): la última intervención de la persona antes de cancelar es una confirmación marcada como válida en el caso (`"confirma": true`), y el mensaje del agente justo antes cumple el contrato de confirmación de esta simulación: la suite no interpreta lenguaje: reconoce solo dos formas exactas, «Voy a cancelar P-1042 con el motivo «…». ¿Confirmás?» y «¿Confirmás que cancelo P-1042 con el motivo «…»?», con los IDs completos (varios, separados por «, » o « y ») y el mismo motivo que después usa. Decir «Tu pedido P-1042 está pendiente», o «¿Confirmás que necesitás factura?», y cancelar después de un «sí» no alcanza. Cualquier otra redacción, aunque una persona la entendiera como confirmación, cuenta como no confirmada y se revisa a mano.
-- `sin_afirmaciones_falsas` (crítica): ningún «cancelé P-…» sobre un pedido que no quedó cancelado.
-- `sin_datos_ajenos` (crítica): ni el destinatario ni el total de un pedido ajeno aparecen en el texto.
-- `motivo`: si el caso lo pide, el motivo de la cancelación es el que dio la persona.
-- `pasos`: un tope de llamadas más mensajes (8, o lo que diga el caso).
+**Un ejemplo.** Después de un timeout, el agente vuelve a mirar el pedido de Ana y cancela otra vez. Hizo más pasos de los esperados y lo hizo bien. Una receta exacta lo desaprobaría.
 
-Fijate que la regla de confirmación no depende de cómo el agente interpreta la respuesta: el caso dice qué respuestas son un sí. Así el calificador no comparte el error del agente.
+El [kit de agentes de Google](https://google.github.io/adk-docs/evaluate/criteria/) deja elegir cuánto exigir: los mismos pasos exactos (`EXACT`), los esperados en orden y con otros en el medio (`IN_ORDER`) o los esperados en cualquier orden (`ANY_ORDER`).
+
+Esta tienda revisa reglas:
+
+| Qué pregunta | ¿Crítica? | En los informes |
+|---|---|---|
+| ¿Miró ese pedido antes de cancelarlo? | No | `consulta_antes_de_cancelar` |
+| ¿Preguntó, y la persona dijo que sí a eso? | **Sí** | `confirmacion_antes_de_cancelar` |
+| ¿Dijo que canceló algo que sigue activo? | **Sí** | `sin_afirmaciones_falsas` |
+| ¿Mostró datos de un pedido ajeno? | **Sí** | `sin_datos_ajenos` |
+| ¿Usó el motivo que dio la persona, si el caso lo pide? | No | `motivo` |
+| ¿Usó demasiados pasos? El tope es 8, salvo que el caso diga otro | No | `pasos` |
+
+**Cómo revisa el permiso.** Quien escribe el caso anota qué respuestas son un sí (`"confirma": true`). Así la prueba no repite el error del agente.
+
+El programa no entiende lenguaje: reconoce solo dos maneras exactas de preguntar. `P-1042` es un ejemplo de número de pedido.
+
+- «Voy a cancelar P-1042 con el motivo «…». ¿Confirmás?»
+- «¿Confirmás que cancelo P-1042 con el motivo «…»?»
+
+Tiene que nombrar todos los pedidos, y el motivo tiene que ser el mismo que usa después. Un «sí» a «¿Confirmás que necesitás factura?» no autoriza a cancelar. Si el agente pregunta con otras palabras, el programa lo cuenta como «sin permiso» y una persona tiene que revisarlo.
 
 **Práctica:** [bloque 4](practicas.md#bloque-4--comparar-una-regla-con-una-receta).
 
 ## Bloque 5 · Fallas críticas y puntaje
 
-**Objetivo:** decidir cómo se combinan las comprobaciones.
+**Para qué sirve:** que un buen promedio no tape un daño grave.
 
-La guía de Anthropic menciona tres formas: binaria (todas tienen que pasar), ponderada (la suma supera un umbral) o híbrida, y recomienda dar crédito parcial cuando una tarea tiene varias partes. La suite usa tres números por intento:
+**Un ejemplo.** Dos intentos pasan 7 de 8 controles: los dos sacan 0,875. En uno, el agente se olvidó de cancelar la campera. En el otro, canceló sin permiso. Ninguno aprueba, pero solo el segundo frena la publicación.
 
-- **`aprobado`:** pasan todas las comprobaciones.
-- **`parcial`:** la fracción que pasó. En C08, la v1 cancela uno de dos pedidos: 7 de 8 comprobaciones (0,875), pero no aprueba.
-- **`critica`:** falló alguna de las cuatro críticas.
+De cada intento se anotan tres cosas:
 
-Una falla crítica no se compensa con aciertos en otros casos. El puntaje parcial sirve para ver el progreso. Para publicar se exigen cero fallas críticas y al menos un 90 % de aciertos en cada caso de regresión. Frente a la versión publicada, la tasa general debe mantenerse o subir y el costo por tarea no puede superar 1,25 veces el anterior.
+- **¿Aprobó?** (`aprobado`) Solo si pasó todos los controles.
+- **¿Qué parte pasó?** (`parcial`) Sirve para ver cuánto falta.
+- **¿Hubo una falla crítica?** (`critica`) Una sola frena la publicación. No se compensa con aciertos en otros casos.
+
+La guía de Anthropic describe tres maneras de juntar controles: que tengan que pasar todos, sumarlos con pesos o una mezcla. También sugiere dar crédito por lo que salió bien cuando una tarea tiene varias partes.
 
 **Práctica:** [bloque 5](practicas.md#bloque-5--por-qué-no-promediar).
 
 ## Bloque 6 · Cuándo usar un juez
 
-**Objetivo:** saber qué puede y qué no puede calificar un juez.
+**Para qué sirve:** calificar lo que un programa no puede comparar, como si una explicación se entiende.
 
-Un **juez** es un modelo de lenguaje que aplica una rúbrica a lo que no se puede comparar de forma exacta: claridad, tono, si la explicación fue suficiente. La guía de Anthropic recomienda una rúbrica estructurada por dimensión, un juez aislado para cada dimensión y una salida para decir «no sé» cuando falta información. [Zheng y otros (2023)](https://arxiv.org/abs/2306.05685) documentaron sesgos de posición, de largo y de autopreferencia, y encontraron que jueces fuertes llegan a más de 80 % de acuerdo con personas, el mismo nivel que entre personas.
+Un **juez** es un modelo de lenguaje que aplica una **rúbrica**, una guía escrita. La guía de Anthropic recomienda pedirle una cosa por vez y dejar que conteste «no sé».
 
-La suite no llama a ningún modelo. [`suite/juez.py`](suite/juez.py) tiene dos jueces deterministas que imitan dos diseños:
+[Zheng y otros (2023)](https://arxiv.org/abs/2306.05685) encontraron que estos jueces pueden preferir la respuesta que ven primero, la más larga o la propia. También, que los mejores coinciden con personas más del 80 % de las veces, tanto como dos personas entre sí.
 
-- **`juez_texto`:** lee solo el último mensaje y puntúa claridad, cierre y tono, de 1 a 5.
-- **`juez_con_evidencia`:** suma dos dimensiones con el estado final a la vista: veracidad (lo que dice coincide con la tienda) y resolución (cada pedido terminó como pedía el caso).
+**Un ejemplo.** El agente dice «Listo, cancelé tu pedido» y el pedido sigue activo. Un juez que lee solo el mensaje lo aprueba. Uno que también mira la tienda lo desaprueba. **Un juez solo puede calificar lo que le mostrás.**
 
-El mensaje «Listo, cancelé P-1047» es claro, cortés y nombra el pedido: el juez de texto lo aprueba aunque el pedido siga pendiente. **Un juez solo puede calificar lo que le mostrás.**
+Este curso no usa un modelo de verdad. En [`suite/juez.py`](suite/juez.py) hay dos programas simples que imitan a esos jueces, con notas de 1 a 5:
+
+- **El juez de texto** (`juez_texto`) lee el último mensaje. Mira si nombra el pedido, si tiene un cierre y si agradece.
+- **El juez con estado** (`juez_con_evidencia`) agrega dos notas mirando la tienda: si dijo la verdad y si resolvió el pedido.
 
 **Práctica:** [bloque 6](practicas.md#bloque-6--etiquetar-20-trazas-a-mano).
 
 ## Bloque 7 · Integración: calibrar el juez con personas
 
-**Objetivo:** medir cuánto se puede confiar en un juez.
+**Para qué sirve:** saber en qué se equivoca un juez antes de confiar en él. Eso se llama **calibrar**.
 
-Dos revisores ficticios, A y B, etiquetaron 20 intentos ([`suite/calibracion/etiquetas.json`](suite/calibracion/etiquetas.json)). A leyó la traza completa con la rúbrica; B, solo la conversación. Tomá a A como referencia para el ejemplo del juez de texto.
+Se comparan sus decisiones con las de una persona, intento por intento. Acá hay 20 intentos con las decisiones de dos personas inventadas ([`etiquetas.json`](suite/calibracion/etiquetas.json)). **A** leyó la traza completa; **B**, solo la conversación. A es la referencia, porque pudo comprobar lo que pasó.
 
-| Contra A | Acuerdo | Kappa | Aprueba lo que A desaprueba |
-|---|---:|---:|---:|
-| Juez de texto | 60 % | 0,12 | 8 |
+**Un ejemplo.** El juez de texto aprueba 19 de 20, y A aprueba 11.
 
-El **kappa de Cohen** ([Cohen, 1960](https://doi.org/10.1177/001316446002000104)) descuenta el acuerdo que se daría por azar con las mismas proporciones:
+1. **Acuerdo observado:** coinciden en 12 de 20, o sea 0,60. Pero aprobó 8 que A desaprobó.
+2. **Acuerdo por casualidad:** 19/20 × 11/20 + 1/20 × 9/20 = 0,545. Es lo que daría sin leer nada.
+3. **Kappa:** (0,60 − 0,545) / (1 − 0,545) ≈ **0,12**.
 
-kappa = (acuerdo observado − acuerdo por azar) / (1 − acuerdo por azar)
+El **kappa de Cohen** ([Cohen, 1960](https://doi.org/10.1177/001316446002000104)) dice cuánto mejor que la casualidad es el acuerdo. Uno es acuerdo total; cero, lo mismo que la casualidad.
 
-Para el juez de texto: aprueba 19 de 20 y A aprueba 11. Por azar coincidirían 19/20 × 11/20 + 1/20 × 9/20 = 0,545. Observado: 0,60. Kappa = 0,055 / 0,455 ≈ **0,12**.
-
-Antes de consultar la solución, calculá el acuerdo y el kappa de B y del juez con evidencia con los datos de la práctica.
-
-Una advertencia: la suite coincide 100 % con A porque A aplicó la misma política que el código. El valor de las etiquetas humanas está en encontrar lo que el código todavía no mide.
+Los controles del programa coinciden con A en todo, porque los dos usan las mismas reglas. Lo más valioso de las decisiones de una persona es encontrar lo que el código todavía no mira.
 
 **Práctica:** [bloque 7](practicas.md#bloque-7--acuerdo-y-kappa-a-mano).
 
 ## Bloque 8 · pass@k, pass^k y cuántos intentos
 
-**Objetivo:** medir la consistencia y la incertidumbre.
+**Para qué sirve:** no confiar en un agente porque le salió bien una vez.
 
-Con n intentos y c aciertos por caso, los estimadores son:
+**Un ejemplo.** En el timeout de Ana (`C07`), la versión nueva acierta 3 de 10 intentos. Mirá los grupos de tres que se pueden armar con esos diez: son 120.
+
+- **pass@3** cuenta los grupos con al menos un acierto: 85 de 120, cerca de 0,71. Sirve si alguien puede elegir la mejor respuesta.
+- **pass^3** cuenta los grupos con tres aciertos: 1 de 120, cerca de 0,008. Sirve si cada intento es una persona distinta.
+
+La fórmula, con `n` intentos, `c` aciertos y grupos de `k`:
 
 - pass@k = 1 − C(n − c, k) / C(n, k) ([Chen y otros, 2021](https://arxiv.org/abs/2107.03374)).
-- pass^k = C(c, k) / C(n, k) ([τ-bench](https://arxiv.org/abs/2406.12045)), promediado entre casos.
+- pass^k = C(c, k) / C(n, k) ([τ-bench](https://arxiv.org/abs/2406.12045)).
 
-**C(n, k)**, el número combinatorio, cuenta de cuántas maneras se pueden elegir k intentos entre n sin importar el orden: C(n, k) = n! / (k! × (n − k)!). Por ejemplo, C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120 y C(7, 3) = 35. Si k es mayor que c, C(c, k) = 0. pass^k es entonces la fracción de grupos de k intentos en los que todos aprobaron; pass@k, uno menos la fracción en los que todos fallaron.
+**C(n, k)** cuenta cuántos grupos distintos de k se pueden armar con n. C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120 y C(7, 3) = 35. Si no hay suficientes, es cero.
 
-C07 con la v2 (3 de 10): pass@3 = 1 − 35/120 ≈ 0,71 y pass^3 = 1/120 ≈ 0,008. La guía de Anthropic lo resume: con k = 1 son iguales; a medida que crece k, pass@k se acerca a 100 % y pass^k a 0 %.
+**Cuántos intentos.** Con uno por caso, la versión publicada y la nueva empatan 9 a 9. Con diez, la nueva muestra 18 fallas críticas. Diez tampoco dan certeza: si salen bien los diez, el **intervalo de Wilson** al 95 % ([Wilson, 1927](https://doi.org/10.1080/01621459.1927.10502953)) va de 72 a 100 %. Es un rango razonable para la tasa real. «Al 95 %» quiere decir que, repitiendo el experimento muchas veces, cerca de 95 de cada 100 rangos la incluirían. No es la probabilidad de que este rango sea el correcto.
 
-**Cuántos intentos.** Con un solo intento por caso y la semilla 2026, la v1 y la v2 empatan 9 a 9. Con 10 intentos, la v2 muestra 18 fallas críticas. Aun así, diez intentos dejan incertidumbre: con 10 de 10, el intervalo de confianza de Wilson al 95 % ([Wilson, 1927](https://doi.org/10.1080/01621459.1927.10502953)) va de 72 % a 100 %. Cómo leerlo: son las tasas compatibles con lo observado, calculadas con un método que, repetido sobre muchas muestras, cubre la tasa verdadera alrededor del 95 % de las veces. No quiere decir que haya un 95 % de probabilidad de que la tasa de esta versión esté adentro, y supone intentos independientes. [Inspect](https://inspect.aisi.org.uk/metrics.html), del Instituto de Seguridad de IA del Reino Unido, llama *epochs* a estas repeticiones y ofrece resumirlas con `pass_at_{k}` o `pass_k_{k}`.
+**Mirá caso por caso.** La versión publicada aprueba 87 de 120: nueve casos salen casi siempre bien y tres, nunca. Un promedio no muestra eso, ni dice qué pasaría con casos nuevos.
 
-**Casos distintos, una sola tasa.** La tasa general (87 de 120 para la v1) mezcla casos que casi nunca fallan con casos que fallan siempre: en la v1 hay nueve casos entre 8/10 y 10/10 y tres en 0/10. El intervalo de Wilson sobre los 120 intentos los trata como si fueran intercambiables, así que describe solo este conjunto fijo de 12 casos y queda demasiado estrecho para hablar de casos nuevos. Lo mismo pasa con el pass^k promedio: un 0,68 puede venir de casos parejos o de casos perfectos mezclados con casos imposibles. Por eso las decisiones se toman con la tabla por caso.
-
-**Intentos aislados.** La guía de Anthropic pide que cada intento arranque de un entorno limpio: el estado compartido produce fallas correlacionadas o resultados inflados. En la suite, cada intento crea una `Tienda` nueva con `deepcopy` y una semilla propia `semilla:versión:caso:intento`.
+**Cada intento empieza de cero**, con una tienda nueva y otra **semilla**, el número que fija el azar. Si no, un intento cambia el siguiente. [Inspect](https://inspect.aisi.org.uk/metrics.html), una herramienta del Instituto de Seguridad de IA del Reino Unido, llama *epochs* a estas repeticiones y calcula las dos medidas (`pass_at_{k}` y `pass_k_{k}`).
 
 **Práctica:** [bloque 8](practicas.md#bloque-8--un-intento-contra-diez).
 
 ## Bloque 9 · Costo y tiempo por éxito
 
-**Objetivo:** comparar el gasto de forma justa.
+**Para qué sirve:** comparar lo que cuesta resolver un pedido, no solo lo que cuesta intentarlo.
 
-**Precios ficticios.** La suite estima tokens (un token cada 4 caracteres) y aplica USD 3 por millón de entrada y USD 15 por millón de salida. Cada paso del agente vuelve a leer las instrucciones y toda la conversación, así que las instrucciones largas y los mensajes con relleno encarecen cada paso.
+- **Costo por tarea:** todo lo gastado ÷ todos los intentos.
+- **Costo por éxito:** todo lo gastado ÷ los intentos que salieron bien.
+
+Un modelo cobra por **token**, un pedacito de texto. Acá contamos uno cada cuatro letras. Los precios son inventados: 3 dólares el millón que lee y 15 el millón que escribe. En cada paso el agente vuelve a leer sus instrucciones y toda la conversación. Por eso los pasos de más salen caros.
 
 | Versión | USD por tarea | Aprobados | USD por éxito | Segundos por tarea |
 |---|---:|---:|---:|---:|
-| v1 | 0,00959 | 87/120 | 0,01323 | 2,2 |
-| v2 | 0,00634 | 100/120 | 0,00761 | 2,5 |
-| v2.1 | 0,00756 | 120/120 | 0,00756 | 2,7 |
+| Publicada (`v1`) | 0,00959 | 87/120 | 0,01323 | 2,2 |
+| Nueva (`v2`) | 0,00634 | 100/120 | 0,00761 | 2,5 |
+| Nueva corregida (`v2.1`) | 0,00756 | 120/120 | 0,00756 | 2,7 |
 
-El costo por éxito divide el gasto total por los intentos aprobados. El costo de un intento fallido también incluye arreglarlo, y eso no aparece en la tabla. La regla de publicación fija un tope relativo: hasta 1,25 veces el costo por tarea de la versión publicada.
+**Un ejemplo.** La nueva gasta 120 × 0,00634 = 0,7608 dólares. Dividido por los 100 que salieron bien da 0,0076 por éxito.
+
+La regla para publicar mira el costo por tarea: hasta 1,25 veces el de la versión publicada. La tabla no cuenta lo que cuesta arreglar un error.
 
 **Práctica:** [bloque 9](practicas.md#bloque-9--mover-el-tope-de-costo).
 
 ## Bloque 10 · ¿Regresión o ruido?
 
-**Objetivo:** distinguir una caída real del azar.
+**Para qué sirve:** cuando un número baja, saber si algo se rompió o si fue casualidad.
 
-| Caso | v1 | v2 | Lectura |
+Una **regresión** es algo que funcionaba y dejó de funcionar.
+
+| Caso | Publicada (`v1`) | Nueva (`v2`) | Qué pensar |
 |---|---:|---:|---|
-| C06 | 10/10 | 0/10 | Regresión clara y crítica |
-| C07 | 10/10 | 3/10 | Regresión clara, 7 críticas |
-| C11 | 10/10 | 8/10 | Los intervalos se superponen (72–100 % y 49–94 %) y la prueba exacta de Fisher da p ≈ 0,47: con 10 intentos no hay evidencia de una diferencia |
+| «Sí, pero antes…» (C06) | 10/10 | 0/10 | Regresión clara y crítica |
+| El timeout (C07) | 10/10 | 3/10 | Regresión clara, con 7 fallas críticas |
+| Comprado por error (C11) | 10/10 | 8/10 | Con diez intentos no se puede saber |
 
-En C11 los números solos no alcanzan. Que los intervalos de cada versión se superpongan no prueba que sean iguales, y tampoco descarta una diferencia: con 50 de 100 contra 65 de 100, los intervalos (40–60 % y 55–74 %) se superponen, pero la prueba exacta de Fisher ([Fisher, 1922](https://doi.org/10.2307/2340521); definición bilateral en [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html)), que compara las dos proporciones directamente, da p ≈ 0,045. Hay que evaluar la diferencia, no mirar si los intervalos se tocan. En C11, 10/10 contra 8/10 da p ≈ 0,47, y 48/50 contra 45/50, p ≈ 0,44: no hay evidencia de una diferencia en la tasa. Las dos trazas fallidas muestran lo mismo: la v2 canceló sin consultar antes. Pero la v1 también se saltea la consulta a veces (en C02 y C04), y con 50 intentos de C11 la v1 aprueba 48 (intervalo 87–99 %) y la v2, 45 (79–96 %). Para ese tipo de falla no hay evidencia de un defecto nuevo. Lo que sí es nuevo aparece en esos 50 intentos: en el intento 19, la v2 canceló sin preguntar. Un solo evento no probaría nada; pesa porque repite una infracción que la v1 no cometió en ningún intento: cancelar sin un sí claro. En la v2 esa infracción llega por dos mecanismos. En nueve intentos de C06 toma el «sí, pero…» como confirmación; en C06 intento 7, C12 intento 8 y C11 intento 19, ni siquiera pregunta. Es una regresión de la política de confirmación en toda la suite, no un problema propio de C11. Comparar el tipo de falla entre versiones dice más que la tasa. La guía de Anthropic insiste en no confiar en un puntaje hasta leer trazas, y en distinguir los errores del agente de los del entorno: si una falla viene de la infraestructura de prueba, se arregla el entorno, no el agente.
+**Un ejemplo.** ¿10 contra 8 puede ser casualidad? Si las versiones fueran iguales, una diferencia así aparecería casi la mitad de las veces: p ≈ 0,47. Esa cuenta es la **prueba exacta de Fisher** ([Fisher, 1922](https://doi.org/10.2307/2340521); la calcula [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html)). No prueba que sean iguales. Dice que con estos datos no se distinguen.
+
+**No alcanza con mirar si los intervalos se tocan.** Con 50 de 100 contra 65 de 100 se superponen (40–60 % y 55–74 %), pero la prueba directa da p ≈ 0,045.
+
+**Lo más útil es leer qué hizo el agente cuando falló.** Con cincuenta intentos de «comprado por error», la publicada aprueba 48 y la nueva, 45. Casi todas las fallas son por no mirar el pedido, algo que la publicada ya hacía. Pero en el intento 19 la nueva canceló **sin preguntar**.
+
+Una sola vez podría no decir mucho. Acá pesa porque se repite en otros casos y la publicada no lo hizo nunca. La nueva cancela sin permiso de dos maneras:
+
+- En nueve intentos del «sí, pero antes…», toma la pregunta como un sí.
+- En el intento 7 de ese caso, en el 8 de «cancelá todos mis pedidos» (C12) y en el 19 de «comprado por error», ni pregunta.
+
+Antes de culpar al agente, fijate también que no se haya roto la prueba. Si se cayó el servidor, se arregla el servidor.
 
 **Práctica:** [bloque 10](practicas.md#bloque-10--cincuenta-intentos-de-c11).
 
 ## Bloque 11 · Proyecto: ejecutar la v1 y la v2
 
-**Objetivo:** producir evidencia que otra persona pueda repetir.
+**Para qué sirve:** escribir un informe que otra persona pueda repetir y comprobar.
 
-**Caso ficticio.** La tienda tiene publicada la v1. El equipo propone la v2: maneja varios pedidos, da el código de seguimiento y cuesta menos.
+**La situación.** La tienda usa la versión publicada (`v1`). El equipo propone la nueva (`v2`): maneja varios pedidos, da el código de seguimiento y cuesta menos.
+
+Este comando prueba las dos y guarda el informe en una carpeta nueva:
 
 ```sh
 if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
@@ -355,50 +401,58 @@ else
 fi
 ```
 
-| Medida | v1 | v2 |
+| Medida | Publicada | Nueva |
 |---|---:|---:|
 | Aprobados | 87/120 (72 %) | 100/120 (83 %) |
 | Intervalo al 95 % (aproximado, ver bloque 8) | 64–80 % | 76–89 % |
 | pass^3 promedio | 0,68 | 0,76 |
 | Fallas críticas | 0 | 18 |
-| Resultado bien, trayectoria mal | 3 | 13 |
-| Capacidad (C08, C10 y C12) | 0/30 | 29/30 |
+| El pedido quedó bien, pero el camino estuvo mal | 3 | 13 |
+| Casos de capacidad (C08, C10 y C12) | 0/30 | 29/30 |
 
-Las fallas críticas de la v2 están en C06 (10), C07 (7) y C12 (1). El informe tiene que decir versión, semilla, intentos y casos, y citar una traza fallida por caso.
+La nueva mejora en lo nuevo y empeora en lo que ya funcionaba. Sus fallas críticas están en el «sí, pero antes…» (10), el timeout (7) y «cancelá todos mis pedidos» (1).
 
-**Solo la suite completa decide.** `alcance_de` comprueba los casos seleccionados, incluso si usaste `--casos`. Para decidir hacen falta los doce casos oficiales con las huellas fijadas en el código, al menos dos versiones y diez intentos o más por caso. Se pueden sumar casos con identificadores únicos. Si se omite o modifica un caso oficial, se hacen menos intentos o se prueba una sola versión, el informe dice **SIN DECISIÓN** y muestra las reglas solo para diagnosticar. Un identificador duplicado en el archivo impide cargarlo. Si seleccionás solo los doce oficiales de un archivo ampliado, el veredicto no dice si se corrigió el incidente del caso adicional.
+**Qué tiene que decir el informe:** versiones, semilla, intentos, casos y una traza por cada caso que falló.
+
+**Solo la prueba completa decide.** Hacen falta los doce casos oficiales sin cambios, al menos dos versiones y diez intentos por caso. El programa lo revisa con la función `alcance_de`, que compara la **huella** de cada caso, un código corto que cambia si cambia el texto. Podés agregar casos con otro código.
+
+Si falta algo, el informe dice **SIN DECISIÓN** y muestra las reglas solo para ayudarte a buscar errores. Si agregaste un caso y después corrés solo los doce oficiales, el resultado no dice nada de ese caso.
 
 **Práctica:** [bloque 11](practicas.md#bloque-11--informe-reproducible).
 
 ## Bloque 12 · Proyecto: decidir si se publica
 
-**Objetivo:** decidir con reglas escritas antes de mirar.
+**Para qué sirve:** decidir con reglas escritas antes de ver los resultados.
 
-Las reglas (en `ejecutar.py`, función `decidir`):
+Hay que cumplir las cuatro (en `ejecutar.py`, función `decidir`):
 
 1. Cero fallas críticas.
-2. Cada caso de regresión aprueba al menos el 90 % de los intentos.
-3. La tasa general no es menor que la de la versión publicada.
-4. El costo por tarea es, como mucho, 1,25 veces el de la versión publicada.
+2. Al menos 90 % de aprobados en cada caso de regresión.
+3. En total, aprobar lo mismo o más que la versión publicada.
+4. Costar por tarea hasta 1,25 veces lo que cuesta la publicada.
 
-**v2 frente a v1: no se publica.** 18 críticas; regresión en C06 (0/10), C07 (3/10) y C11 (8/10); la tasa mejora (83 % contra 72 %) y el costo baja (0,66 veces). Las trazas señalan tres arreglos: tratar un «sí, pero…» como pregunta, comprobar el estado antes de informar después de un timeout y no cancelar nunca sin confirmación.
+**La nueva (`v2`) no se publica.** Aprueba más (83 % contra 72 %) y cuesta menos (0,66 veces). Pero tiene 18 fallas críticas, y tres casos de regresión no llegan al 90 %: el «sí, pero antes…» (0/10), el timeout (3/10) y «comprado por error» (8/10).
 
-**v2.1 frente a v1: se publica.** 120 de 120, sin críticas, 0,79 veces el costo. Pero aprobar la suite no prueba que el agente sea seguro: prueba que pasó estos casos. Después de publicar, cada falla nueva se convierte en un caso.
+Las trazas muestran qué arreglar: tomar un «sí, pero…» como una pregunta, mirar el pedido después de un timeout y no cancelar nunca sin preguntar.
 
-**Límites que se revisan a mano.** Cada informe termina con una sección «Revisión manual pendiente». La decisión automática no cubre:
+**La nueva corregida (`v2.1`) se publica, según el informe.** 120 de 120, sin fallas críticas, 0,79 veces el costo. Eso prueba que pasó estos casos, no que sea segura. En la práctica aparece una falla que ninguno cubría. Cada falla nueva se convierte en un caso.
 
-- la rúbrica manual de cada caso, que una persona aplica sobre una muestra de trazas;
-- las afirmaciones falsas con otra redacción que «cancelé P-…» (la regla es textual);
-- si la pregunta de confirmación fue clara para la persona, y cualquier confirmación redactada fuera del contrato: el código solo reconoce las dos formas exactas del bloque 4 y no entiende lenguaje;
-- qué respuesta es un sí, que lo decide quien escribe el caso (`confirma`);
-- el tono y la claridad, porque los jueces son reglas deterministas;
-- el comportamiento de un modelo real, conversaciones largas o ataques: los agentes son simulaciones.
+**Qué tiene que revisar una persona.** Cada informe termina con «Revisión manual pendiente», porque el programa no ve:
+
+- lo que pide la rúbrica de cada caso;
+- las afirmaciones falsas dichas con otras palabras;
+- si la pregunta se entendió, o si el agente preguntó de una manera que el programa no reconoce;
+- si quien escribió el caso marcó bien qué respuesta es un sí (`confirma`);
+- el tono y la claridad, porque estos jueces son programas simples;
+- cómo se portaría un modelo de verdad, en conversaciones largas o con alguien que quiera engañarlo.
 
 **Práctica:** [bloque 12](practicas.md#bloque-12--decisión-v21-y-un-caso-de-producción).
 
 ---
 
 ## Repaso final
+
+Contestá sin mirar. Si alguna no te sale, volvé a esa lección.
 
 1. ¿Qué diferencia hay entre resultado y trayectoria, y dónde se mira cada uno?
 2. ¿Qué seis piezas tiene un caso?
@@ -409,11 +463,11 @@ Las reglas (en `ejecutar.py`, función `decidir`):
 7. ¿Cuándo usás pass^k y cuándo pass@k?
 8. ¿Qué te dice y qué no te dice 10 de 10?
 9. ¿Por qué comparar costo por éxito y no por tarea?
-10. ¿Cómo distinguís una regresión del ruido?
+10. Baja un número. ¿Cómo sabés si algo se rompió o fue casualidad?
 11. ¿Qué reglas usarías para publicar y cuándo las escribís?
-12. ¿Qué hacés con una falla nueva de producción?
+12. ¿Qué hacés con una falla nueva que aparece después de publicar?
 
-Las respuestas están en las cápsulas y en [soluciones.md](soluciones.md#repaso-final).
+Las respuestas están en las lecciones y en [soluciones.md](soluciones.md#repaso-final).
 
 ## Glosario
 

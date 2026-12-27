@@ -1,12 +1,21 @@
 ---
-original: 3c0510d65350
+original: 17dbe95f9feb
 ---
-# More recorded failures, not a higher rate
+# More failures in view, not a higher rate
 
-2/12 is about 16.7% and 18/120 is 15%. The count rose but the observed proportion fell slightly. This doesn’t demonstrate an improvement: even the version stayed the same. I’d start with C06 because v2 fails critically on all ten attempts. One attempt per case supports diagnosis only. With ten and the full comparison, the suite rejects v2. Even one critical failure exceeds the limit of zero.
+1. 2/12 is about 16.7% and 18/120 is 15%. There are more failures because there were more trials. The share fell slightly, but that isn’t an improvement: it’s the same version.
+2. The “yes, but first…”, because it fails all ten times.
+3. With one trial per case you can look for mistakes, but not decide. With ten and all twelve cases, the new version **is not released**: a single critical failure was already enough.
 
-## Count distinct observations
+## A reliability claim
 
-There are ten distinct simulations, not forty. The lower bound remains near 72%. For a new batch we require n / (n + 3.8416) > 0.90. Multiply by the positive denominator and subtract 0.90n to get 0.10n > 3.45744. So n > 34.5744: you need 35 independent attempts.
+1. They have **10** different trials, not 40. Repeating the same seed gives copies. The lower end is still about 72%, so the claim doesn’t hold.
+2. They need **35**.
+   - We want n / (n + 3.8416) > 0.90.
+   - That gives 0.10n > 3.45744, so n > 34.5744.
+   - 34 falls short; 35 gets there.
+3. They have to fix the number beforehand, 35, with a new shop and a different seed each time.
 
-Fix the batch size at 35 before starting, reset the state and use distinct seeds. If a failure occurs, the simplified formula no longer applies. Don’t keep adding attempts until the interval looks good: that stopping rule changes how you can interpret coverage. Even a perfect result only addresses this case.
+If a failure turns up, that short formula no longer works. And you can’t keep adding trials until you like the number: sooner or later, almost any agent looks good that way.
+
+Even if all 35 go well, that’s about this case, not the whole agent.

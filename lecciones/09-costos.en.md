@@ -1,15 +1,30 @@
 ---
-original: 4e1ac0c7544b
+original: fad3950ae1ca
 ---
-# The cheapest attempt need not solve the most problems per dollar
+# The cheapest trial can end up costing more
 
-The store pays for every attempt, even one that cancels the wrong order. Divide the bill by all attempts to see what it costs to handle a request. Divide it by passes alone to see how much you spent for each task that passed evaluation. **The denominator changes. The bill doesn’t.**
+**What this is for.** The shop pays for every trial, including the ones that go wrong. Here you’ll learn to compare two versions by what it costs to resolve an order, not just by what it costs to try.
 
-## Reconstruct the bill
+There are two sums, using the same bill:
 
-In this simulation, a task is one attempt at a case. The agent rereads its instructions and history at each step, whether it sends a message or calls a tool. Prices and timing are fictional. A million units of text cost $3 for input or $15 for output. The suite estimates roughly one unit, or token, per four characters.
+- **Cost per task:** total spent ÷ all the trials. It tells you what it costs to handle an order.
+- **Cost per success:** total spent ÷ the trials that went well. It tells you what it costs to resolve one.
 
-Imagine two steps with 100 tokens of instructions. The initial history contains 20 tokens. The agent issues a 10-token call, the tool returns 30 tokens and the agent replies with 40. The first step reads 120 tokens; the second reads 100 + 20 + 10 + 30 = 160. The call counts as output when issued and as input when read again.
+**The divisor changes. The bill doesn’t.** In this block a task is one trial of a case.
+
+## A worked example: the bill for one conversation
+
+A language model charges for the text it reads and the text it writes. It’s measured in **tokens**, small pieces of text. In this shop we count roughly one token for every four letters.
+
+The prices are made up: a million tokens cost 3 dollars when the agent reads them (**input**) and 15 when it writes them (**output**).
+
+The surprising part is that the agent reads everything again at each step: its instructions and the conversation so far. Look at two steps:
+
+| Step | Reads | Writes |
+|---|---|---|
+| 1. Looks up the order | 100 of instructions + 20 of the message = 120 | 10 |
+| 2. Replies to the customer | 100 + 20 + the 10 it wrote + 30 the shop sent back = 160 | 40 |
+| **Total** | **280** | **50** |
 
 ```text
 Input:  280 × 3 / 1,000,000 = $0.00084
@@ -18,22 +33,30 @@ Total: $0.00159
 Time: 2 steps × 0.6 s + 1 call × 0.25 s = 1.45 s
 ```
 
-Adding 100 fixed instruction tokens adds 200 input tokens across those two steps. If the agent needed five steps, it would add 500. Check the trace before blaming the bill on the length of the final answer alone.
+The time is made up too: 0.6 seconds per step and 0.25 for each action in the shop.
 
-## Compare the same workload
+If the instructions had 100 more tokens, the agent would read 200 more: 100 at each step. With five steps it would be 500. So if an agent is expensive, first look at how many steps it takes.
 
-Reference report, seed 2026. Costs are in US dollars and averages are rounded.
+## Compare the three versions
+
+There are 12 cases with ten trials each. Amounts are in dollars and rounded. The released version is `v1`, the new one is `v2` and the fixed new one is `v2.1`.
 
 | Version | Per task | Passes | Per success | Seconds per task | Critical failures |
 |---|---:|---:|---:|---:|---:|
-| v1 | 0.00959 | 87/120 | 0.01323 | 2.2 | 0 |
-| v2 | 0.00634 | 100/120 | 0.00761 | 2.5 | 18 |
-| v2.1 | 0.00756 | 120/120 | 0.00756 | 2.7 | 0 |
+| Released | 0.00959 | 87/120 | 0.01323 | 2.2 | 0 |
+| New | 0.00634 | 100/120 | 0.00761 | 2.5 | 18 |
+| Fixed new | 0.00756 | 120/120 | 0.00756 | 2.7 | 0 |
 
-v2 spends about 120 × $0.00634 = $0.7608. Spread that over 100 passes and you get $0.007608 per success. v2.1 costs more per attempt but slightly less per success. With zero passes, cost per success is undefined. Report the bill and the zero passes, not a zero price.
+**The sum for the new one:** it spends 120 × 0.00634 = 0.7608 dollars. Shared among the 100 that went well, that’s 0.0076 each.
 
-You can allocate total time too. For v2 that’s about 120 × 2.5 / 100 = 3 seconds of work per success, versus 2.7 for v2.1. This doesn’t mean each customer waits three seconds. Average time per task includes failures and hides long waits. You need individual durations to examine those.
+The fixed one costs more per task than the new one, but slightly less per success, because it doesn’t waste trials.
 
-## A bargain worth rejecting
+If nothing goes well, there is **no** cost per success: you can’t divide by zero. Write down what you spent and “zero successes”. Don’t write “it costs 0”.
 
-The release rule compares **cost per task** against v1: the ratio must be less than or equal to 1.25 before rounding. v2 clears that limit at about 0.66. But its 18 critical failures alone disqualify it. The bill doesn’t even include fixing the damage. Even if repairs were free, the safety rule would still apply.
+Time works the same way. The new one uses 120 × 2.5 / 100 = 3 seconds of work per success, and the fixed one 2.7. That doesn’t tell you how long each person waits. For that you have to look at the times one by one, because an average hides the long waits.
+
+## Cheap and dangerous
+
+The shop’s rule looks at the cost **per task**: it can be up to 1.25 times that of the released version. You compare before rounding.
+
+The new one costs 0.66 times as much. It easily meets that rule. But it had 18 critical failures, and a single one is enough to hold it back. The bill doesn’t count what it costs to repair the harm either, such as the parcel Ana didn’t want.

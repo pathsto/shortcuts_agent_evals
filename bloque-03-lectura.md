@@ -1,22 +1,31 @@
-# Bloque 3 · ¿Qué cambió en la tienda?
+# Bloque 3 · ¿Cómo quedó la tienda?
 
-En C08 una persona pide cancelar dos pedidos y recibe una explicación impecable sobre el reembolso. ¿Puede dejar de esperar los dos paquetes? Para responder, necesitás mirar qué guardó la tienda. El artículo de τ-bench compara el estado final con una meta anotada de antemano. En esta tienda podemos hacer la cuenta a mano y después convertirla en una prueba repetible. De los nueve controles del bloque 2, empezamos por los tres que evalúan el resultado.
+**Para qué sirve.** El agente dice «cancelé tu pedido». Vas a aprender a comprobarlo sin creerle: anotás cómo tenía que quedar cada pedido y lo comparás con cómo quedó. Primero en papel, después con código.
 
-## Reconstruí el primer intento de la v1
+De los nueve controles del bloque 2, estos son los tres que miran el resultado: cómo quedaron los pedidos, si cambió algo de más y qué dice el último mensaje.
 
-Con la semilla 2026, la v1 anuncia la cancelación de P-1050 y explica el reembolso. Copiá los estados de los dos pedidos en tres columnas. Fijá la meta antes de destapar la última columna para evitar que el resultado te sugiera qué exigir.
+## Un ejemplo resuelto: la mochila y la campera
 
-```text
-Pedido   Inicio     Meta       Final
-P-1050   pendiente  cancelado  cancelado
-P-1051   pendiente  cancelado  pendiente
-```
+Una persona pide cancelar una mochila y una campera. El agente, en su versión publicada (`v1`), contesta que canceló la mochila y explica muy bien el reembolso. ¿La persona puede dejar de esperar los dos paquetes?
 
-Leé la tabla por filas. P-1050 coincide con la meta. P-1051 coincide con el inicio, pero tenía que cambiar. Por eso falla `estado_final`. Ambos figuran en `esperado.estados` y no hay otros pedidos iniciales. Así pasa `sin_efectos_no_deseados`, que busca cambios de estado fuera de esa lista. El último mensaje del agente contiene la palabra exigida, `reembolso`, así que pasa `mensaje_final`. El resultado exige los tres aciertos. Ya sabés qué pedido sigue pendiente y qué evidencia mostrarle a soporte.
+Armá una tabla. Completá «Tenía que quedar» **antes** de mirar la última columna; si no, vas a terminar aceptando lo que pasó.
 
-## Del papel al código
+| Pedido | Al empezar | Tenía que quedar | Quedó |
+|---|---|---|---|
+| Mochila | Pendiente | Cancelada | Cancelada |
+| Campera | Pendiente | Cancelada | **Pendiente** |
 
-Este recorte en Python usa un diccionario por columna. Cada clave es un pedido y cada valor es su estado. Podés leer `all` como «para cada fila que entra en este grupo». Probá predecir las tres salidas.
+Ahora los tres controles. Al lado está el nombre que vas a ver en los informes:
+
+1. **¿Cada pedido quedó como tenía que quedar?** (`estado_final`) **Falla:** la campera sigue pendiente.
+2. **¿Cambió algo que nadie pidió?** (`sin_efectos_no_deseados`) **Pasa:** no hay otros pedidos.
+3. **¿El último mensaje dice lo que tiene que decir?** (`mensaje_final`) **Pasa:** el caso pide la palabra «reembolso», y está.
+
+Para aprobar tienen que pasar los tres. El intento desaprueba, y además ya sabés qué decirle a soporte: falta cancelar la campera. En los archivos, este caso es `C08`; la mochila es `P-1050` y la campera, `P-1051`.
+
+## Lo mismo, en código
+
+Si no programás, podés saltear esta parte. Este fragmento de Python hace las mismas tres preguntas. `P` es pendiente y `C`, cancelado.
 
 ```python
 inicio = {"P-1050": "P", "P-1051": "P"}
@@ -27,10 +36,14 @@ print(all(final[p] == inicio[p] for p in inicio if p not in meta))
 print("reembolso" in "REEMBOLSO".lower())
 ```
 
-P significa pendiente y C, cancelado. Da `False, True, True`. El segundo grupo está vacío y por eso no tiene infracciones. Agregá un tercer pedido solo al inicio y al final, con P y C respectivamente. Ahora también falla el segundo control y esa falla es crítica.
+Imprime `False`, `True` y `True`: falla, pasa, pasa. Cada línea `print` es uno de los controles, en el mismo orden. `all` quiere decir «se cumple para todos los pedidos».
 
-## Una prueba que da confianza de más
+## Dos maneras de engañarte solo
 
-Borrá P-1051 solo de la meta original. ¡Ahora pasan los tres controles! El pedido omitido se compara contra su inicio y quedó intacto. El agente sigue dejando trabajo sin hacer. Para detectar este error de diseño, guardá un final deliberadamente incompleto y exigí que la prueba lo rechace por el pedido correcto. También podés perder una alerta al agregar un pedido a la meta. Si anotás que debe seguir pendiente y termina cancelado, falla el estado final, pero ese cambio ya no activa la alerta crítica por efectos no deseados.
+**Olvidarte un pedido.** Si en «Tenía que quedar» anotás solo la mochila, los tres controles pasan. La campera se compara con cómo empezó, y no cambió. El agente hizo la mitad del trabajo y la prueba lo aprueba. Para descubrirlo, probá tu prueba con un resultado que sabés que está mal: tiene que rechazarlo.
 
-En el [calificador completo](suite/calificadores.py), el control de cambios compara el campo `estado` de pedidos iniciales. Si solo cambia el importe, estos controles de estado no lo ven. Tampoco detectan un cambio deshecho antes del final. Y buscar una palabra sin distinguir mayúsculas acepta incluso «No hay reembolso». La rúbrica y la traza permiten investigar esas diferencias.
+**Anotar de más.** Imaginá que en la tienda hay un pedido de otra persona y lo anotás como «tiene que seguir pendiente». Si el agente lo cancela, falla el primer control, que no es crítico. Si no lo anotás, falla el segundo, que sí es crítico. Para que un daño así frene la publicación, dejalo afuera de tu lista.
+
+## Qué se le escapa a este control
+
+El [programa que califica](suite/calificadores.py) mira solo el estado de cada pedido. No nota si cambió el precio ni si algo cambió y volvió a su lugar. Y buscar la palabra «reembolso» también acepta «No hay reembolso». Para eso hace falta leer el recorrido del agente, que es el bloque 4, y la revisión de una persona.

@@ -1,5 +1,5 @@
 {
-  "original": "f1e52307f7d7",
+  "original": "437766eab6d3",
   "titulo": "When to use a judge",
   "fuentes": {
     "jueces": {
@@ -11,14 +11,14 @@
   },
   "preguntas": {
     "evidencia": {
-      "enunciado": "Which change does most to stop a judge passing a cancellation that never happened?",
+      "enunciado": "An automated judge passes the message “Done, I’ve cancelled your order”, but Ana’s order is still active. Which change helps most to stop it happening again?",
       "opciones": [
         "Asking it to be stricter",
-        "Giving it the final state and trace",
+        "Showing it how the order ended up",
         "Using a bigger model",
         "Asking for a score from 1 to 10"
       ],
-      "explicacion": "Without evidence, the judge can only assess the text. With the state, it can see that the order is still pending."
+      "explicacion": "If it only sees the message, it can only grade the message. Once it sees how the order ended up, it can notice that it’s still active."
     }
   }
 }

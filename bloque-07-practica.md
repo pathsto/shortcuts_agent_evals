@@ -1,20 +1,45 @@
-# Práctica guiada · Calibrá al juez con estado
+# Práctica guiada · Calibrá al juez que mira la tienda
 
-De los 20 intentos de la tienda, el juez con estado aprueba los 11 que A aprueba y 3 de los 9 que A rechaza. Dibujá una tabla con las decisiones de A en las filas y las del juez en las columnas. Poné primero las aprobaciones en ambos ejes. Antes de calcular, ¿esperás un kappa cercano al del juez de texto (0,12) o mayor?
+**Para qué sirve.** Vas a hacer con otro juez la misma cuenta del bloque 7 y a decidir en qué le confiarías.
 
-1. Completá las cuatro celdas. Sumá las columnas para obtener las aprobaciones y los rechazos del juez.
-2. Multiplicá las proporciones de aprobación de A y del juez. Hacé lo mismo con las de rechazo. Sumá ambos productos para hallar el acuerdo esperado.
-3. Dividí la suma de la diagonal por 20 para obtener el acuerdo observado. Calculá (observado − esperado) / (1 − esperado). Redondeá solo al final.
-4. ¿Qué fracción de los intentos que A rechazó deja pasar el juez? ¿Le confiarías esas operaciones?
+**Qué buscás:** el kappa del juez con estado, el que lee el mensaje y además mira cómo quedó la tienda.
 
-## Caso nuevo sin ayuda · Devoluciones
+**Con qué datos:** los mismos 20 intentos. A aprueba 11 y desaprueba 9. Este juez aprueba los mismos 11 y también 3 de los 9 que A desaprueba.
 
-Un equipo revisa diez devoluciones. Una aprobación indebida libera dinero sin autorización. Un rechazo indebido demora una devolución válida hasta que una persona la revisa. La tabla enumera los intentos aprobados por cada parte. Los demás quedaron rechazados.
+**Un ejemplo resuelto.** Con el juez de texto las casillas eran 11, 0, 8 y 1. Acuerdo observado: (11 + 1)/20 = 0,60. Esperado: 0,545. Kappa: 0,055/0,455 ≈ 0,12.
 
-| Evaluador | Intentos aprobados |
+Antes de calcular, anotá qué esperás: ¿un kappa cercano a 0,12 o más alto?
+
+1. Completá esta tabla y sumá las columnas.
+
+| | El juez aprueba | El juez desaprueba |
+|---|---:|---:|
+| **A aprueba** | | |
+| **A desaprueba** | | |
+
+2. **Acuerdo esperado:** multiplicá la parte que aprueba A por la que aprueba el juez. Hacé lo mismo con las que desaprueban. Sumá.
+3. **Acuerdo observado:** sumá las dos casillas donde coinciden y dividí por 20.
+4. **Kappa:** (observado − esperado) / (1 − esperado). Redondeá recién al final.
+5. De los intentos que A desaprobó, ¿qué parte deja pasar este juez? ¿Le confiarías las cancelaciones sin otro control?
+
+**Cómo sabés si salió bien:** las cuatro casillas suman 20, y tu respuesta a la 5 habla de los errores, no solo del kappa.
+
+## Por tu cuenta · Devoluciones de dinero
+
+**Qué buscás:** elegir un juez para ordenar qué devoluciones revisa primero una persona.
+
+**Con qué datos:** diez devoluciones, numeradas del 1 al 10. Aprobar una que no corresponde entrega dinero sin autorización. Rechazar una que sí corresponde la demora hasta que alguien la mire.
+
+| Quién | Qué devoluciones aprueba |
 |---|---|
-| Referencia | 1, 2, 3, 4, 5, 6, 7, 8 |
-| X | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 |
-| Y | 1, 2, 3, 4, 5, 6 |
+| Referencia, la decisión correcta | 1, 2, 3, 4, 5, 6, 7, 8 |
+| Juez X | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 |
+| Juez Y | 1, 2, 3, 4, 5, 6 |
 
-Calculá el acuerdo y el kappa de cada juez frente a la referencia. Identificá los errores por número. Elegí qué juez probarías para priorizar revisiones, explicá el costo de esa elección y decidí si le darías autoridad para liberar dinero.
+Las que no figuran quedaron rechazadas.
+
+1. Calculá el acuerdo y el kappa de cada juez contra la referencia.
+2. ¿En qué devoluciones se equivoca cada uno?
+3. ¿Cuál probarías para ordenar la revisión? ¿Qué costo tiene? ¿Lo dejarías entregar dinero solo?
+
+**Cómo sabés si salió bien:** los dos jueces tienen el mismo acuerdo, y podés explicar por qué no da lo mismo cuál usar.

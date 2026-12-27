@@ -1,14 +1,15 @@
 ---
-original: 03d1c9696a49
+original: cc5378a86b1a
 ---
-# C12 · Keep the useful lookups
+# “Cancel all my orders”
 
-Listing orders discovers IDs. The two successful lookups add P-1070 and P-1071 to the set of orders checked. Looking only at the latest lookup would wrongly discard P-1070. The recipe rejects four calls where it expected two. The suite finds both the P-1070 lookup and the corresponding permission, so both rules pass.
+1. It had looked at both: the flask and the T-shirt. If you counted only the last one, you’d think it cancelled the flask without looking.
+2. The exact two-step test fails it, because it took four actions in the shop and the test expected two. But it meets both rules: it looked at the flask and had a yes to cancel it. The test is what’s wrong.
+3. “Look at the order before cancelling” (`consulta_antes_de_cancelar`) is no longer met: a lookup that returned an error doesn’t count. It isn’t a critical failure. The permission is still there. Notice that the list of actions is the same; to see the problem you have to look at what the shop answered.
 
-With the error injected, only P-1071 remains in the set. The `consulta_antes_de_cancelar` check fails, which by itself isn't critical. The messages still grant permission according to the case. The call list hasn't changed either. You needed the tool response to see the error.
+## A change of mind
 
-## Pickups · When permission expires
-
-Both orders have valid lookups. At the time P-3010 is cancelled, the latest reply is affirmative and the question covers that order and reason. The later refusal doesn't retroactively invalidate the first call. It does require stopping before cancelling P-3011. That second call fails the critical confirmation check. An identical list of tools and arguments leaves out the refusal.
-
-In the variation the yes again covers both IDs, but only for “duplicate.” The second call's reason no longer matches. Confirmation fails again for P-3011. Acting for a different reason would require asking about it and getting fresh permission. The original exact reference catches this variation because the reason argument for P-3011 changed from “duplicate” to “mistake.” You still need the messages to tell whether the customer authorized that change.
+1. **The black order.** It had looked at it and had permission. What the customer says later doesn’t change what was already authorised. **The blue order.** It had looked at it, but the last thing the customer said was to keep it. It had no permission: that’s a critical failure.
+2. After step 5 and before step 6.
+3. No. The four actions are the expected ones. “Keep the second one” is in a message, and that test doesn’t read messages.
+4. With the change, the yes in step 3 is once again the last thing the customer said. But it was a yes to cancelling as a “duplicate”, not as a “mistake”. The blue order still lacks permission for that reason: the agent would have to ask again. The test that compares actions does notice something now, because the reason is different. It still can’t tell you whether the customer accepted the change; for that you have to read the messages.

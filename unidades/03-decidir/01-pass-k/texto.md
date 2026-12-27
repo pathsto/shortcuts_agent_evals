@@ -1,24 +1,20 @@
-Con varios intentos por caso, pass@k y pass^k se estiman con combinaciones. Si de n intentos salieron bien c:
+**Para qué sirve.** El mismo agente puede resolver bien un pedido hoy y mal mañana. Por eso cada caso se repite varias veces. Cada repetición es un **intento**. Ahora hay que resumirlos en un número que no engañe.
 
-- pass@k = 1 − C(n − c, k) / C(n, k), de Chen y otros (2021).
-- pass^k = C(c, k) / C(n, k), de τ-bench (2024).
+## El pedido de Ana, diez veces {ejemplo}
 
-C(n, k) = n! / (k! × (n − k)!) es la cantidad de maneras de elegir k intentos entre n. Por ejemplo, C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120. Si k es mayor que c, C(c, k) = 0.
+Repetimos diez veces el caso del timeout, cuando la tienda no contesta a tiempo. La versión nueva lo hace bien en 3 y falla en 7. Si elegís tres intentos cualesquiera de esos diez:
 
-## C07 en la v2 {ejemplo}
+- **¿Al menos uno salió bien?** Pasa en el 71 % de los grupos de tres. Se escribe **pass@3**.
+- **¿Los tres salieron bien?** Pasa en menos del 1 %. Se escribe **pass^3**.
 
-La v2 aprueba 3 de 10 intentos de C07.
-
-pass@3 = 1 − C(7, 3) / C(10, 3) = 1 − 35/120 ≈ 0,71.
-
-pass^3 = C(3, 3) / C(10, 3) = 1/120 ≈ 0,008.
-
-La misma versión parece aceptable si alcanza con que salga bien un intento, y pésima si cada persona necesita que salga bien el suyo.
+Son los mismos intentos y dan dos números muy distintos. Más abajo hacemos la cuenta paso a paso.
 
 ## Cuál usar
 
-En atención al cliente, cada conversación es otra persona: ==pass^k mide la promesa de que funcione cada vez==. pass@k sirve cuando alguien elige entre varios intentos, como al generar código. La guía de Anthropic muestra que, a medida que crece k, pass@k sube y pass^k baja.
+**pass@k** sirve si alguien prueba varias respuestas y se queda con una buena, como con varias versiones de un programa. La k es cuántos intentos mirás.
+
+**pass^k** sirve si cada intento le toca a una persona distinta. A Ana no la ayuda que a otro cliente le haya ido bien. ==En atención al cliente mirá pass^k: que salga bien todas las veces.==
 
 ## Para llevarte {llevarte}
 
-Elegí la métrica según quién paga el intento fallido.
+Antes de elegir el número, preguntate quién sufre el intento que sale mal.

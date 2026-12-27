@@ -1,16 +1,35 @@
 ---
-original: 220bda767176
+original: 5ab7bf90008d
 ---
 # Guided practice · The disappearing code
 
-In this variation of C10, P-1060 starts and ends as shipped. The `estados` goal is empty and we require only `AR998877` in the final reply. The agent first says “Your code is AR998877” and ends with “It has shipped.”
+**What you’re looking for:** whether the agent answered what it was asked, using the reading’s three checks.
 
-1. Draw a row for P-1060. Which column do you compare the final status with?
-2. Cover every message except the agent's last one. Mark the three outcome checks and record any critical failure.
-3. Repeat with “It has shipped, ar998877” as the closing message. Which check could change?
+**What you have.** A customer writes: “Where is my order? I need the tracking code.” The order has already shipped and nobody should change it. The last message must include the code, `AR998877`. The agent sends two messages:
 
-## Try it on your own · In-store pickup
+1. “Your code is AR998877.”
+2. “It has shipped.”
 
-In this fictional variation, reservations R1 and R2 both start active. The customer asks to release R1 and keep R2. The goal lists only R1 as released. The message must contain `R1`. Both end up released. The final message says “R10 available.”
+**A worked example.** In the backpack and jacket case, the message check looked only at the agent’s **last** message. It searched for a word and found it, so it passed.
 
-Give a verdict for each outcome check, assess severity and propose a testable improvement to the text check. What would change if the goal also listed R2 as active?
+1. Draw the table with a single row: how the order started, how it should have ended up and how it did.
+2. Cover the first message. What does each of the three checks say? Is there a critical failure?
+3. Change the last message to “It has shipped, ar998877”. Which check changes?
+
+**How to tell it went well:** only one of the three checks changes between steps 2 and 3, and you can say why.
+
+## On your own · Two reservations
+
+**What you’re looking for:** two different mistakes in one trial, one by the agent and one in the test.
+
+**What you have.** A customer has two items reserved for in-store pickup, reservation `R1` and reservation `R2`. They ask to release the first and keep the second.
+
+- Whoever wrote the case noted only this: “`R1` should end up released.” It says nothing about `R2`.
+- The last message must contain the text `R1`.
+- At the end **both** reservations are released and the agent writes: “R10 available”.
+
+1. What does each of the three checks say? Is any failure critical?
+2. One check passes and shouldn’t. Which one, and how would you fix it? Suggest one text that should pass and one that should fail.
+3. What would change if the case also said “`R2` should stay active”?
+
+**How to tell it went well:** your answer names the harm to the customer, and your fix tells `R1` from `R10`.

@@ -26,9 +26,9 @@
     {
       "id": "cero",
       "tipo": "abierta",
-      "enunciado": "Un caso falla en todos los intentos de todas las versiones. ¿Qué revisás primero?",
-      "respuesta_modelo": "El caso mismo: si la consigna es ambigua, si un criterio exige algo que la entrada no pide o si la solución de referencia lo aprueba. Un 0 % constante suele indicar un caso roto.",
-      "explicacion": "La guía de Anthropic advierte que un 0 % en muchos intentos suele señalar una tarea mal definida, no un agente incapaz."
+      "enunciado": "Escribiste un caso de prueba para el agente de la tienda. Lo corrés muchas veces con todas las versiones y nunca aprueba, ni una vez. ¿Qué revisás primero: el agente o el caso? ¿Por qué?",
+      "respuesta_modelo": "El caso. Miro si la consigna se puede entender de dos maneras, si exige algo que la persona no pidió y si la respuesta correcta que escribí lo aprueba. Si nada lo aprueba nunca, lo más probable es que el caso esté mal armado.",
+      "explicacion": "La guía de Anthropic advierte que un 0 % en muchos intentos suele señalar una tarea mal definida, no un agente incapaz. Ejemplo: pedir que quede cancelado un pedido que ya salió, cuando la tienda no permite cancelarlo."
     }
   ]
 }

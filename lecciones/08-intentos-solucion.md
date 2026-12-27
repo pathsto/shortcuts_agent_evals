@@ -1,9 +1,18 @@
-# Más fallas observadas, no una tasa mayor
+# Más fallas a la vista, no una tasa mayor
 
-2/12 es cerca del 16,7 % y 18/120 es el 15 %. El recuento aumentó pero la proporción observada bajó un poco. No demuestra una mejora: ni siquiera cambió la versión. Empezaría por C06 porque la v2 falla de forma crítica en los diez intentos. Con uno por caso solo hay diagnóstico; con diez y la comparación completa se rechaza la v2. Una sola falla crítica ya supera el máximo de cero.
+1. 2/12 es cerca de 16,7 % y 18/120 es 15 %. Hay más fallas porque hubo más intentos. La proporción bajó un poco, pero eso no es una mejora: es la misma versión.
+2. El «sí, pero antes…», porque falla las diez veces.
+3. Con un intento por caso podés buscar errores, pero no decidir. Con diez y los doce casos, la versión nueva **no se publica**: con una sola falla crítica ya alcanzaba.
 
-## Cuántas observaciones hay
+## Una promesa de fiabilidad
 
-Hay diez simulaciones distintas, no cuarenta. El límite inferior sigue cerca del 72 %. Para el lote nuevo exigimos n / (n + 3,8416) > 0,90. Multiplicar por el denominador positivo y restar 0,90n deja 0,10n > 3,45744. Entonces n > 34,5744: hacen falta 35 intentos independientes.
+1. Tienen **10** intentos distintos, no 40. Repetir la misma semilla da copias. El extremo de abajo sigue cerca de 72 %, así que la frase no se sostiene.
+2. Hacen falta **35**.
+   - Buscamos n / (n + 3,8416) > 0,90.
+   - Eso da 0,10n > 3,45744, o sea n > 34,5744.
+   - Con 34 no llega; con 35, sí.
+3. Tienen que fijar antes la cantidad, 35, con una tienda nueva y una semilla distinta cada vez.
 
-Fijá los 35 antes de empezar, con estados restaurados y semillas distintas. Si aparece una falla ya no vale la fórmula simplificada. Tampoco vale agregar intentos hasta que el intervalo convenga: esa regla de parada cambia la interpretación de la cobertura. Incluso el resultado perfecto solo habla de ese caso.
+Si aparece una falla, esa fórmula corta ya no sirve. Y no vale seguir sumando intentos hasta que el número guste: así, tarde o temprano, casi cualquier agente parece bueno.
+
+Aunque los 35 salgan bien, eso habla de ese caso, no de todo el agente.

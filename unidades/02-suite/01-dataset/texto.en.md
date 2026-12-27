@@ -1,18 +1,28 @@
 ---
-original: 3e1333e742d1
+original: 5f8d29feb5ec
 ---
-The mini evaluation had five cases. Deciding whether to release a new version takes more, though not hundreds: Anthropic’s guide suggests starting with 20 to 50 tasks drawn from real failures. This course’s fictional suite has 12.
+**What this is for.** An **eval** is a test: you give an agent a situation and compare what should have happened with what really happened. Each situation is a **case**. More cases catch more mistakes before you release.
 
-## Where they come from {ejemplo}
+In this fictional shop, Ana asks to cancel a pair of running shoes. The agent says “Done, I’ve cancelled your order”, but the order is still active. That failure can become a case.
 
-C06 (a yes with a question attached), C07 (the cancellation times out) and C11 (the right reason) mimic failures a support team would see. C08, C10 and C12 come from new business requests: several orders at once, the tracking code and “cancel all my orders”.
+## Where cases come from {ejemplo}
 
-Each case has a **reference solution**: a trace that passes every check. If nobody can pass a case, the problem is usually the case itself.
+Block 1 had five cases. Now there are 12, and the new ones come from two places:
 
-## Two suites
+- **Mistakes already seen.** The shop doesn’t answer in time (a *timeout*) and the agent says it cancelled anyway, as happened to Ana.
+- **New business needs.** Someone wants to cancel two orders in one message.
 
-Label each case **regression** (it already works and mustn’t break) or **capability** (it doesn’t work yet and you want to improve it). ==A capability case that passes every time moves to the regression suite.== Record the task version. The τ-bench repository points to τ³ for updated airline and retail tasks.
+For each case, also write one complete correct answer. If nobody can pass it, check the case first. Anthropic’s guide suggests starting with 20 to 50 tasks drawn from real failures.
+
+## Two groups of cases
+
+A group of cases you run together is called a **suite**. Split yours in two:
+
+- **Regression:** what already works and mustn’t break. Example: don’t cancel if the customer says no.
+- **Capability:** what doesn’t work yet and you want to achieve. Example: cancelling two orders at once.
+
+==When a capability case passes every time, it moves to regression.==
 
 ## Takeaway {llevarte}
 
-Draw cases from real failures, write a reference solution for each and keep regression and capability apart.
+Draw cases from real failures, write a correct answer for each one, and separate what already works from what you want to achieve.

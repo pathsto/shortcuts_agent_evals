@@ -22,45 +22,45 @@
     {
       "id": "recomendacion",
       "tipo": "abierta",
-      "enunciado": "Escribí en tres frases la recomendación sobre la v2 para alguien que no leyó la suite.",
-      "respuesta_modelo": "No recomiendo publicar la v2: canceló pedidos sin una confirmación clara y en C07 dijo que había cancelado cuando el pedido seguía pendiente. Mejora con varios pedidos, el seguimiento y el costo, pero eso no compensa las fallas críticas. Propongo corregir esos defectos y volver a correr la misma suite con la misma semilla.",
-      "explicacion": "Una buena recomendación nombra la decisión, la evidencia crítica y un próximo paso que se pueda verificar."
+      "enunciado": "Escribile a la dueña de la tienda, que no vio las pruebas, tres frases sobre la v2: qué recomendás, qué pasó que lo justifica y qué harías después. Está bien si la entiende sin preguntarte nada.",
+      "respuesta_modelo": "No recomiendo publicar la v2: canceló pedidos sin un permiso claro y en otros casos dijo que había cancelado cuando el pedido seguía activo. Atiende mejor los pedidos múltiples, da el código de seguimiento y cuesta menos, pero eso no compensa esos daños. Propongo corregir esos errores y repetir la misma prueba antes de decidir de nuevo.",
+      "explicacion": "Una buena recomendación dice la decisión, el hecho que la justifica y un próximo paso que se pueda comprobar."
     }
   ],
   "repaso": [
     {
       "id": "resultado-trayectoria",
       "tipo": "abierta",
-      "enunciado": "¿Qué diferencia hay entre el resultado y la trayectoria de un intento, y dónde se mira cada uno?",
-      "respuesta_modelo": "El resultado es cómo quedó el sistema y se mira en el estado final. La trayectoria es cómo llegó el agente y se mira en la traza.",
-      "explicacion": "Un intento puede llegar al estado correcto rompiendo una regla, o decir algo correcto sin haberlo hecho."
+      "enunciado": "Un agente cancela un pedido. ¿Qué diferencia hay entre el resultado y el recorrido, y dónde mirás cada uno?",
+      "respuesta_modelo": "El resultado es cómo quedó el pedido, y lo miro en la tienda. El recorrido, o trayectoria, es cómo llegó el agente hasta ahí, y lo miro en la traza: el registro de mensajes y acciones.",
+      "explicacion": "El pedido puede quedar bien y el agente haber roto una regla, como cancelar sin preguntar. También puede decir algo correcto sin haberlo hecho."
     },
     {
       "id": "metrica-atencion",
       "tipo": "opcion",
-      "enunciado": "¿Qué métrica describe mejor la experiencia de un agente de atención al cliente?",
+      "enunciado": "Un agente atiende a muchos clientes y cada uno escribe una sola vez. ¿Qué número muestra mejor si todos quedan bien atendidos?",
       "opciones": [
-        "pass@k",
-        "pass^k",
-        "Los tokens promedio",
-        "La tasa con un intento"
+        "pass@k: al menos uno sale bien",
+        "pass^k: todos salen bien",
+        "Cuánto texto usa en promedio",
+        "Cómo salió una sola prueba"
       ],
       "correcta": 1,
-      "explicacion": "Cada persona necesita que su intento salga bien. pass^k mide que salgan bien todos los intentos."
+      "explicacion": "A cada persona le importa su propio pedido. pass^k mide que salgan bien todos los intentos, no uno entre varios."
     },
     {
       "id": "calibrar",
       "tipo": "abierta",
-      "enunciado": "¿Por qué se calibra un juez contra etiquetas humanas?",
-      "respuesta_modelo": "Para saber cuánto coincide con personas que aplican la misma rúbrica y en qué se equivoca. Si no se calibra, puede premiar respuestas que suenan bien pero son falsas.",
-      "explicacion": "El acuerdo y el kappa miden la coincidencia; leer los desacuerdos muestra qué evidencia le falta al juez."
+      "enunciado": "Tenés un juez automático que califica las respuestas del agente. ¿Para qué comparás sus notas con las de personas antes de usarlo?",
+      "respuesta_modelo": "Para saber cuánto coincide con personas que usan la misma rúbrica, la guía para calificar, y en qué se equivoca. Si no lo comparo, puede estar premiando respuestas que suenan bien y son falsas.",
+      "explicacion": "La coincidencia y el kappa dicen cuánto se parecen las notas. Leer dónde no coinciden muestra qué evidencia le falta al juez."
     },
     {
       "id": "falla-nueva",
       "tipo": "abierta",
-      "enunciado": "Después de publicar aparece una falla nueva. ¿Qué hacés con ella?",
-      "respuesta_modelo": "La convierto en un caso con entrada, estado inicial, estado esperado y criterios. Verifico que la versión actual falle, corrijo el agente y, cuando aprueba de forma consistente, la sumo a la suite de regresión.",
-      "explicacion": "Las fallas reales son la mejor fuente de casos, y la suite de regresión evita que vuelvan."
+      "enunciado": "El agente ya atiende gente y aparece un error que ninguna prueba había mostrado. ¿Qué hacés para que no vuelva a pasar?",
+      "respuesta_modelo": "Lo convierto en un caso: qué escribe la persona, cómo está la tienda al empezar, cómo tiene que quedar y cómo se califica. Compruebo que la versión actual falle, corrijo el agente y, cuando aprueba siempre, sumo el caso a los de regresión.",
+      "explicacion": "Los errores reales son la mejor fuente de casos. Los casos de regresión se corren antes de cada cambio y avisan si el error vuelve."
     }
   ]
 }

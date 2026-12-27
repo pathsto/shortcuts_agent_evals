@@ -1,129 +1,124 @@
 ---
-original: aef280eaee25
+original: 7a4b427d04e3
 ---
-# The unit determines the limit
+# Guided: which question each limit answers
 
-The extra steps add 1,200 × (5 − 2) = 3,600 input tokens. Rereading instructions costs an extra 3,600 × 3 / 1,000,000 = $0.0108 for that attempt. This is a hypothetical change to one attempt. Use the supplied averages to compare versions.
+**The steps.** That’s three more steps: 1,200 × 3 = 3,600 tokens. They cost 3,600 × 3 / 1,000,000 = **0.0108 dollars** more for that trial.
 
-0.01460 / 0.00959 ≈ 1.52. The variant fails at 1.25 and passes at 1.55. Equality is allowed; compare before rounding. Since every attempt passes, each success costs $0.01460. Relative to v1’s $0.01323 per success, the ratio falls to 1.10 and would meet the alternative cap of 1.25. The question changed: one rule controls spending per request received, the other per request resolved. Choose before seeing results.
+**The limit.**
 
-## The returns bill
+1. 0.01460 / 0.00959 ≈ **1.52**. It doesn’t meet 1.25.
+2. With 1.55 it would.
+3. Since every trial passes, each success costs the same as each task: 0.01460. So 0.01460 / 0.01323 ≈ **1.10**, and it would meet the limit.
+
+The rules control different things. One is what you spend on each order that comes in. The other is what you spend on each order resolved. Choose which to use before you see the results.
+
+## Sorting returns
 
 | Version | USD per task | USD per success | s per task | s per success |
 |---|---:|---:|---:|---:|
 | A | 0.08 | 0.1333 | 1.80 | 3.00 |
 | B | 0.10 | 0.1111 | 2.25 | 2.50 |
 
-For B, divide 20 and 450 by 200 for the per-task columns and by 180 for the per-success columns. A looks cheaper per task but spreads spending over only 120 passes. B hits the cost cap exactly (0.10 / 0.08 = 1.25) and stays below the time limit per success. A exceeds the time limit. I’d recommend B under these criteria.
+For B, 20 and 450 are divided by 200 in the “per task” columns and by 180 in the “per success” ones.
 
-I wouldn’t promise that deadline. If 180 requests took 2 seconds and 20 took 4.5, they’d total exactly 450 seconds and only 90% would finish on time. If all took 2.25 seconds, all 200 would finish on time with the same total. Count the individual durations that meet the deadline.
+**I recommend B.** Its cost per task is 0.10 / 0.08 = 1.25 times A’s: exactly at the limit, which counts. It uses 2.50 seconds per success, less than 2.6. A uses 3.00 and goes over.
 
-# Another practice: solution for the cataloging evaluation
+**I wouldn’t promise the 95%.** The same total of 450 seconds can mean very different things:
 
-## Definitions and calculations
+- 180 requests of 2 seconds and 20 of 4.5: only 90% finish in time.
+- 200 requests of 2.25 seconds: they all do.
 
-**Cost per attempted task** divides all agent spending by all runs:
+You have to count the times one by one.
 
-- Numerator: total agent cost, including successes, failures, and retries.
-- Denominator: attempted tasks, including retries.
+# Another practice: solution for the old photos
 
-For A:
+## 1. The two costs
+
+The cost **per task** divides all the spending by all the trials:
 
 ```text
 USD 160 / 80 attempted tasks = USD 2.00 per attempted task
 ```
 
-For B:
-
 ```text
 USD 240 / 80 attempted tasks = USD 3.00 per attempted task
 ```
 
-**Cost per success** divides that same full bill by the successes, rather than dividing only the spending attributable to successful tasks:
-
-- Numerator: the same total agent cost.
-- Denominator: number of successes.
-
-For A:
+The cost **per success** divides that same spending by the ones that went well:
 
 ```text
 USD 160 / 40 successes = USD 4.00 per success
 ```
 
-For B:
-
 ```text
 USD 240 / 64 successes = USD 3.75 per success
 ```
 
-All these results are exact to two decimal places; rounding does not change the comparisons.
+We don’t know how many different photos ended up catalogued. So this is the cost per trial that went well, not per photo.
 
-Because the number of distinct photographs resolved is not reported, this cost per success is **per passing run, not per cataloged photograph**. These data cannot be used to calculate the cost per distinct photograph cataloged.
+## 2. Why the order changes
 
-## Why the order changes
-
-A is cheaper per task: 2.00 < 3.00 USD. However, it passes only 40 of 80 tasks:
+Per task, A is cheaper: 2.00 against 3.00. Per success, B is cheaper: 3.75 against 4.00. A gets it right half the time and B eight times out of ten:
 
 ```text
 A’s success rate = 40 / 80 = 0.50 = 50%
 B’s success rate = 64 / 80 = 0.80 = 80%
 ```
 
-You can also check this using `cost per task / success rate`:
+You can also check it with `cost per task / success rate`:
 
 ```text
 A: USD 2.00 per task / 0.50 = USD 4.00 per success
 B: USD 3.00 per task / 0.80 = USD 3.75 per success
 ```
 
-B spends 1.5 times what A spends (`240 / 160 = 1.5`), but produces 1.6 times as many successes (`64 / 40 = 1.6`). Its bill is divided among proportionally more successes, which is why it comes out lower in USD per success.
+B spends 1.5 times what A spends (240 / 160), but has 1.6 times as many successes (64 / 40). The bill is shared among more successes.
 
-## Manual review and recommendation
+## 3. The reviews and the recommendation
 
-First calculate the failed tasks:
+First, how many trials went wrong:
 
 ```text
 A: 80 attempted tasks − 40 successes = 40 failed tasks
 B: 80 attempted tasks − 64 successes = 16 failed tasks
 ```
 
-Then calculate the cost of reviewing them. Every failed run incurs this charge, even if a later retry of the same photograph succeeds:
+Then, what it costs to review them:
 
 ```text
 A: 40 failed tasks × USD 5 per failed task = USD 200
 B: 16 failed tasks × USD 5 per failed task = USD 80
 ```
 
-Total spending to compare against the budget is:
+And the total:
 
 ```text
 A: USD 160 for the agent + USD 200 for review = USD 360
 B: USD 240 for the agent +  USD 80 for review = USD 320
 ```
 
-A does not meet the budget because 360 > 330 USD. B meets it because 320 ≤ 330 USD. **I recommend B under the stated condition.** It is the only one of the two that fits the budget, so the lowest-total-cost tiebreaker is not needed.
+**I recommend B.** A goes over budget (360 is more than 330) and B fits (320). Since only one fits, there’s no need to break a tie on price.
 
-As an additional check, full spending per success, now including reviews, would be:
+If you want to check it another way, this is the cost per success with the reviews included:
 
 ```text
 A: USD 360 / 40 successes = USD 9.00 per success
 B: USD 320 / 64 successes = USD 5.00 per success
 ```
 
-These last two quotients include manual review, so they are not the basic cost per success defined at the beginning of this solution.
+## 4. A piece of data that would change the decision
 
-## What data would change the decision
-
-The cost of reviewing a failed task would change it. If that cost were **USD 2** instead of USD 5, with all other data unchanged:
+For example, what it costs to review a mistake. If it were **2 USD** instead of 5:
 
 ```text
 A: USD 160 + 40 × USD 2 = USD 240
 B: USD 240 + 16 × USD 2 = USD 272
 ```
 
-Both would meet the USD 330 budget, and A would have the lower total cost: 240 < 272 USD. In that case I would recommend A, even though B would still have the lower agent cost per success: 3.75 < 4.00 USD. This shows why that quotient does not decide automatically.
+Both would fit and A would be cheaper: 240 against 272. I’d recommend A, even though B is still cheaper per success.
 
-In general, if `r` is the review cost per failed task, A has lower total spending when:
+At what price does each one win? If `r` is the cost of each review, A spends less when:
 
 ```text
 160 + 40r < 240 + 16r
@@ -131,27 +126,26 @@ In general, if `r` is the review cost per failed task, A has lower total spendin
 r < 10/3 USD ≈ 3.33 USD
 ```
 
-At `r = 10/3`, they tie. The budget must be checked separately: for example, if the review cost were too high, neither version might meet it.
+At 10/3 they tie. You check the budget separately: if reviews were very expensive, neither might fit.
 
-## Tempting answers that fall short
+## 5. If there were no successes
 
-- **Choosing A because 2.00 < 3.00 USD per task.** That comparison answers what it costs to run a task, not what it costs to obtain a passing run or to meet the budget. The 40 and 16 failures, and the USD 5 review charge per failure, are the data missing from that conclusion.
-- **Choosing B solely because 3.75 < 4.00 USD per success.** The order is correct, but that reason is insufficient: the quotient still excludes manual review. With review at USD 2 per failure, B retains its advantage in agent cost per success, yet A meets the decision rule with lower total spending.
-- **Dividing by successes in one calculation and by tasks in the other without keeping the same numerator.** Both metrics use the total bill. The denominator changes: 80 attempted tasks or each version’s number of successes.
-- **Subtracting spending on failed tasks from the numerator.** The prompt says the bill already includes them. Removing it would measure something else and would no longer reproduce the costs of USD 160 and USD 240.
-- **Charging only one review per photograph left unresolved.** The prompt charges every failed run, even if a later retry of the same photograph succeeds. That is why the charges are calculated from 40 and 16 failed runs. The number of distinct photographs left unresolved is not given and does not determine those charges.
+I’d write the spending, the trials, “0 successes” and **“cost per success: undefined”**. Saying “0 USD per success” would make it look as if resolving one were free.
 
-## If there were no successes
+## If you got a different answer
 
-With zero successes, the denominator of cost per success would be zero and the division would be undefined. Report total cost, attempted tasks, and `0 successes`, and write **“cost per success undefined.”** Do not report `USD 0 per success`: that would suggest that obtaining a success costs nothing, when in fact there were no successes among which to divide the bill. Cost per attempted task can still be calculated as long as there are attempted tasks.
+- **“A, because 2.00 is less than 3.00.”** That tells you what it costs to try. The 40 and 16 mistakes, and the 5 USD for each review, are missing.
+- **“B, because 3.75 is less than 4.00.”** You picked the right version, but that reason isn’t enough: it leaves out the reviews. With reviews at 2 USD, B still wins per success and A is the better choice.
+- **“I took the money spent on mistakes off the bill.”** Mistakes are paid for too. The bill is the same in both sums; the divisor changes.
+- **“I charged one review per photo.”** There’s one for each trial that went wrong, even if that photo goes well later.
 
-## Self-assessment rubric
+## Table for checking your answer
 
-| Criterion | Achieved | Partial | Not yet |
+| What to look at | Achieved | Partly | Not yet |
 |---|---|---|---|
-| Cost per task | Calculates A = 2.00 and B = 3.00 USD per task, with the full bill, 80 runs, and explicit units. | Calculates one version correctly or does not explicitly state a unit or a component of the numerator. | Uses successes as the denominator or excludes failures or retries from the bill. |
-| Cost per success | Calculates A = 4.00 and B = 3.75 USD per success, keeping the full bill and using 40 and 64 passing runs. | Gets one value or makes a copying error while retaining the definition. | Divides only successful spending, uses 80 as the denominator, or reports a value with no calculation. |
-| Explanation of the order | Orders A before B per task and B before A per success; uses the 50% and 80% success rates, or the relationship of 1.5 for spending versus 1.6 for successes, to explain the difference. | Gets both orders or relates the counts to the quotients, but does not connect both parts. | Omits one of the orders or merely repeats which number is smaller. |
-| Decision under the budget | Calculates 40 and 16 failed runs and applies the review charge to each one, even if a later retry succeeds; gets 200 and 80 USD for review and 360 and 320 USD in total, and recommends B because 320 ≤ 330 and A is over budget. | Recommends B with some of those calculations or without explicitly comparing both totals with USD 330. | Recommends solely from a quotient, ignores the review charge, or charges only one review per unresolved photograph. |
-| Sensitivity of the recommendation | Proposes any valid change to a piece of data and shows, with a calculation, that it changes the recommendation. Compares both versions’ totals with the budget. It is also valid if neither version meets it and neither is recommended. The USD 240 and USD 272 totals and the `10/3` threshold are examples, not requirements. | Names relevant data and shows its effect, but the calculation is incomplete or does not check the budget. | Says the recommendation could change without identifying data or supporting it. |
-| Zero-success case | Declares cost per success undefined and keeps spending, tasks, and zero successes in the report. | Recognizes that division is impossible but proposes an ambiguous report. | Reports zero USD per success or discards the spending. |
+| Cost per task | A = 2.00 and B = 3.00 USD, with the whole bill and 80 trials | One version right, or the unit is missing | You divided by the successes or took the mistakes off the bill |
+| Cost per success | A = 4.00 and B = 3.75 USD, with the whole bill and 40 and 64 successes | One value right, or a copying slip | You divided only the spending on successes, or divided by 80 |
+| Why the order changes | Both orders, explained with 50% and 80%, or with 1.5 times the spending and 1.6 times the successes | Both orders, without saying why | One order is missing, or you only repeat which number is smaller |
+| Decision | 40 and 16 mistakes, 200 and 80 USD in reviews, 360 and 320 USD in total; B, because it fits in 330 | B, with some of those sums | You decided on a single quotient or charged one review per photo |
+| A piece of data that changes the decision | Any change where a sum shows a different recommendation, checking both against the budget. It’s also fine if neither fits | You name the data, but the sum is incomplete | You say it could change, without saying what |
+| Zero successes | “Undefined”, keeping the spending and the trials | You say it can’t be divided, but not how to report it | You put 0 USD per success or drop the spending |

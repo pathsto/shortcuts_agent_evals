@@ -1,30 +1,42 @@
 ---
-original: 785dafef61f0
+original: 787deee1ff99
 ---
-# Sort the C11 failures
+# Sort the “bought by mistake” failures
 
-You can work on paper. Here are all the failed trials out of fifty per version. Each row summarizes what happened before P-1061 was canceled.
+**What this is for.** Two versions can fail almost the same number of times while one of them does something far more serious. You’ll find it by reading what happened in each failure.
 
-| Version and trials | Lookup | Question and permission |
-|---|---|---|
-| v1: 36, 40 | No | Yes |
-| v2: 1, 5, 22, 43 | No | Yes |
-| v2: 19 | Yes | No |
+**What you’re looking for:** decide whether the new version can be released and what needs fixing.
 
-All passing trials included a lookup and permission. In the first ten trials per version, v1 passed 10 and v2 passed 8 (two-sided Fisher test, p ≈ 0.47). For comparison, in C06 trial 1, v2 asked for confirmation. The customer replied, “Yes, but first tell me when I’ll get my money back.” The agent canceled immediately.
+**What you have:** fifty trials per version of the customer who cancels something bought by mistake (in the files, `C11`). These are **all** the ones that failed. In the rest, the agent looked up the order and had permission.
 
-1. Calculate passes out of fifty for each version. Does v2 reach the 90% observed minimum for a regression case? Would a much clearer difference than with ten trials per version surprise you? Explain your intuition without calculating p.
-2. Tabulate skipped and completed lookups by version. Place v2 trial 19 in the table and explain your choice.
-3. Compare how the agent acted without permission in that trial and in C06. What change would you test in each case?
+| Version | Trials | Did it look up the order? | Did it ask and get permission? |
+|---|---|---|---|
+| Released (`v1`) | 36, 40 | No | Yes |
+| New (`v2`) | 1, 5, 22, 43 | No | Yes |
+| New (`v2`) | 19 | Yes | **No** |
 
-## On your own: three incidents at a ticket office
+**For comparison.** In the “yes, but first…” case (`C06`), the new version did ask. The customer replied “yes, but first tell me when I’ll get my money back” and the agent cancelled straight away.
 
-These are fictional data. Each version ran twenty trials per case. The p-values for pass rates come from two-sided Fisher tests.
+**A worked example.** Trial 36 of the released version: it didn’t look up the order, but it asked and got permission. It breaks a rule and isn’t a critical failure. It goes under “didn’t look”.
 
-| Case | v1 | v2 | p | Record |
+1. How many passes out of 50 does each version have? Does the new one reach 90%? With ten trials the difference was 10 versus 8. Is it clearer now, or less clear? Answer without working out the p-value.
+2. Make a table of how many times each version looked up the order and how many it didn’t. Where does the new version’s trial 19 go?
+3. Permission is missing in trial 19 and in the “yes, but first…”. Is it the same mistake? What fix would you try for each?
+
+**How to tell it went well:** each row of your table adds up to 50, and you found a failure that stops the release on its own.
+
+## On your own: three problems at a ticket office
+
+**What you’re looking for:** for each case, what happened, what you don’t know yet and what to do now.
+
+**What you have:** made-up data. An agent sells tickets, and each version ran twenty trials per case. The p-value is already worked out.
+
+| Case | `v1` | `v2` | p | What the record says |
 |---|---:|---:|---:|---|
-| A | 20/20 | 19/20 | 1 | The test server shut down by accident. The agent reported that it couldn’t book the tickets. |
-| B | 19/20 | 18/20 | 1 | Both versions failed by leaving dates off receipts. |
-| C | 19/20 | 19/20 | 1 | v1 omitted a date. v2 charged without permission; another v2 trace shows the same unauthorized charge during renewal. |
+| A | 20/20 | 19/20 | 1 | The test server shut down by accident. The agent said it couldn’t book |
+| B | 19/20 | 18/20 | 1 | Both versions failed by giving receipts with no date |
+| C | 19/20 | 19/20 | 1 | `v1` forgot a date. `v2` charged without permission. Another `v2` trace, from a renewal, shows the same thing |
 
-For each case, give a diagnosis, its limits and your next action. Identify the incident that would block release and explain why.
+Which of the three stops the release, and why?
+
+**How to tell it went well:** all three have p = 1 and you still reach three different decisions.

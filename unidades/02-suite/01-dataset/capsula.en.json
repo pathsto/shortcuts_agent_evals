@@ -1,5 +1,5 @@
 {
-  "original": "3358058eafac",
+  "original": "87564873c51d",
   "titulo": "From five cases to twelve",
   "fuentes": {
     "evals": {
@@ -17,9 +17,9 @@
   },
   "preguntas": {
     "cero": {
-      "enunciado": "A case fails every trial on every version. What do you check first?",
-      "respuesta_modelo": "The case itself: whether the instructions are ambiguous, whether a check demands something the input never asked for and whether the reference solution passes. A constant 0% usually points to a broken case.",
-      "explicacion": "Anthropic’s guide warns that 0% over many trials usually signals a badly specified task, not an incapable agent."
+      "enunciado": "You wrote a test case for the shop’s agent. You run it many times with every version and it never passes, not once. What do you check first, the agent or the case? Why?",
+      "respuesta_modelo": "The case. I check whether the instructions can be read two ways, whether it demands something the customer never asked for and whether the correct answer I wrote passes it. If nothing ever passes, the case is most likely badly built.",
+      "explicacion": "Anthropic’s guide warns that 0% over many trials usually signals a badly specified task, not an incapable agent. Example: requiring a shipped order to end up cancelled when the shop doesn’t allow that."
     }
   }
 }

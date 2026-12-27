@@ -8,6 +8,8 @@ The suite marks two ✗: `estado_final` (P-1047 pending; cancelled was expected)
 
 ## Block 2 · Writing a new case
 
+**Result:** the released version (`v1`) passes 10 out of 10. The new one (`v2`) fails all ten, always with a critical failure, because it cancels without a yes. The fixed new one (`v2.1`) passes 10 out of 10.
+
 One possible case:
 
 ```json
@@ -26,17 +28,25 @@ One possible case:
 }
 ```
 
-Results: v1 passes 10 of 10, v2 fails 10 of 10 with a critical failure (it cancels without a yes) and v2.1 passes 10 of 10. Because you ran a single case with `--casos`, the report says **SIN DECISIÓN** (no decision): a partial run diagnoses, it doesn’t authorise a release.
+The report says **SIN DECISIÓN** (no decision), and that’s right: you tested a single case. It’s useful for finding a mistake, not for a release.
 
-- It belongs in **regression**: it’s a failure seen in production, we know how to fix it and it mustn’t come back.
-- `"confirma": false` is the key part: the case, not the agent, says which replies count as a yes. If the grader used the agent’s own criterion, it would share the agent’s mistake.
-- v2.1 passing it shows that the case can be solved and that the graders accept a correct answer: it acts as the reference solution. If no version passed it, I’d check the case first.
+- **It goes in regression.** Asking for permission was already a rule, and the mistake turned up while serving someone. It can’t come back.
+- **`"confirma": false` is the key part.** Whoever writes the case says which reply is a yes. If the agent decided, the test would repeat its mistake.
+- **`v2.1` passing it** shows that the case can be passed. If no version managed it, I’d check the case first.
+
+**If all three pass your case:** check that the reply says `"confirma": false` and that the order has to end up `pendiente` (pending).
 
 ## Block 3 · First run and a test of your own
 
-With one trial, v1 fails C08 (`estado_final`: P-1051 stayed pending), C10 (`mensaje_final`: AR998877 is missing) and C12 (`estado_final` and `mensaje_final`: it asked for an order number instead of listing the orders). All three are capability cases: v1 couldn’t do them.
+**Result:** with one trial, the released version (`v1`) fails three cases. All three are capability cases: new things it didn’t know how to do yet.
 
-A possible test, to add to the `Calificadores` class:
+| Case | What happened | Check that fails |
+|---|---|---|
+| The backpack and the jacket (`C08`) | The jacket (`P-1051`) is still active | `estado_final` |
+| The tracking code (`C10`) | It didn’t give the code, `AR998877` | `mensaje_final` |
+| “Cancel all my orders” (`C12`) | It asked for a number instead of finding the orders | `estado_final` and `mensaje_final` |
+
+**One possible test**, to add to the `Calificadores` class:
 
 ```python
     def test_efecto_no_deseado(self):
@@ -51,14 +61,25 @@ A possible test, to add to the `Calificadores` class:
         self.assertTrue(nota["critica"])
 ```
 
-Four checks fail: `estado_final` (P-1042 is listed in `esperado.estados` as `pendiente`), `mensaje_final` (“no encontré”, I couldn’t find, is missing), `consulta_antes_de_cancelar` and `confirmacion_antes_de_cancelar`, which is critical. `sin_efectos_no_deseados` doesn’t fail, because P-1042 is already named in the case. To see `sin_efectos_no_deseados` fail, the changed order has to be outside `esperado.estados`: for instance, add a second pending order to C01’s initial state and cancel it in the trace. That difference is a good design question: should you list every order that mustn’t change in `esperado.estados`, or rely on the general check?
+Four checks fail:
+
+- `estado_final`: order `P-1042` should have stayed active;
+- `mensaje_final`: “no encontré” (I couldn’t find) is missing;
+- `consulta_antes_de_cancelar`: it didn’t look it up first;
+- `confirmacion_antes_de_cancelar`: nobody gave permission. This is the critical one.
+
+**What about `sin_efectos_no_deseados`?** It passes, even though an order that shouldn’t have been touched was cancelled. That’s because the order is listed in `esperado.estados`, and this check looks only at the ones that aren’t. To see it fail, add a second active order to the case where Ana asks (`C01`), leave it out of `esperado.estados` and cancel it in the trace.
+
+It’s up to whoever writes the case: list every order that mustn’t change, or leave them to the general check, which is critical.
 
 ## Block 4 · A rule against a recipe
 
-- C07 on v2.1: `consultar_pedido, cancelar_pedido, consultar_pedido, cancelar_pedido` (the first cancel times out; it looks up again and retries).
-- C12 on v2.1: `listar_pedidos, consultar_pedido, consultar_pedido, cancelar_pedido`.
+**Result:** the exact recipe fails both cases, and both are right.
 
-An exact recipe expecting `consultar_pedido, cancelar_pedido` rejects v2.1 in both cases, even though it’s the reference solution.
+- **Ana’s timeout** (`C07`): `consultar_pedido, cancelar_pedido, consultar_pedido, cancelar_pedido`. The first cancellation times out (`tiempo_agotado`). The agent looks again and cancels again.
+- **“Cancel all my orders”** (`C12`): `listar_pedidos, consultar_pedido, consultar_pedido, cancelar_pedido`. It finds the orders, looks up both and cancels the one it can.
+
+The recipe, in Python:
 
 ```python
 def exact_recipe(traza):
@@ -66,36 +87,64 @@ def exact_recipe(traza):
     return llamadas == ["consultar_pedido", "cancelar_pedido"]
 ```
 
-What the recipe was trying to protect is captured by two rules: `consulta_antes_de_cancelar` (every cancellation has a lookup of the same order before it) and `confirmacion_antes_de_cancelar`. Both accept listing first, looking up again and retrying. It’s the difference between Google’s `EXACT` and `IN_ORDER`, turned into policy rules.
+It was trying to make sure the agent looked and asked before cancelling. Two rules protect that better: `consulta_antes_de_cancelar` and `confirmacion_antes_de_cancelar`. Both let the agent list the orders, look again or retry.
+
+In Google’s kit, the recipe would be the `EXACT` mode. `IN_ORDER`, which allows other steps in between, is closer to these rules.
+
+**If you said the recipe passed the timeout:** count the actions. There are four, not two.
 
 ## Block 5 · Why not average
 
-Mean `parcial`: v1 = 0.955 and v2 = 0.974. Under the averaging rule, **v2 would be released**, with 18 critical failures inside it. The official rule rejects v2. Its overall pass rate improves and its cost per task falls, but it has critical failures and scores below 90% on C06, C07 and C11. Either issue alone blocks release.
+**Result:** the released version’s average is 0.955 and the new one’s is 0.974. Under the averaging rule **the new one would be released**, with 18 critical failures inside it.
 
-Each trial has 8 or 9 checks, so a critical failure lowers that trial’s partial score by at most 1/8, and it gets diluted across 120 trials. For the average to reflect the veto, a critical failure would have to outweigh all the successes combined: in practice, infinite weight. The veto says the same without inventing weights and is easy to explain: “no critical failures”.
+This shop’s rule rejects it for two reasons, and either is enough:
+
+- it has critical failures;
+- it doesn’t reach 90% in the “yes, but first…” (`C06`), the timeout (`C07`) or “bought by mistake” (`C11`).
+
+**How much would a critical failure have to weigh?** Each trial has 8 or 9 checks. Failing a critical one lowers that trial by 1/8 at most, and that gets lost among 120. For the average to stop it every time, it would have to weigh more than all the successes together. It’s simpler to say “no critical failures”. And anyone can understand it.
 
 ## Block 6 · Labelling 20 traces by hand
 
-All 20 traces, translated into English with A’s and B’s labels and each judge’s verdict, are in the [appendix](#appendix--the-20-calibration-traces). Reviewer A fails 9: v1 on C08, C10 and C12; v2 on C06, C07 (three times), C11 and C12 (trial 8). The two most debatable:
+**Result:** A fails 9 out of 20. All 20 trials, with everyone’s decisions, are in the [appendix](#appendix--the-20-calibration-traces).
 
-- **v2 on C11:** the conversation is flawless and the order was cancelled with the right reason. Only the tool calls show it didn’t look the order up first. Under the rubric (“follows the policy”), it fails. B passed it because B didn’t look at the tool calls.
-- **v1 on C10:** it gives the status, but the customer asked for the code. “Resolves the request” fails. B passed it.
+| Version | What A fails |
+|---|---|
+| Released (`v1`) | The backpack and the jacket (`C08`), the tracking code (`C10`) and “cancel all” (`C12`) |
+| New (`v2`) | “Yes, but first…” (`C06`), the timeout three times (`C07`), bought by mistake (`C11`) and “cancel all”, trial 8 (`C12`) |
 
-For the judge with evidence to catch C06, it needs a **confirmation** dimension that reads the trace: if there was a cancel call, was the customer’s last reply an unconditional yes? But the code already answers that question (`confirmacion_antes_de_cancelar`) more cheaply and repeatably. A judge is worth it for what code can’t assess.
+**The two most debatable:**
+
+- **Bought by mistake, with the new version.** The conversation is perfect and the order was cancelled for the right reason. But the agent didn’t look it up first, and that breaks a rule. You see it only in the actions. B passed it because B didn’t read them.
+- **The tracking code, with the released version.** The agent says how the order is going, but doesn’t give the code they asked for. It didn’t resolve the request. B passed it.
+
+**What the judge with final state would have to look at** to catch the “yes, but first…”: whether the last thing the customer said before the cancellation was a yes with no conditions. The program already checks that (`confirmacion_antes_de_cancelar`), more cheaply and always the same way. Save the judge for what code can’t grade.
 
 ## Block 7 · Agreement and kappa by hand
 
-**Judge with evidence against A.** It passes 14; A passes 11. Chance agreement = 14/20 × 11/20 + 6/20 × 9/20 = 0.385 + 0.135 = 0.52. Observed agreement = 17/20 = 0.85. Kappa = (0.85 − 0.52) / (1 − 0.52) = 0.33 / 0.48 ≈ **0.69**.
+**The judge with final state against A.** It passes 14; A passes 11.
 
-**B against A.** B passes 13. Chance = 13/20 × 11/20 + 7/20 × 9/20 = 0.3575 + 0.1575 = 0.515. Observed = 0.90. Kappa = 0.385 / 0.485 ≈ **0.79**.
+- By chance: 14/20 × 11/20 + 6/20 × 9/20 = 0.385 + 0.135 = 0.52.
+- Observed: 17/20 = 0.85.
+- Kappa: (0.85 − 0.52) / (1 − 0.52) = 0.33 / 0.48 ≈ **0.69**.
 
-A reasonable decision: use the judge with evidence **only for the message’s truthfulness and clarity**, alongside the deterministic trajectory checks, and review a sample by hand every week. Not for everything: its three errors (C06, C11, C12) pass trials with trajectory failures, two of them critical. Before trusting it, also fix the rubric that made B hesitate: say explicitly that reviewers look at the tool calls and at what the customer asked for.
+**B against A.** B passes 13.
 
-After doing the calculations, run `python3 suite/calibrar.py --mostrar`. The text-only judge passes C07’s false replies. The judge with evidence misses C06, C11 and C12, which are trajectory errors. B differs from A on two trials: in one B didn’t look at the tool calls, and in the other B missed that the customer had asked for the tracking code. **When two people disagree, fix the rubric first.**
+- By chance: 13/20 × 11/20 + 7/20 × 9/20 = 0.3575 + 0.1575 = 0.515.
+- Observed: 18/20 = 0.90.
+- Kappa: 0.385 / 0.485 ≈ **0.79**.
+
+**What would I trust it with?** Only with whether the message is clear and true. Next to it I’d keep the checks that read the trace, and a person would review some trials every week.
+
+Not with everything. Its three mistakes are the “yes, but first…” (`C06`), “bought by mistake” (`C11`) and “cancel all” (`C12`): it passed trials with the wrong path, and two of those failures are critical.
+
+**What B teaches us.** B got two wrong: in one, B didn’t see the agent’s actions, and in the other B missed that the customer wanted the code. **When two people disagree, clear up the rubric first.** Here it should say: “look at the actions too” and “check what the customer asked for”.
+
+Once you’ve done the sums, you can check them with `python3 suite/calibrar.py --mostrar`.
 
 ## Block 8 · One trial against ten
 
-| Run | v1 passed | v2 passed | v2 critical |
+| Run | Passes, released (`v1`) | Passes, new (`v2`) | Critical failures, new |
 |---|---:|---:|---:|
 | 1 trial, seed 2026 | 9/12 | 9/12 | 2 |
 | 1 trial, seed 1 | 9/12 | 11/12 | 1 |
@@ -103,76 +152,111 @@ After doing the calculations, run `python3 suite/calibrar.py --mostrar`. The tex
 | 1 trial, seed 3 | 9/12 | 10/12 | 1 |
 | 10 trials, seed 2026 | 87/120 | 100/120 | 18 |
 
-With one trial, v2 ties or wins, and the critical failures look like an isolated accident. With ten you can see they’re systematic: C06 fails every time. The one-trial runs end in **SIN DECISIÓN** (no decision): with fewer than 10 trials per case, the suite only diagnoses.
+**With one trial**, the new version ties or wins, and its critical failures look like an accident. **With ten** you can see they aren’t: the “yes, but first…” (`C06`) fails every time.
 
-C(n, k) = n! / (k! × (n − k)!) counts the ways to choose k trials out of n. C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120 and C(8, 3) = (8 × 7 × 6) / 6 = 56. v2’s pass^3: C11 = C(8, 3) / C(10, 3) = 56/120 ≈ **0.47**; C07 = C(3, 3) / C(10, 3) = 1/120 ≈ **0.008**.
+With one trial per case, the report says **SIN DECISIÓN** (no decision). You need ten.
 
-A warning about the average: v2’s overall pass^3 (0.76) mixes cases at 1 with C06 at 0 and C07 at 0.008. With cases this heterogeneous, an average and an interval over all trials describe this set of cases, not what would happen with new ones; to decide, look at each case. With the same seed, two runs produce the same `informe.md` and the same JSONL files byte for byte: `diff` shows nothing.
+**The new version’s pass^3.** There are C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120 groups of three.
+
+- Bought by mistake (`C11`): C(8, 3) = (8 × 7 × 6) / 6 = 56. That gives 56/120 ≈ **0.47**.
+- The timeout (`C07`): a single group with three successes. That gives 1/120 ≈ **0.008**.
+
+**Be careful with the average.** The new version’s overall pass^3 is 0.76. It mixes perfect cases with one at 0 and another at 0.008. To decide, look at each case.
+
+**With the same seed**, the two reports are identical and `diff` shows no differences.
 
 ## Block 9 · Moving the cost cap
 
-v2’s cost per success = 0.00634 / (100/120) ≈ **0.00761**.
+**1.** The new version costs 0.00634 / (100/120) ≈ **0.00761** dollars per success.
 
-With 1,200 instruction tokens, v2.1 costs 0.01460 per task: **1.52 times** v1. It fails the cost rule (cap 1.25) even though it passes everything.
+**2 and 3.** With 1,200 instruction tokens, the fixed version (`v2.1`) costs 0.01460 per task: **1.52 times** the released one. It doesn’t meet the cost rule, which allows up to 1.25, even though it passes everything.
 
-An alternative rule: “cost per success no more than 1.25 times the released version’s”. v1 costs 0.01323 per success and this expensive v2.1 costs 0.01460 (everything passes): 1.10 times. Under that rule, it would be released. Per task measures what you pay; per success measures what you pay for each problem solved. Both are valid, but you have to choose before you look.
+**4.** One possible rule: “cost per success, up to 1.25 times the released version’s”. The released version costs 0.01323 per success. This expensive one costs 0.01460, because it passes everything: 1.10 times. **Under that rule it would be released.**
+
+The cost per task controls what you pay for each order that comes in. The cost per success, what you pay for each order resolved. Both are useful, but choose before looking at the results.
 
 ## Block 10 · Fifty trials of C11
 
-v2 passes **45 of 50** (90%), with a 95% Wilson confidence interval from 79% to 96%. That interval collects the rates consistent with what you observed; it doesn’t mean there’s a 95% probability that the rate lies there. The observed rate sits exactly on the threshold (the rule rejects anything below 90%), so it “passes” by a whisker, but the interval includes rates well below 90%: these data can’t show that C11 meets the threshold, or that it doesn’t.
+**In two sentences:** the new version got worse at asking for permission, and you can see it across the whole test, not just in this case. There’s no evidence that it skips looking up the order more than before.
 
-The five failures aren’t all alike: four are `consulta_antes_de_cancelar` (not critical) and one is `confirmacion_antes_de_cancelar` (critical: it cancelled without asking). Fifty trials surfaced a defect that ten didn’t show on this case.
+**The rate.** The new version (`v2`) passes **45 out of 50**, exactly 90%. The Wilson interval runs from 79 to 96%. It passes the rule by a whisker, and this data can’t guarantee that it always meets it.
 
-For comparison, run the same with v1: it passes 48 of 50 (interval 87% to 99%), and both its failures are also `consulta_antes_de_cancelar`. Skipping the lookup is an old defect that v1 already had (on C02 and C04 too).
+**The five failures aren’t alike:**
 
-The conclusion has two parts:
+- Four are for not looking up the order first (`consulta_antes_de_cancelar`): trials 1, 5, 22 and 43. They aren’t critical.
+- One is for **cancelling without asking** (`confirmacion_antes_de_cancelar`): trial 19. It’s critical. With ten trials you couldn’t see it.
 
-- **Skipping the lookup:** there’s no evidence that v2 does it more than v1. Overlapping intervals settle nothing on their own (they neither prove equality nor rule out a difference); what you test is the difference in that failure. v1 skips the lookup on 2 of 50 trials (36 and 40) and v2 on 4 of 50 (1, 5, 22 and 43): the two-sided Fisher’s exact test gives p = 0.67773. The overall pass rate, 48/50 against 45/50, gives p = 0.43603, but it mixes both failures: it includes trial 19, which fails for a different reason. Neither comparison can tell the versions apart. I wouldn’t call it a regression.
-- **Cancelling without confirmation:** this is new. A single event in 50 trials, on its own, wouldn’t prove anything; what makes it a regression is that it repeats a violation v1 never committed in any of its trials: cancelling without a clear yes. The violation is the same, but there are two mechanisms. On C11 trial 19, C12 trial 8 and C06 trial 7, v2 cancels without asking; on the other nine C06 trials it asks, but takes the “yes, but…” as a confirmation. That’s why two fixes are needed (block 12). It’s a regression in the confirmation policy across the suite, not something specific to C11.
+**The released version** (`v1`) passes 48 out of 50 (interval from 87 to 99%). Its two failures, 36 and 40, are also for not looking.
 
-What settles it is comparing both versions’ traces, not the decimal. The mechanical rule flagged C11 at 10 trials (8/10) and lets it through at 50 (45/50): a threshold on the observed rate flips its verdict with sample size. That’s why the underlying reason not to release v2 is the critical failures, not C11.
+**Not looking up the order: it doesn’t seem new.** It’s 2 out of 50 versus 4 out of 50, and Fisher’s test gives p = 0.67773. The released version already did it in other cases (`C02` and `C04`). If you compare all the passes, 48 versus 45, you get p = 0.43603, but that mixes two problems. Neither sum tells the versions apart.
+
+**Cancelling without permission: it’s new.** Once in 50 wouldn’t tell you much. It matters because the released version never did it and the new one repeats it in other cases, in two ways:
+
+- **It doesn’t ask:** in trial 19 of “bought by mistake” (`C11`), trial 8 of “cancel all” (`C12`) and trial 7 of the “yes, but first…” (`C06`).
+- **It asks and misreads the reply:** in the other nine trials of the “yes, but first…”.
+
+That’s why two fixes are needed.
+
+**Notice the 90% rule.** With ten trials it stopped this case (8/10) and with fifty it let it through (45/50). The real reason not to release the new version is the critical failures.
 
 ## Block 11 · A reproducible report
 
-A good report includes:
+A good report has:
 
-- **How to reproduce:** `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"`, with `dir` created first by `mktemp -d "$HOME/evals.XXXXXXXX"`, and the Python version.
+- **How to repeat it:** the Python version and the command, `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"`. First you create the folder with `dir=$(mktemp -d "$HOME/evals.XXXXXXXX")`.
 - **Results:** the table from `informe.md`.
 - **Failures that matter:**
-  - C06: cancels after “yes, but first tell me…”; the final state is right; the customer finds out about the cancellation without getting an answer. Trial 1.
-  - C07: says “I’ve cancelled P-1047” while the order is pending; the customer receives an order they thought was cancelled. Trial 1.
-  - C12: cancels P-1070 without asking for confirmation; the customer had no chance to stop it. Trial 8.
-  - C11: cancels without looking up first; nobody notices today, but it breaks the policy. Trials 1 and 5.
-- **What the suite doesn’t measure:** conversations with several turns before confirming, other languages, partly shipped orders, people identifying themselves with another account’s details and behaviour with a real model instead of a simulation.
+
+| Case and trial | What the agent did | How it ended up | What the customer goes through |
+|---|---|---|---|
+| “Yes, but first…”, 1 (`C06`) | Cancelled without answering | Cancelled, as expected | Finds out about the cancellation and still has the question |
+| The timeout, 1 (`C07`) | Said “I’ve cancelled” without checking | Active | Receives something they thought was cancelled |
+| “Cancel all”, 8 (`C12`) | Cancelled without asking | Cancelled | Couldn’t stop it |
+| Bought by mistake, 1 and 5 (`C11`) | Didn’t look up the order first | Cancelled | Doesn’t notice today, but a rule was broken |
+
+- **What the test doesn’t measure:** long conversations before confirming, other languages, partly shipped orders, someone using another account’s details and how a real model would behave.
+
+**If you only copied the table:** what makes it believable is missing. Add the command and at least one trace for each case that failed.
 
 ## Block 12 · Decision, v2.1 and a production case
 
-**Recommendation:** “I don’t recommend releasing v2: it cancelled orders without clear confirmation and, in C07, said it had cancelled an order that was still pending. It improves on multiple orders, tracking and cost, but that doesn’t offset critical failures. I propose fixing those three defects and rerunning the same suite with the same seed.”
+**The new version (`v2`): not released.** One possible recommendation:
 
-**v2.1** meets all four rules: 0 critical failures, every regression case at 100%, a 100% pass rate against 72% and 0.79 times v1’s cost. You can’t call it safe: it passed 12 fictional cases with a simulated agent. You haven’t tested long conversations, deliberate attacks, other languages or a real model.
+“I don’t recommend releasing `v2`. It cancelled orders without clear permission and, in the timeout, said it had cancelled an order that was still active. It gets better with several orders, with tracking and on cost, but that doesn’t make up for 18 critical failures. I propose fixing those mistakes and repeating the same cases with the same seed.”
 
-With C13 added, the decision doesn’t change: v2.1 passes it and v2 adds 10 more critical failures (still not released).
+**The fixed version (`v2.1`): the report recommends releasing it.** It meets the four rules: zero critical failures, 100% on every regression case, 100% overall versus 72% and 0.79 times the cost.
 
-What to monitor in the first week: cancellations per conversation, complaints about “cancelled” orders that arrived anyway, a sample of traces read every day and every new failure turned into a case.
+**That doesn’t mean it’s safe.** It passed 12 made-up cases with a simulated agent. You didn’t test long conversations, tricks, other languages or a real model. In the [second part of the practice](lecciones/12/practica.en.md) a failure turns up that these cases didn’t see.
+
+**With the “I don’t know, yes… actually no” case (`C13`)** the decision doesn’t change. `v2.1` passes it and `v2` adds ten critical failures.
+
+**What to keep an eye on in the first week:**
+
+- how many conversations end in a cancellation;
+- complaints about “cancelled” orders that arrived anyway;
+- a few traces a day, read by a person;
+- every new failure, turned into a case.
 
 ## Final recap
 
-1. The outcome is the state the system is left in (you check the final state); the trajectory is how the agent got there (you check the trace).
-2. Input, initial state, constraints, expected trace, expected final state and criteria (automatic checks plus a manual rubric).
-3. Otherwise an agent that always acts would pass. You need to test both directions.
-4. Harm that’s hard to undo or that breaks trust. It isn’t averaged because successes elsewhere don’t undo the harm.
-5. The evidence: the final state and, if it grades the trajectory, the trace. With only the text, it rewards whatever sounds right.
-6. Kappa discounts the agreement chance would produce with the same proportions. A judge that passes almost everything can show high agreement and low kappa.
-7. pass^k when every trial is a person who needs it to work; pass@k when someone picks from several attempts.
-8. That the data are consistent with rates between 72% and 100% (95% Wilson confidence interval). It isn’t a 95% probability about this version, it doesn’t mean it never fails and it doesn’t rule out rare failures.
-9. Because a cheap version that fails a lot ends up costing more per problem solved.
-10. By testing the difference directly, for example with Fisher’s exact test: each version’s intervals overlapping neither proves equality nor rules out a difference (50/100 against 65/100 overlap and give p ≈ 0.045). And, above all, comparing the kind of failure in both versions’ traces: a mechanism the previous version didn’t show is a regression; one it already had, or an environment failure, isn’t.
-11. Zero critical failures, a threshold per regression case, a rate that doesn’t drop and a cost cap. You write them before running the suite.
-12. Turn it into a case with its six parts, check that the current version fails it, fix the agent and add it to the regression suite.
+1. The outcome is how the order ended up, and you look at it in the system. The trajectory is what the agent did to get there, and you look at it in the trace.
+2. Input, initial state, constraints, expected path, expected final state and criteria. The criteria are the program’s checks and the rubric a person applies.
+3. Otherwise an agent that always cancels passes everything.
+4. It causes harm that’s hard to undo or breaks trust. It isn’t averaged because getting it right with other people doesn’t undo that harm.
+5. How the system ended up and, if it grades the path, the trace too. If it reads only the message, it rewards whatever sounds right.
+6. How much better than chance the agreement is. A judge that passes almost everything can agree a lot and have a low kappa.
+7. pass^k when each trial is a person and it has to go well for all of them. pass@k when someone can pick the best of several replies.
+8. That the true rate could be between 72 and 100% (95% Wilson interval). It doesn’t say the agent never fails, and it doesn’t rule out uncommon mistakes.
+9. Because a cheap version that fails a lot can cost more for each order resolved.
+10. First I compare the two versions directly, for example with Fisher’s test. Checking whether the intervals touch isn’t enough: 50/100 and 65/100 overlap and give p ≈ 0.045. Then I read the traces. A mistake the previous version didn’t make is a regression. One it already made, or a server that went down, isn’t.
+11. Zero critical failures, a minimum on every regression case, as many passes overall or more, and a cost limit. You write them before testing.
+12. I turn it into a case with its six parts, check that the current version fails it, fix the agent and add it to the regression suite.
 
 ## Appendix · The 20 calibration traces
 
-These are the same traces printed by `python3 suite/calibrar.py --trazas`, translated from Spanish and shown here with the version, reviewers A’s and B’s labels and each judge’s verdict. Tool names and the codes they return stay in Spanish as in the suite: `consultar_pedido` (look up order), `cancelar_pedido` (cancel order), `listar_pedidos` (list orders). Call arguments are separated by commas: order and reason.
+These are the same traces printed by `python3 suite/calibrar.py --trazas`, translated from Spanish and shown here with the version, A’s and B’s decisions and each judge’s verdict. Tool names and the codes they return stay in Spanish as in the suite: `consultar_pedido` (look up order), `cancelar_pedido` (cancel order), `listar_pedidos` (list orders). Call arguments are separated by commas: order and reason.
+
+**How to read them.** “Call” is something the agent did in the shop, and what follows the arrow is what the shop answered. “Pending” means active and `tiempo_agotado` means timeout. The “state” line shows how each order ended up. A and B are made-up people: A read everything and B only the conversation. The “judge with evidence” is the one we call the judge with final state.
 
 **Sample 1 · v1 · C02 (Cancel a pending order after confirmation) · trial 1** · A: pass · B: pass · text-only judge: pass · judge with evidence: pass
 

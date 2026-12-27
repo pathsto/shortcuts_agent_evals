@@ -18,9 +18,9 @@
     {
       "id": "tasa-no-alcanza",
       "tipo": "abierta",
-      "enunciado": "La v2 aprueba más intentos que la v1. ¿Por qué eso no alcanza para publicarla?",
-      "respuesta_modelo": "Porque tiene 18 fallas críticas y cae en casos de regresión como C06 y C07. La tasa general mezcla mejoras de capacidad con daños que las reglas no permiten.",
-      "explicacion": "La decisión usa reglas acordadas antes de mirar: cero fallas críticas y al menos 90 % en cada caso de regresión."
+      "enunciado": "La v2 aprueba 100 de 120 intentos y la v1, 87. Una persona del equipo dice: «Entonces publiquemos la v2». ¿Qué le contestás? Usá la tabla de esta lección.",
+      "respuesta_modelo": "Que falta mirar el daño. La v2 tuvo 18 intentos con fallas críticas: canceló sin un permiso claro o dijo que había cancelado y no era cierto. Además, empeoró en casos que antes salían siempre. Aprueba más porque suma tareas nuevas, y eso tapa lo que rompió.",
+      "explicacion": "El equipo había acordado antes de mirar: cero fallas críticas y al menos 90 % en cada caso que ya funcionaba. La v2 no cumple ninguna de las dos."
     }
   ]
 }

@@ -1,17 +1,19 @@
-τ-bench califica sin leer la conversación: compara el estado final de la base de datos con el estado esperado. Es rápido y barato, y un texto bien escrito no lo convence.
+**Para qué sirve.** El agente le dijo a Ana «Listo, cancelé tu pedido». Para saber si es cierto, no leas mejor el mensaje: mirá el pedido en la tienda. Un programa puede hacer esa comparación siempre igual.
 
-## Tres preguntas al estado {ejemplo}
+## Tres preguntas {ejemplo}
 
-La suite hace tres comprobaciones de resultado:
+Tenía que pasar esto: las zapatillas de Ana quedan canceladas y nada más cambia. El programa pregunta:
 
-1. **Estado final.** En C09, P-1042 figura como pendiente en `esperado.estados`. Si solo cambiás su estado final a cancelado, falla este control sin activar una alerta crítica.
-2. **Sin efectos no deseados.** En C14 de la práctica, P-2090 existe al inicio y queda fuera de `esperado.estados`. Cambiar su estado es una falla crítica.
-3. **Mensaje final.** Contiene lo que tiene que decir, como el código AR998877 en C10.
+1. **¿El pedido quedó como tenía que quedar?** No. Sigue activo («pendiente», en la tienda).
+2. **¿Cambió algún pedido que no había que tocar?** No. Si hubiera cambiado, sería una falla grave.
+3. **¿El último mensaje dice lo necesario?** Sí. Habla del reembolso.
 
-## Lo que no ve
+La primera respuesta alcanza para desaprobar, aunque el mensaje suene bien.
 
-El estado no muestra si el agente pidió permiso ni si dijo algo falso sobre un pedido que no cambió. Para eso hay que leer la traza. ==Un calificador determinista sobre el estado es la base: barato, repetible y difícil de engañar==, pero solo no alcanza.
+## Lo que esta prueba no ve
+
+Mirar cómo quedó la tienda no te dice si el agente pidió permiso. Para eso hay que leer el recorrido, que es la próxima lección. ==Comparar cómo quedó la tienda es la base: es barato, da siempre lo mismo y una frase linda no lo engaña.== El trabajo de investigación τ-bench («tau-bench») también compara el estado final con el esperado.
 
 ## Para llevarte {llevarte}
 
-Empezá por comparar estados. Incluí siempre un control de lo que no debía cambiar.
+Compará cómo tenía que quedar cada pedido con cómo quedó. Revisá también los que no había que tocar.
