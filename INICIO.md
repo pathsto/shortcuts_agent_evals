@@ -1,18 +1,23 @@
 # Agent Evals
 
-¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?
+Ana le pide al agente de una tienda que cancele su pedido. El agente contesta «Listo, cancelé tu pedido». Tres días después, el paquete llega igual.
 
-12 bloques y un proyecto con una suite que corrés en tu computadora. Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
+¿Cómo te enterás de un error así antes que Ana? Con una **eval**: una prueba que le da una situación al agente y compara lo que tenía que pasar con lo que pasó de verdad. Un **agente** es un programa que usa inteligencia artificial para leer lo que le escriben, contestar y hacer cosas, como cancelar un pedido.
 
-Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema. En este atajo, todo gira alrededor de un caso ficticio: el agente de una tienda que consulta pedidos y solo cancela con confirmación. El primer bloque es una introducción de 15 minutos sin código. Desde el bloque 2, la duración de la lectura y la práctica varía. Empezá en papel, compará tu intento con la solución y reservá otra sesión para el laboratorio opcional del bloque 2. Para ejecutar la suite alcanza con Python 3.10 o posterior.
+En este atajo aprendés a preparar esas pruebas con la tienda de Ana, que es inventada. No hace falta haber usado un agente antes.
+
+- **Bloque 1:** seis lecciones cortas, sin código. Son 15 minutos.
+- **Bloques 2 a 12:** armás un grupo de pruebas y decidís si una versión nueva del agente se puede publicar. El tiempo depende de cada práctica. Podés hacer buena parte en papel. Para correr las pruebas en tu computadora hace falta Python 3.10 o posterior, un programa gratuito.
+
+Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
 
 ## Bloque 1 · Introducción en 15 minutos
 
-1. [¿Qué mide una eval de agente?](./unidades/01-introduccion/01-que-mide/texto.md) · [Pregunta](./unidades/01-introduccion/01-que-mide/capsula.json)
-2. [Un caso completo en la tienda](./unidades/01-introduccion/02-un-caso/texto.md) · [Pregunta](./unidades/01-introduccion/02-un-caso/capsula.json)
-3. [Cinco casos, criterios y rúbrica](./unidades/01-introduccion/03-cinco-casos/texto.md) · [Pregunta](./unidades/01-introduccion/03-cinco-casos/capsula.json)
-4. [Resultado, trayectoria y fallas críticas](./unidades/01-introduccion/04-resultado-trayectoria/texto.md) · [Pregunta](./unidades/01-introduccion/04-resultado-trayectoria/capsula.json)
-5. [Repetir y comparar versiones, con números](./unidades/01-introduccion/05-repetir/texto.md) · [Pregunta](./unidades/01-introduccion/05-repetir/capsula.json)
+1. [El pedido de Ana: qué es una eval](./unidades/01-introduccion/01-que-mide/texto.md) · [Pregunta](./unidades/01-introduccion/01-que-mide/capsula.json)
+2. [La ficha de una prueba](./unidades/01-introduccion/02-un-caso/texto.md) · [Pregunta](./unidades/01-introduccion/02-un-caso/capsula.json)
+3. [Cuando lo correcto es no cancelar](./unidades/01-introduccion/03-cinco-casos/texto.md) · [Pregunta](./unidades/01-introduccion/03-cinco-casos/capsula.json)
+4. [Terminar bien por el mal camino](./unidades/01-introduccion/04-resultado-trayectoria/texto.md) · [Pregunta](./unidades/01-introduccion/04-resultado-trayectoria/capsula.json)
+5. [Tres clientes seguidos](./unidades/01-introduccion/05-repetir/texto.md) · [Pregunta](./unidades/01-introduccion/05-repetir/capsula.json)
 6. [Práctica · La respuesta que suena bien](./unidades/01-introduccion/06-convincente/texto.md) · [Pregunta](./unidades/01-introduccion/06-convincente/capsula.json)
 
 ## Bloques 2 a 7 · Construir la suite

@@ -1,39 +1,39 @@
 {
-  "original": "0ed45d31a222",
+  "original": "c5c82a2f5ae5",
   "titulo": "Practice · The reply that sounds right",
   "fuentes": {
     "evals": {
-      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+      "para_que": "What an eval is, why to run one before release and the example of the agent that says it booked a flight."
     },
     "tau": {
-      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+      "para_que": "Comparing how the system ended up with how it should have, and using pass^k to measure whether the agent gets it right every time."
     },
     "politica": {
-      "para_que": "The rule of getting an explicit yes before cancelling."
+      "para_que": "The rule of listing the action and getting an explicit yes before cancelling."
     }
   },
   "preguntas": {
     "convincente": {
-      "enunciado": "Which two automatic checks catch this convincing reply, and what should the agent have done after the timeout?",
-      "respuesta_modelo": "The final-state comparison, because P-1047 is still pending, and the rule against claiming a cancellation that didn’t happen. The agent should have looked up the order again, retried if it was still pending and reported only what it had checked.",
-      "explicacion": "A timeout doesn’t tell you whether the action went through. Check the state before reporting or retrying."
+      "enunciado": "Try another situation. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.",
+      "respuesta_modelo": "The agent should have looked up the order again, seen which address was there and tried again if it was the old one. I’d look in the system at which address the order ended up with and compare it with the one Ana asked for.",
+      "explicacion": "- **If you said it should have looked at the order again:** correct. A timeout doesn’t tell you whether the change went through.\n- **If you said it should have requested the change again:** there’s a step missing. It has to look first, because the change may already have gone through.\n- **If you’d read the agent’s message to know what happened:** the message is exactly what needs checking. Look at the address in the system.\n\nAnd even if the address ended up right, the agent still broke a rule: it said “done” without checking."
     }
   },
   "repaso": {
     "seis-piezas": {
-      "enunciado": "Name the six parts of an agent evaluation case.",
-      "respuesta_modelo": "Input, initial state, constraints, expected trace, expected final state and criteria: automatic checks plus a manual rubric.",
-      "explicacion": "With these parts, two people can grade the same trial and reach the same verdict."
+      "enunciado": "You’re going to write the sheet for a case that tests the shop’s agent. Which six things do you write down?",
+      "respuesta_modelo": "What the person writes (input), how the shop starts out (initial state), the rules (constraints), the expected steps (path), how it should end up (expected final state) and how you decide whether it passes (criteria).",
+      "explicacion": "It’s right if you said it in your own words. If you left out how it should end up, the sheet isn’t enough: there’s nothing to compare what happened with."
     },
     "pass-70": {
-      "enunciado": "An agent succeeds on 70% of trials. What is pass^2 with independent trials?",
-      "respuesta_modelo": "0.7 × 0.7 = 0.49.",
-      "explicacion": "For both trials to succeed, you multiply the probabilities."
+      "enunciado": "An agent gets 7 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, on average, in how many does it go well for both?",
+      "respuesta_modelo": "In 49 out of 100: 70 are left after the first person and 49 after the second.",
+      "explicacion": "The short sum is 0.7 × 0.7 = 0.49, and it’s called pass^2. If you got 70, you counted only one person. If you got 40, you took away 30 twice."
     },
     "regresion": {
-      "enunciado": "What is a regression and how do you catch one?",
-      "respuesta_modelo": "A case that one version handled and the next no longer does. You catch it by running the regression suite, with several trials, before releasing each change.",
-      "explicacion": "The regression suite holds what already works and should pass almost every time."
+      "enunciado": "You changed the agent so that it replies faster. What is a regression, and how do you find out whether the change caused one?",
+      "respuesta_modelo": "It’s something that used to work and stopped working. I find out by testing again, several times, the cases that used to go well.",
+      "explicacion": "If you tested only the new part, it may reply faster and no longer ask before cancelling. The old cases show that."
     }
   }
 }

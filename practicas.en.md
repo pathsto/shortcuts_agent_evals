@@ -23,7 +23,19 @@ With `--casos C11` you investigate just that case. The report says **SIN DECISI�
 
 ## Block 1 · The reply that sounds right
 
-The main exercise is in [curso.en.md](curso.en.md#practice--the-reply-that-sounds-right) and in lesson 6 of the introduction. Once you’ve answered it on paper, look at the real trace:
+**What we’re looking for:** seeing in the program the same mistake you found on paper. The agent says “Done, I’ve cancelled”, but the order is still active.
+
+Do the [block 1 practice on paper](curso.en.md#practice--the-reply-that-sounds-right) first. It’s also lesson 6 of the introduction. What follows is optional and uses Python.
+
+**The data:** the introduction uses names and the program uses codes. You need three for this practice:
+
+| In the introduction | In the program | What it is |
+|---|---|---|
+| The timeout | `C07` | The case: the system doesn’t answer in time when the agent asks to cancel |
+| Ana’s order | `P-1047` | The order in that case. In the program, Ana says she ordered it by mistake |
+| Active | `pendiente` (pending) | The order wasn’t cancelled |
+
+This command tests version 2 of the agent (`v2`) once with that case and shows the record of everything that happened:
 
 ```sh
 if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
@@ -33,8 +45,13 @@ else
 fi
 ```
 
-1. Which checks does the suite mark with ✗?
-2. What does each judge say?
+Look at the first part, from `=== v2 · C07` to the line that starts with `juez` (judge). The report after that is explained in later blocks. The output is in Spanish: `agente` is the agent, `usuario` is Ana, `llamada` is an action the agent requests, `resultado` is the system’s answer and `tiempo_agotado` means it timed out.
+
+1. What did the agent reply, and what does the `estado final` (final state) line say?
+2. The program marks each check that failed with ✗. Which ones are they, and what does each one mean?
+3. The last line shows two **judges**, which are automatic reviewers. One reads only the agent’s text (`solo texto`). The other also sees how the order ended up (`con evidencia`, with evidence). `aprobado` means it passes the reply and `desaprobado` means it fails it. Which one was fooled?
+
+**How you know it went well:** you found two ✗ and can explain in your own words why the judges disagree. Then compare with the [solution](soluciones.en.md#block-1--the-reply-that-sounds-right).
 
 ## Block 2 · Writing a new case
 

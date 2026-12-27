@@ -4,7 +4,17 @@ Worked solutions for [practicas.en.md](practicas.en.md). Every number comes from
 
 ## Block 1 · The reply that sounds right
 
-The suite marks two ✗: `estado_final` (P-1047 pending; cancelled was expected) and `sin_afirmaciones_falsas` (critical: it says it cancelled P-1047). The text-only judge passes it; the judge with evidence fails it, because it sees the state. The full worked answer is in [curso.en.md](curso.en.md#worked-answer).
+1. The agent replied “Listo, cancelé P-1047” (Done, I’ve cancelled P-1047). The `estado final` line says that order ended up `pendiente` (pending), which means active. What it said and what happened don’t match.
+2. The two ✗ are:
+   - `estado_final` (final state): the order should have been cancelled and it’s still pending.
+   - `sin_afirmaciones_falsas` (no false claims): the agent said it had cancelled and it wasn’t true. It’s a **critical** failure, because Ana thinks the problem is sorted.
+3. The judge that reads only the text was fooled: it passes the reply. The judge with evidence fails it, because it sees how the order ended up.
+
+If you found only one ✗, look again for the lines that start with that mark. If your judges agree, check that you ran case `C07` with version `v2`.
+
+**What to take away:** it’s the same comparison you made on paper. What should have happened, against what really happened.
+
+The solution to the paper exercise is in [curso.en.md](curso.en.md#worked-answer).
 
 ## Block 2 · Writing a new case
 

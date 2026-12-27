@@ -2,7 +2,7 @@
   "id": "evals-agentes",
   "titulo": "Agent Evals",
   "version": "0.1.0",
-  "descripcion": "¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar?",
+  "descripcion": "Un agente dice «Listo, cancelé tu pedido». ¿Cómo sabés si lo hizo, antes de que falle con tus clientes?",
   "repo": "pathsto/shortcuts_agent_evals",
   "idiomas": [
     "es",
@@ -25,27 +25,27 @@
       "capsulas": [
         {
           "numero": 1,
-          "titulo": "¿Qué mide una eval de agente?",
+          "titulo": "El pedido de Ana: qué es una eval",
           "carpeta": "01-que-mide"
         },
         {
           "numero": 2,
-          "titulo": "Un caso completo en la tienda",
+          "titulo": "La ficha de una prueba",
           "carpeta": "02-un-caso"
         },
         {
           "numero": 3,
-          "titulo": "Cinco casos, criterios y rúbrica",
+          "titulo": "Cuando lo correcto es no cancelar",
           "carpeta": "03-cinco-casos"
         },
         {
           "numero": 4,
-          "titulo": "Resultado, trayectoria y fallas críticas",
+          "titulo": "Terminar bien por el mal camino",
           "carpeta": "04-resultado-trayectoria"
         },
         {
           "numero": 5,
-          "titulo": "Repetir y comparar versiones, con números",
+          "titulo": "Tres clientes seguidos",
           "carpeta": "05-repetir"
         },
         {

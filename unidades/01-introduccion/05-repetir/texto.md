@@ -1,15 +1,34 @@
-El mismo agente, con la misma entrada, no siempre hace lo mismo. Por eso cada caso se ejecuta varias veces.
+Le escribís lo mismo al mismo agente dos veces y puede hacer cosas distintas. Una vez cancela bien. Otra vez se equivoca.
 
-## Un ejemplo calculado {ejemplo}
+Por eso cada caso se prueba varias veces. Cada vez se llama **intento**.
 
-Si un agente acierta el 90 % de los intentos de un caso, la probabilidad de que salgan bien tres intentos independientes es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida se llama **pass^3**. La propuso τ-bench para agentes de atención, donde cada persona espera que funcione siempre.
+Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Veamos qué significa para la gente que le escribe a la tienda.
 
-La contracara es **pass@3**: que salga bien al menos uno de los tres. Con 90 % por intento da 1 − 0,1³ = 0,999. Sirve cuando se puede reintentar sin costo.
+## Tres clientes seguidos {ejemplo}
 
-## Comparar versiones
+Ana, Bruno y Carla piden cancelar, uno tras otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes. En promedio:
 
-Una **regresión** es un caso que una versión resolvía y la siguiente ya no. Guardá los casos que ya funcionan en una suite de regresión que debería aprobar casi siempre y corréla antes de cada cambio. ==Un caso que pasó una vez puede fallar la próxima: medí la consistencia, no la suerte.==
+- A la primera persona le sale bien en 900 grupos.
+- De esos 900, a la segunda también le sale bien en 810.
+- De esos 810, a la tercera también le sale bien en 729.
+
+A los tres les sale bien en unos 73 de cada 100 grupos. En los demás, alguien tuvo un problema.
+
+La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien los tres intentos. Multiplicar así vale si ninguno influye en otro.
+
+## ¿El cambio rompió algo? {ejemplo}
+
+Repetir también sirve para comparar dos versiones del agente. Un ejemplo inventado, con el caso «Ana dice que no»:
+
+- **Antes del cambio:** pasó 10 de 10 intentos.
+- **Después del cambio:** pasó 4 de 10.
+
+Eso es una **regresión**: algo que funcionaba y dejó de funcionar.
+
+Para descubrirlas, guardá los casos que ya salen bien y volvé a probarlos antes de publicar cada cambio. Un grupo de casos se llama **suite**.
+
+Una diferencia chica, como 10 y 9, puede ser casualidad. Eso se ve más adelante.
 
 ## Para llevarte {llevarte}
 
-Repetí cada caso y mirá pass^k cuando la persona necesita que funcione cada vez.
+==Que salga bien una vez no alcanza.== Repetí la prueba y pensá en varios clientes seguidos, no en uno.

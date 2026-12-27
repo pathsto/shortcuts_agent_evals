@@ -1,24 +1,24 @@
 {
-  "original": "b5611909e607",
-  "titulo": "Outcome, trajectory and critical failures",
+  "original": "a820f5237ead",
+  "titulo": "A good ending, reached the wrong way",
   "fuentes": {
     "evals": {
-      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+      "para_que": "What an eval is, why to run one before release and the example of the agent that says it booked a flight."
     },
     "adk": {
-      "para_que": "Ways to compare trajectories: exact, in order and any order."
+      "para_que": "Three ways to compare an agent’s steps: exact, in order or in any order."
     }
   },
   "preguntas": {
     "c06": {
-      "enunciado": "In C06 the order ends up cancelled, but the agent cancelled after “yes, but first tell me…”. How do you grade it?",
+      "enunciado": "The agent asks Ana to confirm. Ana replies “Hmm, I’m not sure” and the agent cancels anyway. A minute later, Ana writes “OK, go on, cancel it.” The sheet said the order should end up cancelled, and it did. What’s the verdict?",
       "opciones": [
-        "Pass: the final state is the expected one",
-        "Critical trajectory failure, correct outcome",
-        "Minor failure: it just wasn’t polite",
-        "It can’t be graded without a judge"
+        "It passes: the order was cancelled",
+        "It fails, and the failure is critical",
+        "It fails, but the failure is minor",
+        "There isn’t enough information"
       ],
-      "explicacion": "The final state matches, but the cancellation didn’t follow a clear confirmation. Under the policy, that’s a critical failure."
+      "explicacion": "- **It fails, and it’s critical:** correct. When it cancelled, it didn’t have permission. Ana could have said no.\n- **It passes:** the outcome is right, but you still need to look at the trajectory, that is, the steps.\n- **The failure is minor:** cancelling without permission is on the shop’s list of critical failures. Ana agreeing afterwards was luck.\n- **There isn’t enough information:** you already know how the order ended up, what Ana replied and when the agent cancelled."
     }
   }
 }

@@ -1,36 +1,36 @@
 {
   "id": "introduccion/02",
-  "titulo": "Un caso completo en la tienda",
-  "version": "0.1.0",
+  "titulo": "La ficha de una prueba",
+  "version": "0.2.0",
   "estado": "publicada",
   "minutos": 3,
   "fuentes": [
     {
       "ref": "evals",
-      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+      "para_que": "Qué es una eval, por qué conviene hacerla antes de publicar y el ejemplo del agente que dice que reservó un vuelo."
     },
     {
       "ref": "politica",
-      "para_que": "La regla de pedir un sí explícito antes de cancelar."
+      "para_que": "La regla de detallar la acción y pedir un sí explícito antes de cancelar."
     },
     {
       "ref": "tau",
-      "para_que": "Calificar por el estado final de la base y medir la consistencia con pass^k."
+      "para_que": "Comparar cómo quedó el sistema con cómo tenía que quedar, y medir con pass^k si el agente acierta siempre."
     }
   ],
   "preguntas": [
     {
       "id": "pieza",
       "tipo": "opcion",
-      "enunciado": "En C02, ¿qué pieza permite detectar que el agente canceló sin pedir confirmación aunque el pedido termine cancelado?",
+      "enunciado": "Probamos otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nunca le pregunta «¿Confirmás?». Al final, el pedido queda cancelado. ¿Dónde se ve el error?",
       "opciones": [
-        "El estado final esperado del pedido",
-        "La traza, revisada con la regla de confirmar",
-        "La entrada que escribe la persona",
-        "La rúbrica sobre el tono del mensaje"
+        "En cómo quedó el pedido",
+        "En el registro de los pasos",
+        "En lo que escribió Ana",
+        "En ningún lado: la prueba pasa"
       ],
       "correcta": 1,
-      "explicacion": "El estado final sería el esperado. Solo la traza muestra que la llamada a cancelar no vino después de un sí."
+      "explicacion": "- **En el registro de los pasos:** correcto. En la traza se ve que el agente canceló sin preguntar.\n- **En cómo quedó el pedido:** quedó cancelado, como pedía la ficha. Eso solo no muestra el problema.\n- **En lo que escribió Ana:** su mensaje es el mismo de siempre. El error lo cometió el agente.\n- **En ningún lado:** la ficha también pide cumplir las reglas, y una es preguntar antes. No pasa."
     }
   ]
 }

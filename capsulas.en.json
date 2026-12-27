@@ -1,25 +1,25 @@
 {
-  "original": "e1cf8b808ec0",
+  "original": "a6c79479b1d2",
   "titulo": "Agent Evals",
-  "descripcion": "How do you know whether an agent did what it says, and whether a new version is ready to release?",
+  "descripcion": "An agent says “Done, I’ve cancelled your order.” How do you know whether it did, before it fails your customers?",
   "unidades": {
     "introduccion": {
       "titulo": "Block 1 · A 15-minute introduction",
       "capsulas": {
         "1": {
-          "titulo": "What does an agent eval measure?"
+          "titulo": "Ana’s order: what an eval is"
         },
         "2": {
-          "titulo": "A complete case at the shop"
+          "titulo": "The sheet for a test"
         },
         "3": {
-          "titulo": "Five cases, criteria and a rubric"
+          "titulo": "When the right move is not to cancel"
         },
         "4": {
-          "titulo": "Outcome, trajectory and critical failures"
+          "titulo": "A good ending, reached the wrong way"
         },
         "5": {
-          "titulo": "Repeating trials and comparing versions"
+          "titulo": "Three customers in a row"
         },
         "6": {
           "titulo": "Practice · The reply that sounds right"

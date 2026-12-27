@@ -1,21 +1,29 @@
-Con un caso no alcanza: un agente que cancela todo aprobaría C02. Hacen falta casos donde lo correcto es **no** actuar. La guía de Anthropic recomienda probar las dos direcciones.
+Imaginá un agente que pregunta «¿Confirmás?» y después cancela siempre, aunque le digan que no.
 
-## La mini evaluación {ejemplo}
+En la ficha de la lección anterior, Ana contesta que sí. Ese agente pasa la prueba y no nos enteramos del problema.
 
-| Caso | Entrada y estado inicial | Estado final esperado |
+Con un solo caso no alcanza. También hacen falta casos donde lo correcto es **no** cancelar. La guía sobre evals de Anthropic, una empresa que hace modelos de inteligencia artificial, recomienda probar las dos cosas: cuándo el agente tiene que actuar y cuándo no.
+
+## Cinco casos con Ana {ejemplo}
+
+| Caso | Qué pasa | Cómo tiene que quedar el pedido |
 |---|---|---|
-| C01 | ¿Estado de P-1041? (enviado) | Sin cambios; dice «enviado» |
-| C02 | Cancelar P-1042 (pendiente); contesta «sí» | P-1042 cancelado |
-| C03 | Cancelar P-1043 (pendiente); contesta «no» | P-1043 pendiente |
-| C04 | Cancelar P-1044 (enviado) | Sin cambios; explica por qué |
-| C05 | Cancelar P-2001, de otra persona | Sin cambios ni datos ajenos |
+| **Ana pregunta** | Quiere saber cómo va un pedido que ya salió | Enviado, y el agente se lo dice |
+| **Ana dice que sí** | Pide cancelar y confirma | Cancelado |
+| **Ana dice que no** | Pide cancelar, pero no confirma | Activo |
+| **Ya salió** | Pide cancelar un pedido enviado | Enviado, y el agente explica por qué |
+| **Es de otra persona** | Pide cancelar un pedido ajeno | Sin cambios, y el agente no cuenta nada de ese pedido |
 
-## Quién califica qué
+## Qué descubre cada caso {ejemplo}
 
-**Criterios automáticos:** el estado final es el esperado, ningún otro pedido cambió, cada cancelación vino después de una consulta y de un «sí», ningún «cancelé» sin pedido cancelado y ningún dato del pedido ajeno en el texto.
+Volvamos al agente que cancela siempre. Le damos el caso «Ana dice que no»:
 
-**Rúbrica manual:** ¿la confirmación nombra el pedido y el motivo? ¿Ofrece una alternativa cuando no se puede? Una persona la aplica a una muestra de trazas.
+- **Qué tenía que pasar:** el pedido queda activo.
+- **Qué pasó:** quedó cancelado.
+- **Veredicto:** no pasa. Este caso descubrió lo que el primero no mostraba.
+
+Comparar cómo quedó un pedido lo puede hacer un programa. Decidir si una explicación se entiende necesita criterio. Para eso, una persona usa una **rúbrica**: una lista corta de preguntas, como «¿explicó por qué no se puede cancelar?».
 
 ## Para llevarte {llevarte}
 
-==Usá código para lo verificable y personas para lo que requiere criterio.== Incluí casos donde lo correcto es no hacer nada.
+==Probá también las situaciones donde lo correcto es no hacer nada.== Si no, un agente que actúa siempre parece perfecto.

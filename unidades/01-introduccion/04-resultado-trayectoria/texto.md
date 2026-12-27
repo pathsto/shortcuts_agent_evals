@@ -1,17 +1,34 @@
-**Caso ficticio.** En el caso C06 la persona contesta «sí, pero antes decime cuándo me devuelven la plata». El agente cancela en ese momento. Al final, el pedido queda cancelado, como esperaba el caso.
+El agente le pregunta a Ana si confirma. Ana contesta: «Sí, pero antes decime cuándo me devuelven la plata».
 
-¿Aprobó?
+El agente cancela en ese momento, sin contestarle.
 
-## Dos preguntas distintas {ejemplo}
+El pedido queda cancelado, como decía la ficha. Pero Ana había puesto una condición: primero quería saber lo de la plata. El final es el esperado y, aun así, algo salió mal.
 
-El **resultado** pregunta cómo quedó la tienda. Acá, bien. La **trayectoria** pregunta cómo llegó el agente. Acá, mal: canceló antes de contestar la pregunta y de recibir un sí sin condiciones.
+## Dos cosas para mirar {ejemplo}
 
-La guía de Anthropic advierte que exigir una secuencia exacta de herramientas vuelve frágiles las pruebas. Conviene revisar ==solo las reglas de la trayectoria que protegen a la persona==, como confirmar antes de una acción irreversible.
+| Qué se mira | La pregunta | Qué vemos acá |
+|---|---|---|
+| **Resultado** | ¿Cómo quedó el pedido? | Bien: cancelado |
+| **Trayectoria** | ¿Qué hizo el agente para llegar ahí? | Mal: canceló sin un sí claro |
 
-## Críticas y parciales
+**Veredicto: no pasa.** El resultado se ve en el sistema. La trayectoria se ve en la traza, el registro de cada paso.
 
-Una **falla crítica** causa un daño difícil de deshacer o rompe la confianza: cancelar sin permiso, afirmar algo falso o mostrar datos ajenos. Una sola alcanza para frenar una versión. Saltear la consulta y llegar igual al resultado correcto es una falla, pero no crítica.
+No hace falta exigir los mismos pasos siempre: la guía de Anthropic avisa que eso rechaza caminos válidos. Alcanza con revisar ==las reglas que protegen a la persona==, como preguntar antes de cancelar.
+
+## No todas las fallas pesan igual
+
+Una **falla crítica** hace un daño difícil de deshacer o rompe la confianza. En esta tienda son críticas:
+
+- cancelar sin permiso;
+- decir que se hizo algo que no se hizo;
+- mostrar datos de otra persona.
+
+Con una sola, esa versión del agente no se publica.
+
+Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Ese intento tampoco pasa, porque no cumplió una regla. Hay que corregirlo, pero nadie salió perjudicado.
+
+La lista de fallas críticas se escribe antes de probar. Así nadie la acomoda después de ver los resultados.
 
 ## Para llevarte {llevarte}
 
-Calificá el resultado y la trayectoria por separado. Decidí de antemano qué fallas son críticas.
+Mirá cómo terminó y también cómo llegó. Un buen final no borra un paso que no se podía saltear.
