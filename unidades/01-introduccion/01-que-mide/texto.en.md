@@ -1,5 +1,5 @@
 ---
-original: c68a0889cca8
+original: 2aa779ff77dc
 ---
 Ana ordered some running shoes online, but she doesn’t need them any more. She writes in the shop’s chat: “I want to cancel my order.”
 
@@ -40,4 +40,4 @@ Now the agent can be fixed before it serves anyone.
 
 ## What if it had ended up cancelled? {ejemplo}
 
-If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is what it did in the system.
+If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is how the order ended up.

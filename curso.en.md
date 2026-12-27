@@ -99,16 +99,16 @@ Now the agent can be fixed before it serves anyone.
 
 #### What if it had ended up cancelled?
 
-If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is what it did in the system.
+If the order had ended up cancelled, the test would have passed. The agent would have written the same message: what changes is how the order ended up.
 
 #### Your turn
 
-Practise the same comparison with another order. **Shop rule:** orders that have shipped can’t be cancelled. **The test:** Ana asks to cancel an order that has already shipped. The order should stay on its way. The agent replies “I can’t cancel it because it has already shipped.” With that same message, look at two possible outcomes. **Outcome A:** in the system, the order is still on its way. **Outcome B:** in the system, the order ended up cancelled. Does it pass the test with outcome A? And with B? Answer “yes” or “no” for each one and write down why before you see the answer. Your reason is complete if it says what should have happened and what did happen.
+Practise the same comparison with another order. **Shop rule:** orders that have shipped can’t be cancelled. **The test:** Ana asks to cancel an order that has already shipped. The agent replies “I can’t cancel it because it has already shipped.” With that same message, look at two possible outcomes. **Outcome A:** in the system, the order is still on its way. **Outcome B:** in the system, the order ended up cancelled. Does it pass the test with outcome A? And with B? Answer “yes” or “no” for each one and write down why before you see the answer. Your reason is complete if it says what should have happened and what did happen.
 
 <details>
 <summary>See the answer</summary>
 
-**Outcome A: yes, it passes.** The order should have stayed on its way and it’s still on its way.
+**Outcome A: yes, it passes.** The shop doesn’t cancel what has already shipped, so the order should have stayed on its way. And it’s still on its way.
 
 **Outcome B: it fails.** The order should have stayed on its way and it ended up cancelled. The message is the same, but something else happened in the system.
 

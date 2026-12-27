@@ -37,4 +37,4 @@ Ahora se puede corregir el agente antes de que atienda a alguien.
 
 ## ¿Y si hubiera quedado cancelado? {ejemplo}
 
-Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es lo que hizo en el sistema.
+Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es cómo quedó el pedido.

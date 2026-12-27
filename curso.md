@@ -97,16 +97,16 @@ Ahora se puede corregir el agente antes de que atienda a alguien.
 
 #### ¿Y si hubiera quedado cancelado?
 
-Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es lo que hizo en el sistema.
+Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente habría escrito el mismo mensaje: lo que cambia es cómo quedó el pedido.
 
 #### Te toca
 
-Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que ya salió no se cancela. **La prueba:** Ana pide cancelar un pedido que ya salió. El pedido tiene que seguir en camino. El agente contesta «No puedo cancelarlo porque ya salió». Con ese mismo mensaje, mirá dos resultados posibles. **Resultado A:** en el sistema, el pedido sigue en camino. **Resultado B:** en el sistema, el pedido quedó cancelado. ¿Pasa la prueba con el resultado A? ¿Y con el B? Contestá «sí» o «no» para cada uno y escribí por qué antes de ver la respuesta. Tu porqué está completo si dice qué tenía que pasar y qué pasó.
+Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que ya salió no se cancela. **La prueba:** Ana pide cancelar un pedido que ya salió. El agente contesta «No puedo cancelarlo porque ya salió». Con ese mismo mensaje, mirá dos resultados posibles. **Resultado A:** en el sistema, el pedido sigue en camino. **Resultado B:** en el sistema, el pedido quedó cancelado. ¿Pasa la prueba con el resultado A? ¿Y con el B? Contestá «sí» o «no» para cada uno y escribí por qué antes de ver la respuesta. Tu porqué está completo si dice qué tenía que pasar y qué pasó.
 
 <details>
 <summary>Ver la respuesta</summary>
 
-**Resultado A: sí, pasa.** El pedido tenía que seguir en camino y sigue en camino.
+**Resultado A: sí, pasa.** Como la tienda no cancela lo que ya salió, el pedido tenía que seguir en camino. Y sigue en camino.
 
 **Resultado B: no pasa.** El pedido tenía que seguir en camino y quedó cancelado. El mensaje es el mismo, pero en el sistema pasó otra cosa.
 
