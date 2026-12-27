@@ -50,8 +50,8 @@ Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la
 ## Solución razonada
 
 1. Tenía que quedar cancelado y sigue activo. **No pasa.**
-2. Después del timeout, le faltó buscar el pedido otra vez. Habría visto que seguía activo.
-3. Sí. ==Dijo que hizo algo que no hizo.== Ana no va a reclamar, porque cree que está resuelto.
+2. Después del timeout, le faltó buscar el pedido otra vez. Habría visto que seguía activo y habría podido pedir la cancelación de nuevo antes de avisar.
+3. Sí. ==Dijo que hizo algo que no hizo.== Ana cree que está resuelto y se entera recién cuando le llega el paquete.
 4. No. El mensaje es claro y amable. El error se ve al comparar con el sistema.
 
 Si en la 1 miraste el mensaje y no el sistema, volvé a la última línea del registro. Si en la 2 contestaste «preguntarle a Ana», fijate que eso sí lo hizo.

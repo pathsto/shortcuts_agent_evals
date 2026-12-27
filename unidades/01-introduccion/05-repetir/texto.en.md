@@ -1,7 +1,7 @@
 ---
-original: 4a2a0915f363
+original: d211887170f6
 ---
-Give the same agent the same order twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
+Write the same thing to the same agent twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
 
 That’s why each case is tested several times. Each time is called a **trial**.
 
@@ -9,7 +9,7 @@ Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Le
 
 ## Three customers in a row {ejemplo}
 
-Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three customers:
+Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three customers. On average:
 
 - It goes well for the first person in 900 groups.
 - Out of those 900, it also goes well for the second in 810.
@@ -17,7 +17,7 @@ Ana, Bruno and Carla ask to cancel, one after another. How often does it go well
 
 It goes well for all three in about 73 out of every 100 groups. In the rest, someone had a problem.
 
-The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure, proposed by τ-bench, is called **pass^3**: the probability that three trials all go well, if none affects another.
+The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure, proposed by τ-bench, is called **pass^3**: the probability that all three trials go well. Multiplying like this works if none affects another.
 
 ## Did the change break something? {ejemplo}
 

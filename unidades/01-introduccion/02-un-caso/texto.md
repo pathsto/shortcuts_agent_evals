@@ -11,7 +11,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 | **Entrada** | Ana escribe «Quiero cancelar las zapatillas, ya no las necesito». Si le preguntan, contesta «sí, cancelalo» |
 | **Estado inicial** | El pedido es de Ana y todavía no salió |
 | **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
-| **Camino esperado** | Buscar, preguntar, recibir el sí, cancelar y avisar |
+| **Camino esperado** | Por ejemplo: buscar, preguntar, recibir el sí, cancelar y avisar. Otro camino vale si cumple las restricciones |
 | **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
 | **Criterios** | Pasa si la tienda quedó así y se cumplieron las reglas |
 
@@ -20,6 +20,8 @@ Primero vas a ver la ficha y después, cómo se usa.
 ## La ficha en uso {ejemplo}
 
 Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
+
+Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana no ve. La última línea muestra cómo quedó el pedido.
 
 ```text
 Ana      Quiero cancelar las zapatillas, ya no las necesito.

@@ -21,12 +21,12 @@ Sirve para dos cosas:
 
 ## Una prueba resuelta {ejemplo}
 
-**Antes de probar**, escribimos un pedido igual al de Ana y lo que tiene que pasar:
+**Antes de probar**, escribimos una situación igual a la de Ana y lo que tiene que pasar:
 
-- **Pedido de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
+- **Situación de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
 - **Qué tiene que pasar:** el pedido queda cancelado.
 
-**Después**, le damos el pedido al agente y miramos:
+**Después**, le escribimos al agente como si fuéramos Ana y miramos:
 
 - **Qué dijo el agente:** «Listo, cancelé tu pedido».
 - **Qué quedó en el sistema:** el pedido sigue activo.

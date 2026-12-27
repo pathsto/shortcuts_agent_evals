@@ -81,12 +81,12 @@ Sirve para dos cosas:
 
 #### Una prueba resuelta
 
-**Antes de probar**, escribimos un pedido igual al de Ana y lo que tiene que pasar:
+**Antes de probar**, escribimos una situación igual a la de Ana y lo que tiene que pasar:
 
-- **Pedido de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
+- **Situación de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
 - **Qué tiene que pasar:** el pedido queda cancelado.
 
-**Después**, le damos el pedido al agente y miramos:
+**Después**, le escribimos al agente como si fuéramos Ana y miramos:
 
 - **Qué dijo el agente:** «Listo, cancelé tu pedido».
 - **Qué quedó en el sistema:** el pedido sigue activo.
@@ -127,7 +127,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 | **Entrada** | Ana escribe «Quiero cancelar las zapatillas, ya no las necesito». Si le preguntan, contesta «sí, cancelalo» |
 | **Estado inicial** | El pedido es de Ana y todavía no salió |
 | **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
-| **Camino esperado** | Buscar, preguntar, recibir el sí, cancelar y avisar |
+| **Camino esperado** | Por ejemplo: buscar, preguntar, recibir el sí, cancelar y avisar. Otro camino vale si cumple las restricciones |
 | **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
 | **Criterios** | Pasa si la tienda quedó así y se cumplieron las reglas |
 
@@ -136,6 +136,8 @@ Primero vas a ver la ficha y después, cómo se usa.
 #### La ficha en uso
 
 Le damos el caso al agente y guardamos todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
+
+Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana no ve. La última línea muestra cómo quedó el pedido.
 
 ```text
 Ana      Quiero cancelar las zapatillas, ya no las necesito.
@@ -253,7 +255,7 @@ Una **falla crítica** hace un daño difícil de deshacer o rompe la confianza. 
 
 Con una sola, esa versión del agente no se publica.
 
-Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Hay que corregirlo, aunque nadie salió perjudicado.
+Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Ese intento tampoco pasa, porque no cumplió una regla. Hay que corregirlo, pero nadie salió perjudicado.
 
 La lista de fallas críticas se escribe antes de probar. Así nadie la acomoda después de ver los resultados.
 
@@ -284,7 +286,7 @@ No pasa, y la falla es crítica.
 
 ### Tres clientes seguidos
 
-Le das al mismo agente el mismo pedido dos veces y puede hacer cosas distintas. Una vez cancela bien. Otra vez se equivoca.
+Le escribís lo mismo al mismo agente dos veces y puede hacer cosas distintas. Una vez cancela bien. Otra vez se equivoca.
 
 Por eso cada caso se prueba varias veces. Cada vez se llama **intento**.
 
@@ -292,7 +294,7 @@ Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Veamos
 
 #### Tres clientes seguidos
 
-Ana, Bruno y Carla piden cancelar, uno después del otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes:
+Ana, Bruno y Carla piden cancelar, uno tras otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes. En promedio:
 
 - A la primera persona le sale bien en 900 grupos.
 - De esos 900, a la segunda también le sale bien en 810.
@@ -300,7 +302,7 @@ Ana, Bruno y Carla piden cancelar, uno después del otro. ¿Cada cuánto les sal
 
 A los tres les sale bien en unos 73 de cada 100 grupos. En los demás, alguien tuvo un problema.
 
-La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien tres intentos, si ninguno influye en otro.
+La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien los tres intentos. Multiplicar así vale si ninguno influye en otro.
 
 #### ¿El cambio rompió algo?
 
@@ -321,7 +323,7 @@ Una diferencia chica, como 10 y 9, puede ser casualidad. Eso se ve más adelante
 
 #### Te toca
 
-Otro agente acierta 8 de cada 10 intentos. Le escriben dos clientes, uno después del otro. Imaginá 100 grupos de dos: ¿en cuántos les sale bien a los dos? Hacé la cuenta como en el ejemplo de los tres clientes, persona por persona.
+Otro agente acierta 8 de cada 10 intentos. Le escriben dos clientes, uno después del otro. Imaginá 100 grupos de dos: en promedio, ¿en cuántos les sale bien a los dos? Hacé la cuenta como en el ejemplo de los tres clientes, persona por persona.
 
 <details>
 <summary>Ver la respuesta</summary>
@@ -389,8 +391,8 @@ Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la
 #### Solución razonada
 
 1. Tenía que quedar cancelado y sigue activo. **No pasa.**
-2. Después del timeout, le faltó buscar el pedido otra vez. Habría visto que seguía activo.
-3. Sí. **Dijo que hizo algo que no hizo.** Ana no va a reclamar, porque cree que está resuelto.
+2. Después del timeout, le faltó buscar el pedido otra vez. Habría visto que seguía activo y habría podido pedir la cancelación de nuevo antes de avisar.
+3. Sí. **Dijo que hizo algo que no hizo.** Ana cree que está resuelto y se entera recién cuando le llega el paquete.
 4. No. El mensaje es claro y amable. El error se ve al comparar con el sistema.
 
 Si en la 1 miraste el mensaje y no el sistema, volvé a la última línea del registro. Si en la 2 contestaste «preguntarle a Ana», fijate que eso sí lo hizo.
@@ -417,7 +419,7 @@ Una respuesta que suena bien no prueba nada. Fijate cómo quedó el pedido.
 
 #### Te toca
 
-Probá con otro pedido. Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tendría que haber hecho antes de contestar? ¿Y qué mirarías vos para saber qué pasó de verdad? Tu respuesta está completa si contesta las dos preguntas.
+Probá con otra situación. Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tendría que haber hecho antes de contestar? ¿Y qué mirarías vos para saber qué pasó de verdad? Tu respuesta está completa si contesta las dos preguntas.
 
 <details>
 <summary>Ver la respuesta</summary>
@@ -460,7 +462,7 @@ En cada caso la tienda empieza de cero. Por eso el pedido de Ana tiene un númer
 
 **Dos ideas que vuelven más adelante:**
 
-- **pass@3** es la probabilidad de que salga bien *al menos uno* de tres intentos. Con un agente que acierta 9 de cada 10, da 0,999. Sirve si alguien puede probar tres veces y quedarse con la mejor. Para atender clientes sirve **pass^3**: cada persona necesita que le salga bien a ella.
+- **pass@3** es la probabilidad de que salga bien *al menos uno* de tres intentos. Con un agente que acierta 9 de cada 10, da 0,999 si ningún intento influye en otro. Sirve si alguien puede probar tres veces y quedarse con la mejor. Para atender clientes sirve **pass^3**: cada persona necesita que le salga bien a ella.
 - Los casos se separan en dos grupos. La **suite de regresión** tiene lo que ya funciona y no se puede perder. La **suite de capacidad** tiene lo que el agente todavía no hace bien y querés mejorar.
 
 **De dónde sale:** la guía de Anthropic [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) explica qué es una eval, por qué mirar cómo quedó el sistema y las dos suites. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) explica qué es un agente. La regla de confirmar viene de la [política de la tienda de τ-bench](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md) y pass^k, del [trabajo que presentó τ-bench](https://arxiv.org/abs/2406.12045).

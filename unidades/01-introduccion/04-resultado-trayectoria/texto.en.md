@@ -1,5 +1,5 @@
 ---
-original: 5ca3c2c8b52e
+original: e64f315d8249
 ---
 The agent asks Ana to confirm. Ana replies: “Yes, but first tell me when I’ll get my money back.”
 
@@ -28,7 +28,7 @@ A **critical failure** causes harm that’s hard to undo or breaks trust. In thi
 
 A single one is enough to hold back that version of the agent.
 
-Other failures are minor. For example, the agent doesn’t look up the order before asking, but Ana confirms and it all ends well. It needs fixing, though nobody was harmed.
+Other failures are minor. For example, the agent doesn’t look up the order before asking, but Ana confirms and it all ends well. That trial fails too, because it broke a rule. It needs fixing, but nobody was harmed.
 
 You write the list of critical failures before testing. That way nobody adjusts it after seeing the results.
 

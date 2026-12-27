@@ -1,4 +1,4 @@
-Le das al mismo agente el mismo pedido dos veces y puede hacer cosas distintas. Una vez cancela bien. Otra vez se equivoca.
+Le escribís lo mismo al mismo agente dos veces y puede hacer cosas distintas. Una vez cancela bien. Otra vez se equivoca.
 
 Por eso cada caso se prueba varias veces. Cada vez se llama **intento**.
 
@@ -6,7 +6,7 @@ Supongamos que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Veamos
 
 ## Tres clientes seguidos {ejemplo}
 
-Ana, Bruno y Carla piden cancelar, uno después del otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes:
+Ana, Bruno y Carla piden cancelar, uno tras otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes. En promedio:
 
 - A la primera persona le sale bien en 900 grupos.
 - De esos 900, a la segunda también le sale bien en 810.
@@ -14,7 +14,7 @@ Ana, Bruno y Carla piden cancelar, uno después del otro. ¿Cada cuánto les sal
 
 A los tres les sale bien en unos 73 de cada 100 grupos. En los demás, alguien tuvo un problema.
 
-La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien tres intentos, si ninguno influye en otro.
+La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien los tres intentos. Multiplicar así vale si ninguno influye en otro.
 
 ## ¿El cambio rompió algo? {ejemplo}
 

@@ -1,5 +1,5 @@
 ---
-original: 09015771a9b6
+original: 3d43a26a3ef3
 ---
 Back to the first day. The agent said “Done, I’ve cancelled your order” and the shoes arrived anyway. In this practice you’ll find the step that went wrong.
 
@@ -55,8 +55,8 @@ Write down your answers before moving on. In the next part you’ll compare them
 ## Worked answer
 
 1. It should have been cancelled and it’s still active. **It fails.**
-2. After the timeout, it didn’t look up the order again. It would have seen that it was still active.
-3. Yes. ==It said it did something it didn’t do.== Ana won’t complain, because she thinks it’s sorted.
+2. After the timeout, it didn’t look up the order again. It would have seen that it was still active and could have requested the cancellation again before telling Ana.
+3. Yes. ==It said it did something it didn’t do.== Ana thinks it’s sorted and only finds out when the parcel arrives.
 4. No. The message is clear and polite. You see the mistake when you compare it with the system.
 
 If for 1 you looked at the message and not the system, go back to the last line of the record. If for 2 you answered “ask Ana”, notice that it did do that.

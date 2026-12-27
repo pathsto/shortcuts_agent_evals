@@ -25,7 +25,7 @@ Una **falla crítica** hace un daño difícil de deshacer o rompe la confianza. 
 
 Con una sola, esa versión del agente no se publica.
 
-Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Hay que corregirlo, aunque nadie salió perjudicado.
+Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Ese intento tampoco pasa, porque no cumplió una regla. Hay que corregirlo, pero nadie salió perjudicado.
 
 La lista de fallas críticas se escribe antes de probar. Así nadie la acomoda después de ver los resultados.
 

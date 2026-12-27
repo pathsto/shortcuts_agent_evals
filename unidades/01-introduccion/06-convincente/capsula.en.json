@@ -1,5 +1,5 @@
 {
-  "original": "18cfd74f6138",
+  "original": "c5c82a2f5ae5",
   "titulo": "Practice · The reply that sounds right",
   "fuentes": {
     "evals": {
@@ -14,7 +14,7 @@
   },
   "preguntas": {
     "convincente": {
-      "enunciado": "Try another request. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.",
+      "enunciado": "Try another situation. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.",
       "respuesta_modelo": "The agent should have looked up the order again, seen which address was there and tried again if it was the old one. I’d look in the system at which address the order ended up with and compare it with the one Ana asked for.",
       "explicacion": "- **If you said it should have looked at the order again:** correct. A timeout doesn’t tell you whether the change went through.\n- **If you said it should have requested the change again:** there’s a step missing. It has to look first, because the change may already have gone through.\n- **If you’d read the agent’s message to know what happened:** the message is exactly what needs checking. Look at the address in the system.\n\nAnd even if the address ended up right, the agent still broke a rule: it said “done” without checking."
     }
@@ -26,7 +26,7 @@
       "explicacion": "It’s right if you said it in your own words. If you left out how it should end up, the sheet isn’t enough: there’s nothing to compare what happened with."
     },
     "pass-70": {
-      "enunciado": "An agent gets 7 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, in how many does it go well for both?",
+      "enunciado": "An agent gets 7 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, on average, in how many does it go well for both?",
       "respuesta_modelo": "In 49 out of 100: 70 are left after the first person and 49 after the second.",
       "explicacion": "The short sum is 0.7 × 0.7 = 0.49, and it’s called pass^2. If you got 70, you counted only one person. If you got 40, you took away 30 twice."
     },

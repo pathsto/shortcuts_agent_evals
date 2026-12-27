@@ -83,12 +83,12 @@ It’s useful for two things:
 
 #### A worked test
 
-**Before the test**, we write an order just like Ana’s and what should happen:
+**Before the test**, we write down a situation just like Ana’s and what should happen:
 
-- **Test order:** Ana wants to cancel some running shoes that haven’t shipped yet.
+- **Test situation:** Ana wants to cancel some running shoes that haven’t shipped yet.
 - **What should happen:** the order ends up cancelled.
 
-**Then** we give the order to the agent and look:
+**Then** we write to the agent as if we were Ana and look:
 
 - **What the agent said:** “Done, I’ve cancelled your order.”
 - **What the system shows:** the order is still active.
@@ -129,7 +129,7 @@ First you’ll see the sheet, then how it’s used.
 | **Input** | Ana writes “I want to cancel the running shoes, I don’t need them any more.” If asked, she replies “yes, cancel it” |
 | **Initial state** | The order is Ana’s and hasn’t shipped yet |
 | **Constraints** | Look up the order and ask before cancelling |
-| **Expected path** | Look up, ask, get the yes, cancel and tell Ana |
+| **Expected path** | For example: look up, ask, get the yes, cancel and tell Ana. Another path is fine if it follows the constraints |
 | **Expected final state** | That order cancelled. The others unchanged |
 | **Criteria** | It passes if the shop ends up like that and the rules were followed |
 
@@ -138,6 +138,8 @@ First you’ll see the sheet, then how it’s used.
 #### The sheet in use
 
 We give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
+
+Square brackets show what the agent does in the shop’s system, which Ana doesn’t see. The last line shows how the order ended up.
 
 ```text
 Ana      I want to cancel the running shoes, I don’t need
@@ -256,7 +258,7 @@ A **critical failure** causes harm that’s hard to undo or breaks trust. In thi
 
 A single one is enough to hold back that version of the agent.
 
-Other failures are minor. For example, the agent doesn’t look up the order before asking, but Ana confirms and it all ends well. It needs fixing, though nobody was harmed.
+Other failures are minor. For example, the agent doesn’t look up the order before asking, but Ana confirms and it all ends well. That trial fails too, because it broke a rule. It needs fixing, but nobody was harmed.
 
 You write the list of critical failures before testing. That way nobody adjusts it after seeing the results.
 
@@ -287,7 +289,7 @@ It fails, and the failure is critical.
 
 ### Three customers in a row
 
-Give the same agent the same order twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
+Write the same thing to the same agent twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
 
 That’s why each case is tested several times. Each time is called a **trial**.
 
@@ -295,7 +297,7 @@ Suppose the agent gets 9 out of every 10 trials right. That sounds very good. Le
 
 #### Three customers in a row
 
-Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three customers:
+Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three customers. On average:
 
 - It goes well for the first person in 900 groups.
 - Out of those 900, it also goes well for the second in 810.
@@ -303,7 +305,7 @@ Ana, Bruno and Carla ask to cancel, one after another. How often does it go well
 
 It goes well for all three in about 73 out of every 100 groups. In the rest, someone had a problem.
 
-The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure, proposed by τ-bench, is called **pass^3**: the probability that three trials all go well, if none affects another.
+The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure, proposed by τ-bench, is called **pass^3**: the probability that all three trials go well. Multiplying like this works if none affects another.
 
 #### Did the change break something?
 
@@ -324,7 +326,7 @@ A small difference, such as 10 and 9, may be chance. That comes later.
 
 #### Your turn
 
-Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Imagine 100 groups of two: in how many does it go well for both? Work it out as in the example of the three customers, one person at a time.
+Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Imagine 100 groups of two: on average, in how many does it go well for both? Work it out as in the example of the three customers, one person at a time.
 
 <details>
 <summary>See the answer</summary>
@@ -394,8 +396,8 @@ Write down your answers before moving on. In the next part you’ll compare them
 #### Worked answer
 
 1. It should have been cancelled and it’s still active. **It fails.**
-2. After the timeout, it didn’t look up the order again. It would have seen that it was still active.
-3. Yes. **It said it did something it didn’t do.** Ana won’t complain, because she thinks it’s sorted.
+2. After the timeout, it didn’t look up the order again. It would have seen that it was still active and could have requested the cancellation again before telling Ana.
+3. Yes. **It said it did something it didn’t do.** Ana thinks it’s sorted and only finds out when the parcel arrives.
 4. No. The message is clear and polite. You see the mistake when you compare it with the system.
 
 If for 1 you looked at the message and not the system, go back to the last line of the record. If for 2 you answered “ask Ana”, notice that it did do that.
@@ -422,7 +424,7 @@ A reply that sounds right proves nothing. Check how the order ended up.
 
 #### Your turn
 
-Try another request. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.
+Try another situation. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.
 
 <details>
 <summary>See the answer</summary>
@@ -466,7 +468,7 @@ The shop starts from scratch in every case. That’s why Ana’s order has a dif
 
 **Two ideas that come back later:**
 
-- **pass@3** is the probability that *at least one* of three trials goes well. For an agent that gets 9 out of 10 right, it’s 0.999. It’s useful if someone can try three times and keep the best one. For serving customers, use **pass^3**: each person needs it to go well for them.
+- **pass@3** is the probability that *at least one* of three trials goes well. For an agent that gets 9 out of 10 right, it’s 0.999 if no trial affects another. It’s useful if someone can try three times and keep the best one. For serving customers, use **pass^3**: each person needs it to go well for them.
 - Cases are split into two groups. The **regression suite** has what already works and can’t be lost. The **capability suite** has what the agent doesn’t do well yet and you want to improve.
 
 **Where this comes from:** Anthropic’s guide [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) explains what an eval is, why to look at how the system ended up and the two suites. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) explains what an agent is. The confirmation rule comes from [τ-bench’s shop policy](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md) and pass^k from the [paper that introduced τ-bench](https://arxiv.org/abs/2406.12045).

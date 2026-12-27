@@ -1,5 +1,5 @@
 ---
-original: a905adf387ed
+original: d3f5a58aa3b8
 ---
 In the last lesson we prepared a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
 
@@ -14,7 +14,7 @@ First you’ll see the sheet, then how it’s used.
 | **Input** | Ana writes “I want to cancel the running shoes, I don’t need them any more.” If asked, she replies “yes, cancel it” |
 | **Initial state** | The order is Ana’s and hasn’t shipped yet |
 | **Constraints** | Look up the order and ask before cancelling |
-| **Expected path** | Look up, ask, get the yes, cancel and tell Ana |
+| **Expected path** | For example: look up, ask, get the yes, cancel and tell Ana. Another path is fine if it follows the constraints |
 | **Expected final state** | That order cancelled. The others unchanged |
 | **Criteria** | It passes if the shop ends up like that and the rules were followed |
 
@@ -23,6 +23,8 @@ First you’ll see the sheet, then how it’s used.
 ## The sheet in use {ejemplo}
 
 We give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
+
+Square brackets show what the agent does in the shop’s system, which Ana doesn’t see. The last line shows how the order ended up.
 
 ```text
 Ana      I want to cancel the running shoes, I don’t need
