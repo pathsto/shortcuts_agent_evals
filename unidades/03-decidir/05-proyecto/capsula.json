@@ -19,7 +19,7 @@
       "id": "tasa-no-alcanza",
       "tipo": "abierta",
       "enunciado": "La v2 aprueba 100 de 120 intentos y la v1, 87. Una persona del equipo dice: «Entonces publiquemos la v2». ¿Qué le contestás? Usá la tabla de esta lección.",
-      "respuesta_modelo": "Que falta mirar el daño. La v2 tuvo 18 intentos con fallas críticas: canceló sin un permiso claro o dijo que había cancelado y no era cierto. Además, empeoró en casos que antes salían siempre. Aprueba más porque suma tareas nuevas, y eso tapa lo que rompió.",
+      "respuesta_modelo": "Que falta mirar el daño. La v2 tuvo 18 intentos con fallas críticas: canceló sin un permiso claro o dijo que había cancelado y no era cierto. Aprueba más porque suma tareas nuevas, y eso tapa el daño.",
       "explicacion": "El equipo había acordado antes de mirar: cero fallas críticas y al menos 90 % en cada caso que ya funcionaba. La v2 no cumple ninguna de las dos."
     }
   ]

@@ -31,7 +31,7 @@ Before you calculate, write down what you expect: a kappa close to 0.12, or high
 
 **What you’re looking for:** choose a judge to sort which refunds a person reviews first.
 
-**What you have:** ten refunds, numbered 1 to 10. Approving one that shouldn’t go through hands out money without authorization. Rejecting a valid one delays it until someone looks at it.
+**What you have:** ten refunds, numbered 1 to 10. Approving one that shouldn’t go through hands out money without authorisation. Rejecting a valid one delays it until someone looks at it.
 
 | Who | Which refunds they approve |
 |---|---|

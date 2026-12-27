@@ -1,5 +1,5 @@
 ---
-original: b82c5197bb66
+original: 5b4c4012cd36
 ---
 **What this is for.** You’ll bring everything together in a report. It should be enough for someone else to repeat the test, reach the same numbers and understand what went wrong.
 
@@ -18,7 +18,7 @@ v2 passes more. It also does harm 18 times: it cancelled without clear permissio
 
 ## Before giving an opinion
 
-Read one failed trial from each problem case. Write down which rule it broke, how the order ended up and whether the customer would notice. Ana, for example, wouldn’t complain: she thinks her order is cancelled.
+Read one failed trial from each problem case. Write down which rule it broke, how the order ended up and whether the customer would notice. Ana, for example, would think it was cancelled until the parcel arrived.
 
 ==Someone else must be able to repeat the test and reach the same table.== Write down the versions, the cases, how many trials you ran and the seed, the number that fixes the randomness.
 

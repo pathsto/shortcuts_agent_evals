@@ -33,7 +33,7 @@ Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos
 
 1. [Que salga bien una vez o todas las veces](./unidades/03-decidir/01-pass-k/texto.md) · [Pregunta](./unidades/03-decidir/01-pass-k/capsula.json)
 2. [Cuántos intentos, y por qué empezar siempre de cero](./unidades/03-decidir/02-intentos/texto.md) · [Pregunta](./unidades/03-decidir/02-intentos/capsula.json)
-3. [Costo y tiempo por éxito](./unidades/03-decidir/03-costos/texto.md) · [Pregunta](./unidades/03-decidir/03-costos/capsula.json)
+3. [Costo por éxito](./unidades/03-decidir/03-costos/texto.md) · [Pregunta](./unidades/03-decidir/03-costos/capsula.json)
 4. [¿Empeoró o fue casualidad?](./unidades/03-decidir/04-regresiones/texto.md) · [Pregunta](./unidades/03-decidir/04-regresiones/capsula.json)
 5. [Proyecto · Probar la versión publicada y la nueva](./unidades/03-decidir/05-proyecto/texto.md) · [Pregunta](./unidades/03-decidir/05-proyecto/capsula.json)
 6. [Proyecto · Decidir si se publica](./unidades/03-decidir/06-decision/texto.md) · [Pregunta](./unidades/03-decidir/06-decision/capsula.json)

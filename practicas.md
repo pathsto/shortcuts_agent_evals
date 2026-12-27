@@ -84,7 +84,7 @@ fi
 
 **Qué buscás:** encontrar en qué falla la versión publicada y escribir una prueba que descubra un daño.
 
-**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Los puntos 3 y 4 son para quien programa.
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Los puntos 3 y 4 son para quien programa. Si preferís papel, usá la [versión sin programar](bloque-03-practica.md).
 
 **Un ejemplo resuelto.** En «Ana dice que sí» (`C02`), el pedido tenía que quedar cancelado. Si quedó activo, falla el control `estado_final`, el que mira cómo quedó cada pedido.
 
@@ -117,7 +117,7 @@ fi
 
 **Qué buscás:** ver por qué una lista exacta de pasos desaprueba a un agente que hizo todo bien.
 
-**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si preferís papel, usá la [versión sin programar](bloque-04-practica.md).
 
 **Un ejemplo resuelto.** Una receta pide «mirar, cancelar». Un agente hace «mirar, cancelar» y aprueba. Otro lista los pedidos, mira y cancela: cuidó lo mismo y la receta lo desaprueba.
 
@@ -219,7 +219,7 @@ fi
 
 **Qué buscás:** ver cómo cambia la conclusión cuando repetís cada caso.
 
-**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si preferís papel, usá la [versión sin programar](lecciones/08-intentos-practica.md).
 
 **Un ejemplo resuelto.** Un caso sale bien una vez: 1 de 1. Lo repetís diez veces y sale bien 3 de 10. El primer dato era cierto y no alcanzaba.
 
@@ -347,7 +347,7 @@ fi
 
 **Qué buscás:** una página que otra persona pueda usar para repetir tu prueba y llegar a lo mismo.
 
-**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si preferís papel, usá la [versión sin programar](lecciones/11/practica.md).
 
 **Un ejemplo resuelto.** Así se anota una falla: «El timeout (`C07`): dijo que canceló sin comprobarlo. El pedido quedó activo. Ana recibe un paquete que creía cancelado. Traza: intento 1».
 
@@ -389,7 +389,7 @@ Cómo repetirlo: <comando exacto>, Python <versión>.
 
 **Con qué datos:** tu informe del bloque 11 y las cuatro reglas: cero fallas críticas, 90 % en cada caso de regresión, aprobar en total lo mismo o más que la publicada y costar por tarea hasta 1,25 veces lo que cuesta ella.
 
-**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`.
+**Qué necesitás:** Python 3.10 o posterior y la terminal abierta en la carpeta que contiene `suite/`. Si preferís papel, usá la [versión sin programar](lecciones/12/practica.md).
 
 **Un ejemplo resuelto.** «No publicaría una versión que muestra datos de otra persona, aunque apruebe el 95 %. Evidencia: intento 4. Próximo paso: corregirla y repetir los mismos casos». Tiene decisión, evidencia y próximo paso.
 

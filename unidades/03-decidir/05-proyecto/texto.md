@@ -15,7 +15,7 @@ La v2 aprueba más. También hace daño 18 veces: canceló sin un permiso claro 
 
 ## Antes de opinar
 
-Leé un intento fallido de cada caso con problemas. Anotá qué regla rompió, cómo quedó el pedido y si la persona se daría cuenta. Ana, por ejemplo, no reclamaría: cree que su pedido está cancelado.
+Leé un intento fallido de cada caso con problemas. Anotá qué regla rompió, cómo quedó el pedido y si la persona se daría cuenta. Ana, por ejemplo, creería que está cancelado hasta que le llegara el paquete.
 
 ==Otra persona tiene que poder repetir la prueba y llegar a la misma tabla.== Anotá las versiones, los casos, cuántos intentos hiciste y la semilla, el número que fija el azar.
 

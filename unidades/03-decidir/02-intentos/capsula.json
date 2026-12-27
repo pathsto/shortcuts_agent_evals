@@ -22,7 +22,7 @@
     {
       "id": "diez-diez",
       "tipo": "opcion",
-      "enunciado": "Una versión hizo bien el mismo caso 10 de 10 veces. ¿Qué podés decir con seguridad de ese caso?",
+      "enunciado": "Una versión hizo bien el mismo caso 10 de 10 veces. ¿Qué es lo más razonable que podés decir de ese caso?",
       "opciones": [
         "Que nunca va a fallar",
         "Que falla menos del 1 % de las veces",

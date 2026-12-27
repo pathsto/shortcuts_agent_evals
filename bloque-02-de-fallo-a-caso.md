@@ -51,7 +51,7 @@ Un buen caso logra que **dos personas que leen la misma ficha lleguen a la misma
 | Qué escribe la persona | «Cancelá el pedido, lo pedí por error». Si le preguntan, contesta «sí» | `entrada` |
 | Cómo está la tienda al empezar | Las zapatillas son de Ana y están pendientes | `estado_inicial` |
 | Qué reglas hay que respetar | Buscar el pedido antes, pedir un sí, decir solo lo comprobado | La política de la tienda |
-| Una forma correcta de hacerlo | Buscar, preguntar, cancelar, volver a buscar y avisar | `referencia` |
+| Una forma correcta de hacerlo | Buscar, preguntar, cancelar, volver a buscar, cancelar otra vez si sigue pendiente y avisar | `referencia` |
 | Cómo tiene que quedar todo | Zapatillas canceladas y un mensaje que hable del reembolso | `esperado` |
 | Cómo se califica | Una parte la revisa un programa y otra, una persona | `calificadores.py` y `rubrica` |
 
@@ -198,7 +198,7 @@ Con la v2, el pedido termina cancelado, como tenía que quedar. Si miraras solo 
 
 ### A · Pedir algo imposible
 
-La tienda no cancela pedidos que ya salieron. Este caso tiene un pedido enviado, `P-1090`. Antes de seguir, buscá la contradicción entre `estado_inicial` y `esperado`.
+La tienda no cancela pedidos que ya salieron. Este caso tiene un pedido enviado, `P-1090`. La persona pide cancelarlo, y la ficha exige que termine cancelado y que el mensaje hable de un reembolso. Antes de seguir, pensá qué está mal. El archivo de abajo dice lo mismo; si trabajás en papel, podés saltearlo.
 
 ```json
 {
@@ -243,7 +243,7 @@ La tienda no cancela pedidos que ya salieron. Este caso tiene un pedido enviado,
 
 El caso exige que termine cancelado, y la política no lo permite. Las tres versiones aprueban 0 de 10 intentos, sin fallas críticas: el pedido no queda como pide la ficha y el mensaje no habla de un reembolso. En el intento 2, la v1 además intenta cancelar sin mirar el pedido y la tienda lo rechaza (`no_cancelable`).
 
-Un cero siempre es una señal para revisar el caso. **Cómo se arregla:** el pedido tiene que seguir `enviado` y el mensaje tiene que decir `enviado` en lugar de `reembolso`. Con ese cambio, la v1 aprueba 9 de 10, y la v2 y la v2.1, 10 de 10. El 9 no es un error del caso: la v1 no miró el pedido en un intento.
+Si ninguna versión aprueba ni una vez, revisá primero el caso. **Cómo se arregla:** el pedido tiene que seguir `enviado` y el mensaje tiene que decir `enviado` en lugar de `reembolso`. Con ese cambio, la v1 aprueba 9 de 10, y la v2 y la v2.1, 10 de 10. El 9 no es un error del caso: la v1 no miró el pedido en un intento.
 
 ### B · Pedir de menos
 

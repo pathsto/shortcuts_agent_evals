@@ -7,7 +7,7 @@ Comparamos la versión publicada (**v1**) con la versión nueva (**v2**) en los 
 - **Un intento por caso:** empatan. Cada una aprueba 9 de 12.
 - **Diez intentos por caso:** la v2 aprueba más, pero junta 18 fallas críticas, como cancelar sin permiso.
 
-Con un intento, el problema casi no se veía.
+Con un intento por caso ya había 2 fallas críticas, pero no se podía saber si eran mala suerte o algo que se repite.
 
 ## Diez aciertos no son una garantía
 

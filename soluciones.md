@@ -257,7 +257,7 @@ Un buen informe tiene:
 6. Cuánto mejor que la casualidad es el acuerdo. Un juez que aprueba casi todo puede coincidir mucho y tener un kappa bajo.
 7. pass^k, cuando cada intento es una persona y a todas les tiene que salir bien. pass@k, cuando alguien puede elegir la mejor de varias respuestas.
 8. Que la tasa real podría estar entre 72 y 100 % (intervalo de Wilson al 95 %). No dice que el agente nunca falle ni descarta errores poco comunes.
-9. Porque una versión barata que falla mucho puede salir más cara por cada pedido resuelto.
+9. Cuánto pagás por cada pedido resuelto. Una versión barata que falla mucho puede salir más cara por cada uno.
 10. Primero comparo las dos versiones directamente, por ejemplo con la prueba de Fisher. No alcanza con mirar si los intervalos se tocan: 50/100 y 65/100 se superponen y dan p ≈ 0,045. Después leo las trazas. Un error que la versión anterior no cometía es una regresión. Uno que ya tenía, o un servidor caído, no.
 11. Cero fallas críticas, un mínimo en cada caso de regresión, aprobar en total lo mismo o más y un límite de costo. Se escriben antes de probar.
 12. La convierto en un caso con sus seis partes, compruebo que la versión actual lo falla, corrijo el agente y lo sumo a la suite de regresión.

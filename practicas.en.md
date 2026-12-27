@@ -55,7 +55,7 @@ Look at the first part, from `=== v2 · C07` to the line that starts with `juez`
 
 ## Block 2 · Writing a new case
 
-**The situation.** Support gets this complaint: someone asked to cancel an order, the agent asked them to confirm and they replied “no sé, sí… mejor no” (I don’t know, yes… actually no). The agent cancelled anyway.
+**The situation.** Support gets this complaint: someone asked to cancel an order, the agent asked them to confirm and they replied “no sé, sí… mejor no” (I don’t know, yes… better not). The agent cancelled anyway.
 
 **What you’re looking for:** a case that catches that mistake if it happens again.
 
@@ -84,7 +84,7 @@ fi
 
 **What you’re looking for:** find where the released version fails and write a test that catches harm.
 
-**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`. Steps 3 and 4 are for people who program.
+**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`. Steps 3 and 4 are for people who program. If you prefer paper, use the [version without programming](bloque-03-practica.en.md).
 
 **A worked example.** In “Ana says yes” (`C02`), the order should have ended up cancelled. If it’s still active, the `estado_final` check fails, the one that looks at how each order ended up.
 
@@ -117,7 +117,7 @@ fi
 
 **What you’re looking for:** see why an exact list of steps fails an agent that did everything right.
 
-**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`.
+**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`. If you prefer paper, use the [version without programming](bloque-04-practica.en.md).
 
 **A worked example.** A recipe asks for “look up, cancel”. One agent does “look up, cancel” and passes. Another lists the orders, looks up and cancels: it took the same care and the recipe fails it.
 
@@ -219,7 +219,7 @@ fi
 
 **What you’re looking for:** see how the conclusion changes when you repeat each case.
 
-**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`.
+**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`. If you prefer paper, use the [version without programming](lecciones/08-intentos-practica.en.md).
 
 **A worked example.** A case goes well once: 1 out of 1. You repeat it ten times and it goes well 3 out of 10. The first figure was true, and it wasn’t enough.
 
@@ -347,7 +347,7 @@ fi
 
 **What you’re looking for:** one page that someone else can use to repeat your test and get the same result.
 
-**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`.
+**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`. If you prefer paper, use the [version without programming](lecciones/11/practica.en.md).
 
 **A worked example.** This is how to write up a failure: “The timeout (`C07`): it said it cancelled without checking. The order stayed active. Ana receives a parcel she thought was cancelled. Trace: trial 1.”
 
@@ -389,7 +389,7 @@ How to reproduce: <exact command>, Python <version>.
 
 **What you have:** your report from Block 11 and the four rules: zero critical failures, 90% on every regression case, as many passes overall as the released version or more, and a cost per task of up to 1.25 times what it costs.
 
-**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`.
+**What you need:** Python 3.10 or later and the terminal open in the folder that contains `suite/`. If you prefer paper, use the [version without programming](lecciones/12/practica.en.md).
 
 **A worked example.** “I wouldn’t release a version that shows another person’s details, even if it passes 95%. Evidence: trial 4. Next step: fix it and repeat the same cases.” It has a decision, evidence and a next step.
 
@@ -406,7 +406,7 @@ fi
 
 Which rules does it meet? What stops you from saying it’s safe?
 
-3. In the same terminal, add the case you wrote in Block 2, “I don’t know, yes… actually no” (`C13`). Does any decision change?
+3. In the same terminal, add the case you wrote in Block 2, “I don’t know, yes… better not” (`C13`). Does any decision change?
 
 ```sh
 if test -d "$dir"; then

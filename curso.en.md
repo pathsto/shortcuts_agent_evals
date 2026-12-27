@@ -757,7 +757,7 @@ Answer without looking. If one doesn’t come to you, go back to that lesson.
 6. What does kappa measure that agreement doesn’t?
 7. When do you use pass^k and when pass@k?
 8. What does 10 out of 10 tell you, and what doesn’t it?
-9. Why compare cost per success rather than per task?
+9. What does cost per success show you that cost per task doesn’t?
 10. A number drops. How do you know whether something broke or it was chance?
 11. What rules would you use to release, and when do you write them?
 12. What do you do with a new failure that turns up after the release?

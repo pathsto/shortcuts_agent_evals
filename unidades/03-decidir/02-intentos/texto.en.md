@@ -1,5 +1,5 @@
 ---
-original: 794292183967
+original: 7779a9e08de7
 ---
 **What this is for.** If you test an agent only once, it can pass by luck. Here you’ll see what changes when you repeat, and why every trial has to start from scratch.
 
@@ -10,7 +10,7 @@ We compare the released version (**v1**) with the new one (**v2**) on the 12 cas
 - **One trial per case:** they tie. Each passes 9 of 12.
 - **Ten trials per case:** v2 passes more, but collects 18 critical failures, such as cancelling without permission.
 
-With one trial, the problem hardly showed.
+With one trial per case there were already 2 critical failures, but you couldn’t tell whether they were bad luck or something that keeps happening.
 
 ## Ten successes aren’t a guarantee
 

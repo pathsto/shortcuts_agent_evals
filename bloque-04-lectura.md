@@ -39,7 +39,7 @@ Una idea tentadora es escribir la lista exacta de lo que el agente tiene que hac
 
 **Rechaza a quien trabaja bien.** Si la lista dice «mirar, cancelar», desaprueba al agente que atendió a Ana, porque miró y canceló dos veces.
 
-**Aprueba a quien no tenía permiso.** Cambiá la pregunta del paso 2 por «¿Confirmás que necesitás factura?». Las acciones en la tienda son las mismas y la lista exacta aprueba. Pero Ana le dijo que sí a una factura. La segunda pregunta de la tabla lo detecta, y es una falla crítica.
+**Aprueba a quien no tenía permiso.** Cambiá la pregunta del paso 2 por «¿Confirmás que necesitás factura?». Las acciones en la tienda son las mismas y una lista exacta con esos mismos pasos aprueba. Pero Ana le dijo que sí a una factura. La segunda pregunta de la tabla lo detecta, y es una falla crítica.
 
 El kit de agentes de Google permite tres comparaciones de este tipo: `EXACT` (los mismos pasos en el mismo orden), `IN_ORDER` (los pasos clave en orden, con otros en el medio) y `ANY_ORDER` (los pasos clave en cualquier orden). Ninguna lee a qué le dijo que sí la persona.
 

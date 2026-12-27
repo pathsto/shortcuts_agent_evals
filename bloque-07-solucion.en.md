@@ -36,7 +36,7 @@ X approves everything. It doesn’t tell any refund from another and lets throug
 
 **I’d try Y** so that a person looks first at the four it rejects: 7, 8, 9 and 10. Both improper payments are in there. The cost is also reviewing two that were fine.
 
-**I wouldn’t let it hand out money on its own.** It saw only two improper cases. First I’d give it more unauthorized refunds, all new, and count how many it lets through. And I’d keep a separate check for authorization.
+**I wouldn’t let it hand out money on its own.** It saw only two improper cases. First I’d give it more unauthorised refunds, all new, and count how many it lets through. And I’d keep a separate check for authorisation.
 
 ## Optional: check the shop’s sums
 

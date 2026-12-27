@@ -1,5 +1,5 @@
 {
-  "original": "c3a396d62944",
+  "original": "119a0fa46dc2",
   "titulo": "Project · Deciding whether to release",
   "fuentes": {
     "evals": {
@@ -23,7 +23,7 @@
     "resultado-trayectoria": {
       "enunciado": "An agent cancels an order. What’s the difference between the outcome and the path, and where do you look for each?",
       "respuesta_modelo": "The outcome is how the order ended up, and I look at it in the shop. The path, or trajectory, is how the agent got there, and I look at it in the trace: the record of messages and actions.",
-      "explicacion": "The order can end up right although the agent broke a rule, such as cancelling without asking. It can also say something that sounds right without having done it."
+      "explicacion": "The order can end up right although the agent broke a rule, such as cancelling without asking. The agent can also say something that sounds right without having done it."
     },
     "metrica-atencion": {
       "enunciado": "An agent serves many customers and each writes only once. Which number best shows whether all of them are served well?",

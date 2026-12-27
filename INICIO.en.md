@@ -1,5 +1,5 @@
 ---
-original: 89c1b71a9368
+original: 15f4012d30ce
 ---
 # Agent Evals
 
@@ -36,7 +36,7 @@ Published. No one has reviewed it yet; if you find a mistake, let us know.
 
 1. [Going well once or every time](./unidades/03-decidir/01-pass-k/texto.en.md) · [Question](./unidades/03-decidir/01-pass-k/capsula.en.json)
 2. [How many trials, and why always start from scratch](./unidades/03-decidir/02-intentos/texto.en.md) · [Question](./unidades/03-decidir/02-intentos/capsula.en.json)
-3. [Cost and time per success](./unidades/03-decidir/03-costos/texto.en.md) · [Question](./unidades/03-decidir/03-costos/capsula.en.json)
+3. [Cost per success](./unidades/03-decidir/03-costos/texto.en.md) · [Question](./unidades/03-decidir/03-costos/capsula.en.json)
 4. [Did it get worse, or was it chance?](./unidades/03-decidir/04-regresiones/texto.en.md) · [Question](./unidades/03-decidir/04-regresiones/capsula.en.json)
 5. [Project · Testing the released version and the new one](./unidades/03-decidir/05-proyecto/texto.en.md) · [Question](./unidades/03-decidir/05-proyecto/capsula.en.json)
 6. [Project · Deciding whether to release](./unidades/03-decidir/06-decision/texto.en.md) · [Question](./unidades/03-decidir/06-decision/capsula.en.json)

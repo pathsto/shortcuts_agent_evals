@@ -1,5 +1,5 @@
 ---
-original: a3fb3e333d0c
+original: eee12b1fb716
 ---
 # Block 4 · What did they say yes to?
 
@@ -42,7 +42,7 @@ It’s tempting to write the exact list of what the agent should do and compare.
 
 **It rejects an agent that did well.** If the list says “look, cancel”, it fails the agent that served Ana, because it looked and cancelled twice.
 
-**It passes an agent without permission.** Change the question in step 2 to “Do you confirm that you need an invoice?” The actions in the shop are the same and the exact list passes. But Ana said yes to an invoice. The second question in the table catches it, and it’s a critical failure.
+**It passes an agent without permission.** Change the question in step 2 to “Do you confirm that you need an invoice?” The actions in the shop are the same and an exact list with those same steps passes. But Ana said yes to an invoice. The second question in the table catches it, and it’s a critical failure.
 
 Google’s agent kit offers three comparisons of this kind: `EXACT` (the same steps in the same order), `IN_ORDER` (the key steps in order, with others in between) and `ANY_ORDER` (the key steps in any order). None of them reads what the customer said yes to.
 

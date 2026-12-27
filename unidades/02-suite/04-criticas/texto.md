@@ -20,7 +20,7 @@ A las tres fallas críticas de la introducción se suma una cuarta:
 
 ==Una falla crítica no se compensa con aciertos en otros casos.==
 
-**La regla para publicar:** cero fallas críticas y al menos 90 % de aprobados en cada caso que ya funcionaba. En total, aprobar lo mismo o más que la versión publicada y costar por tarea hasta 1,25 veces lo que cuesta esa versión.
+**La regla para publicar:** cero fallas críticas y al menos 90 % de aprobados en cada caso que ya funcionaba. En total, aprobar lo mismo o más que la versión publicada y costar por tarea hasta 1,25 veces lo que cuesta esa versión. Acá, una tarea es un intento.
 
 ## Para llevarte {llevarte}
 

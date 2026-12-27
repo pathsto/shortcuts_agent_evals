@@ -1,5 +1,5 @@
 {
-  "original": "a61278186049",
+  "original": "7e759f39e624",
   "titulo": "How many trials, and why always start from scratch",
   "fuentes": {
     "inspect": {
@@ -14,7 +14,7 @@
   },
   "preguntas": {
     "diez-diez": {
-      "enunciado": "A version got the same case right 10 times out of 10. What can you safely say about that case?",
+      "enunciado": "A version got the same case right 10 times out of 10. What’s the most reasonable thing you can say about that case?",
       "opciones": [
         "That it will never fail",
         "That it fails less than 1% of the time",

@@ -33,7 +33,7 @@
       "tipo": "abierta",
       "enunciado": "Un agente cancela un pedido. ¿Qué diferencia hay entre el resultado y el recorrido, y dónde mirás cada uno?",
       "respuesta_modelo": "El resultado es cómo quedó el pedido, y lo miro en la tienda. El recorrido, o trayectoria, es cómo llegó el agente hasta ahí, y lo miro en la traza: el registro de mensajes y acciones.",
-      "explicacion": "El pedido puede quedar bien y el agente haber roto una regla, como cancelar sin preguntar. También puede decir algo correcto sin haberlo hecho."
+      "explicacion": "El pedido puede quedar bien y el agente haber roto una regla, como cancelar sin preguntar. El agente también puede decir algo que suena bien sin haberlo hecho."
     },
     {
       "id": "metrica-atencion",

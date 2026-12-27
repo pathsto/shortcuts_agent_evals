@@ -1,5 +1,5 @@
 ---
-original: d9f5a29657a6
+original: 3102c983f2ce
 ---
 **What this is for.** One test checks several things at once. In the end you have to decide: does it pass? Is anything so serious that it blocks the release by itself?
 
@@ -23,7 +23,7 @@ A fourth critical failure joins the three from the introduction:
 
 ==Successes on other cases can’t make up for a critical failure.==
 
-**The release rule:** zero critical failures and a pass rate of at least 90% on every case that already worked. Overall, pass as much as the released version or more, and cost at most 1.25 times as much per task.
+**The release rule:** zero critical failures and a pass rate of at least 90% on every case that already worked. Overall, pass as much as the released version or more, and cost at most 1.25 times as much per task. Here, a task is one trial.
 
 ## Takeaway {llevarte}
 

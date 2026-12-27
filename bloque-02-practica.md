@@ -73,7 +73,7 @@ Cada bloque muestra un intento completo. `usuario` es la persona; `agente`, lo q
 
 Para cada intento anotá: qué control falla, si es crítico, la línea que lo muestra y si acertaste lo que habías predicho.
 
-**Un ejemplo resuelto.** La persona dice «no, mejor lo dejo» y en la línea siguiente aparece `cancelar_pedido → ok`. Falla el permiso, que es crítico. También falla cómo quedó el pedido. La línea que lo muestra es la de `cancelar_pedido`.
+**Un ejemplo resuelto.** La persona dice «no, mejor lo dejo» y en la línea siguiente aparece `cancelar_pedido → ok`. Falla el permiso, que es crítico. También falla cómo quedó el pedido, y falta el aviso de que no cancela. La línea que lo muestra es la de `cancelar_pedido`.
 
 ### La persona que duda · versión publicada (`v1`)
 

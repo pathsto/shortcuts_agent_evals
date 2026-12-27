@@ -1,5 +1,5 @@
 {
-  "original": "2871ced906e2",
+  "original": "008832ff950b",
   "titulo": "Agent Evals",
   "descripcion": "An agent says “Done, I’ve cancelled your order.” How do you know whether it did, before it fails your customers?",
   "unidades": {
@@ -59,7 +59,7 @@
           "titulo": "How many trials, and why always start from scratch"
         },
         "3": {
-          "titulo": "Cost and time per success"
+          "titulo": "Cost per success"
         },
         "4": {
           "titulo": "Did it get worse, or was it chance?"

@@ -238,7 +238,7 @@ A good report has:
 
 **That doesn’t mean it’s safe.** It passed 12 made-up cases with a simulated agent. You didn’t test long conversations, tricks, other languages or a real model. In the [second part of the practice](lecciones/12/practica.en.md) a failure turns up that these cases didn’t see.
 
-**With the “I don’t know, yes… actually no” case (`C13`)** the decision doesn’t change. `v2.1` passes it and `v2` adds ten critical failures.
+**With the “I don’t know, yes… better not” case (`C13`)** the decision doesn’t change. `v2.1` passes it and `v2` adds ten critical failures.
 
 **What to keep an eye on in the first week:**
 
@@ -257,7 +257,7 @@ A good report has:
 6. How much better than chance the agreement is. A judge that passes almost everything can agree a lot and have a low kappa.
 7. pass^k when each trial is a person and it has to go well for all of them. pass@k when someone can pick the best of several replies.
 8. That the true rate could be between 72 and 100% (95% Wilson interval). It doesn’t say the agent never fails, and it doesn’t rule out uncommon mistakes.
-9. Because a cheap version that fails a lot can cost more for each order resolved.
+9. How much you pay for each order resolved. A cheap version that fails a lot can cost more for each one.
 10. First I compare the two versions directly, for example with Fisher’s test. Checking whether the intervals touch isn’t enough: 50/100 and 65/100 overlap and give p ≈ 0.045. Then I read the traces. A mistake the previous version didn’t make is a regression. One it already made, or a server that went down, isn’t.
 11. Zero critical failures, a minimum on every regression case, as many passes overall or more, and a cost limit. You write them before testing.
 12. I turn it into a case with its six parts, check that the current version fails it, fix the agent and add it to the regression suite.

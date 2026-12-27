@@ -751,7 +751,7 @@ Contestá sin mirar. Si alguna no te sale, volvé a esa lección.
 6. ¿Qué mide el kappa que no mide el acuerdo?
 7. ¿Cuándo usás pass^k y cuándo pass@k?
 8. ¿Qué te dice y qué no te dice 10 de 10?
-9. ¿Por qué comparar costo por éxito y no por tarea?
+9. ¿Qué te muestra el costo por éxito que no te muestra el costo por tarea?
 10. Baja un número. ¿Cómo sabés si algo se rompió o fue casualidad?
 11. ¿Qué reglas usarías para publicar y cuándo las escribís?
 12. ¿Qué hacés con una falla nueva que aparece después de publicar?

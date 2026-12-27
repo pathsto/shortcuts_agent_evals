@@ -57,6 +57,6 @@ To read a trace, find the moment of the cancellation and work backwards:
 Before you blame the agent, rule out two other things:
 
 - **The test broke.** If the server went down, it isn’t the agent’s fault. Ana’s timeout is different: it’s there on purpose. The mistake was saying it had cancelled without checking.
-- **The program didn’t understand.** It recognizes only two exact ways of asking. The agent may have asked in other words.
+- **The program didn’t understand.** It recognises only two exact ways of asking. The agent may have asked in other words.
 
 Anthropic’s guide also recommends reading the traces to check that the grades are fair.

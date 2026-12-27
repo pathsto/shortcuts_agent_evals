@@ -1,5 +1,5 @@
 ---
-original: 987cb2b79523
+original: 366279f7e675
 ---
 # Block 2 · From a complaint to a test
 
@@ -54,7 +54,7 @@ With a good case, **two people who read the same description reach the same answ
 | What the customer writes | “Cancel the order, I bought it by mistake.” If asked, she replies “yes” | `entrada` (input) |
 | How the shop starts | The running shoes belong to Ana and are pending | `estado_inicial` (initial state) |
 | Which rules apply | Look up the order first, get a yes, say only what was checked | The shop’s policy |
-| One correct way to do it | Look up, ask, cancel, look up again and report | `referencia` (reference) |
+| One correct way to do it | Look up, ask, cancel, look up again, cancel again if it is still pending, and report | `referencia` (reference) |
 | How everything should end up | Running shoes cancelled and a message that mentions the refund | `esperado` (expected) |
 | How it’s graded | A program checks part of it and a person checks the rest | `calificadores.py` and `rubrica` (rubric) |
 
@@ -201,7 +201,7 @@ With v2, the order ends up cancelled, as it should. If you looked only at that, 
 
 ### A · Asking for the impossible
 
-The shop doesn’t cancel orders that have already shipped. This case has a shipped order, `P-1090` (`enviado` means shipped). Before reading on, find the contradiction between `estado_inicial` and `esperado`.
+The shop doesn’t cancel orders that have already shipped. This case has a shipped order, `P-1090` (`enviado` means shipped). The customer asks to cancel it, and the case requires it to end up cancelled and the message to mention a refund. Before reading on, think about what’s wrong. The file below says the same thing; if you’re working on paper, you can skip it.
 
 ```json
 {
@@ -246,7 +246,7 @@ The shop doesn’t cancel orders that have already shipped. This case has a ship
 
 The case requires the order to end up `cancelado` (cancelled), and the policy doesn’t allow it. All three versions pass 0 of 10 trials, with no critical failures: the order doesn’t end up as the case demands and the message doesn’t mention a refund. In trial 2, v1 also tries to cancel without looking at the order and the shop refuses (`no_cancelable`).
 
-A zero is always a sign to check the case. **How to fix it:** the order should stay `enviado` and the message should say `enviado` instead of `reembolso` (refund). With that change, v1 passes 9 of 10, and v2 and v2.1 pass 10 of 10. The 9 isn’t the case’s fault: v1 didn’t look at the order in one trial.
+If no version passes even once, check the case first. **How to fix it:** the order should stay `enviado` and the message should say `enviado` instead of `reembolso` (refund). With that change, v1 passes 9 of 10, and v2 and v2.1 pass 10 of 10. The 9 isn’t the case’s fault: v1 didn’t look at the order in one trial.
 
 ### B · Asking for too little
 
