@@ -1,11 +1,11 @@
 ---
-original: 4c3a2702235a
+original: d877568a58b8
 ---
 # Agent Evals
 
 Ana wanted to cancel a purchase and asked the shop’s agent to do it. Three days later, the parcel arrived anyway: in the system, the order was still active.
 
-How do you find out about a mistake like that before Ana does? With an **eval**: a test that gives the agent a situation and compares what should have happened with what really happened. An **agent** is a program that uses artificial intelligence to read what people write, reply and do things, such as cancelling an order.
+An **eval** is a test that gives the agent a situation and compares what should have happened with what really happened. An **agent** is a program that uses artificial intelligence to read what people write, reply and do things, such as cancelling an order.
 
 In this shortcut you learn to prepare those tests with Ana’s shop, which is made up. You don’t need to have used an agent before.
 

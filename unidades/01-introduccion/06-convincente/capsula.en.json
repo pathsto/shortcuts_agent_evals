@@ -1,5 +1,5 @@
 {
-  "original": "c5c82a2f5ae5",
+  "original": "4caad3a87d3f",
   "titulo": "Practice · The reply that sounds right",
   "fuentes": {
     "evals": {
@@ -14,9 +14,9 @@
   },
   "preguntas": {
     "convincente": {
-      "enunciado": "Try another situation. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.",
-      "respuesta_modelo": "The agent should have looked up the order again, seen which address was there and tried again if it was the old one. I’d look in the system at which address the order ended up with and compare it with the one Ana asked for.",
-      "explicacion": "- **If you said it should have looked at the order again:** correct. A timeout doesn’t tell you whether the change went through.\n- **If you said it should have requested the change again:** there’s a step missing. It has to look first, because the change may already have gone through.\n- **If you’d read the agent’s message to know what happened:** the message is exactly what needs checking. Look at the address in the system.\n\nAnd even if the address ended up right, the agent still broke a rule: it said “done” without checking."
+      "enunciado": "Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened?",
+      "respuesta_modelo": "It should have looked up the order, seen which address was there and tried again if it was the old one. I’d compare the address in the system with the one Ana asked for.",
+      "explicacion": "- **If you said to request the change again:** there’s a step missing. A timeout doesn’t tell you whether the change went through: look first.\n- **If you’d read the agent’s message:** that’s exactly what needs checking. Look at the address in the system."
     }
   },
   "repaso": {

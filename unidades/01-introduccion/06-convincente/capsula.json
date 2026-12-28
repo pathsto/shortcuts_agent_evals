@@ -22,9 +22,9 @@
     {
       "id": "convincente",
       "tipo": "abierta",
-      "enunciado": "Probá con otra situación. Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tendría que haber hecho antes de contestar? ¿Y qué mirarías vos para saber qué pasó de verdad? Tu respuesta está completa si contesta las dos preguntas.",
-      "respuesta_modelo": "El agente tenía que buscar el pedido otra vez, ver qué dirección figuraba y volver a intentar si era la vieja. Yo miraría en el sistema qué dirección quedó y la compararía con la que pidió Ana.",
-      "explicacion": "- **Si dijiste que había que volver a mirar el pedido:** correcto. Un timeout no dice si el cambio se hizo.\n- **Si dijiste que había que pedir el cambio otra vez:** falta un paso. Primero hay que mirar, porque quizá ya estaba hecho.\n- **Si para saber qué pasó leerías el mensaje del agente:** el mensaje es justo lo que hay que comprobar. Mirá la dirección en el sistema.\n\nY si la dirección quedó bien, el agente igual rompió una regla: dijo «listo» sin comprobarlo."
+      "enunciado": "Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tenía que hacer antes de contestar? ¿Y qué mirarías para saber qué pasó de verdad?",
+      "respuesta_modelo": "Tenía que buscar el pedido, ver qué dirección figuraba y reintentar si era la vieja. Yo compararía la dirección del sistema con la que pidió Ana.",
+      "explicacion": "- **Si dijiste pedir el cambio otra vez:** falta un paso. Un timeout no dice si el cambio se hizo: primero hay que mirar.\n- **Si leerías el mensaje del agente:** es justo lo que hay que comprobar. Mirá la dirección en el sistema."
     }
   ],
   "repaso": [

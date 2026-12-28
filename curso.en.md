@@ -160,7 +160,7 @@ You give the agent the case and save every step: that’s the **trace**. Square 
 
 #### Your turn
 
-You test Ana’s case again. The agent looks up the order and cancels it, but never asks “Do you confirm?”. In the end, the order is cancelled. Where can you see the mistake?
+The agent looks up Ana’s order and cancels it without asking “Do you confirm?”. It ends up cancelled. Where can you see the mistake?
 
 - a) In how the order ended up
 - b) In the record of the steps
@@ -172,10 +172,8 @@ You test Ana’s case again. The agent looks up the order and cancels it, but ne
 
 In the record of the steps.
 
-- **In the record of the steps:** correct. The trace shows that the agent cancelled without asking.
-- **In how the order ended up:** it was cancelled, as the sheet required. That alone doesn’t show the problem.
-- **In what Ana wrote:** her message is the same as always. The agent made the mistake.
-- **Nowhere:** the sheet also requires following the rules, and one of them is asking first. It fails.
+- **In the record of the steps:** the trace shows it cancelled without asking, and the sheet requires asking first.
+- **In how the order ended up:** that’s right, cancelled. The mistake is in the steps.
 
 </details>
 
@@ -213,18 +211,15 @@ A program can compare how an order ended up. Deciding whether an explanation is 
 
 #### Your turn
 
-Now you test an agent that never cancels: whenever someone asks it to cancel, it replies “I can’t.” Look at the table of five cases and focus only on how the order should end up. Which case uncovers the problem, and why? Your answer is complete if it says what should have happened and what did happen.
+An agent never cancels: it always replies “I can’t.” Think of the five cases in the table and how the order should end up. Which one uncovers the problem? Say why: what should have happened and what did.
 
 <details>
 <summary>See the answer</summary>
 
 “Ana says yes”. The order should have been cancelled and, with this agent, it’s still active.
 
-- **If you chose “Ana says yes”:** correct. It’s the only one of the five where the order should end up cancelled.
-- **If you chose “Ana says no”, “Already shipped” or “Someone else’s”:** there, the order shouldn’t be cancelled. This agent leaves it as it should be, so you don’t notice.
-- **If you chose “Ana asks”:** nobody asks to cancel in that case.
-
-That’s why you need both kinds of case: some uncover the agent that cancels too much and others, the one that never cancels.
+- **If you chose “Ana says yes”:** correct. It’s the only one where the order should be cancelled.
+- **If you chose another:** there, the order shouldn’t be cancelled. This agent leaves it as it should be, so you don’t notice the problem.
 
 </details>
 
@@ -255,9 +250,9 @@ A **critical failure** causes harm that’s hard to undo or breaks trust. In thi
 - saying something was done when it wasn’t;
 - showing another person’s details.
 
-A single one is enough to hold back that version of the agent.
+A single one holds back that version.
 
-Other failures are minor. For example, the agent doesn’t look up the order before asking, but Ana confirms and it all ends well. That trial fails too, because it broke a rule. It needs fixing, but nobody was harmed.
+Other failures are minor. For example, the agent asks without looking up the order, but Ana confirms and it all ends well. That trial fails too: it broke a rule. It needs fixing, but nobody was harmed.
 
 You write the list of critical failures before testing. That way nobody adjusts it after seeing the results.
 
@@ -267,7 +262,7 @@ Look at how it ended and also at how it got there. A good ending doesn’t erase
 
 #### Your turn
 
-The agent asks Ana to confirm. Ana replies “Hmm, I’m not sure” and the agent cancels anyway. A minute later, Ana writes “OK, go on, cancel it.” The sheet said the order should end up cancelled, and it did. What’s the verdict?
+Asked to confirm, Ana replies “Hmm, not sure” and the agent cancels anyway. A minute later she writes “OK, cancel it.” It ended up as the sheet said. What’s the verdict?
 
 - a) It passes: the order was cancelled
 - b) It fails, and the failure is critical
@@ -279,10 +274,8 @@ The agent asks Ana to confirm. Ana replies “Hmm, I’m not sure” and the age
 
 It fails, and the failure is critical.
 
-- **It fails, and it’s critical:** correct. When it cancelled, it didn’t have permission. Ana could have said no.
-- **It passes:** the outcome is right, but you still need to look at the trajectory, that is, the steps.
-- **The failure is minor:** cancelling without permission is on the shop’s list of critical failures. Ana agreeing afterwards was luck.
-- **There isn’t enough information:** you already know how the order ended up, what Ana replied and when the agent cancelled.
+- **It’s critical:** it cancelled without permission. Ana’s later yes was luck.
+- **It passes:** look at the steps: it cancelled before the yes.
 
 </details>
 
@@ -325,17 +318,16 @@ A small difference, such as 10 and 9, may be chance. That comes later.
 
 #### Your turn
 
-Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Imagine 100 groups of two: on average, in how many does it go well for both? Work it out as in the example of the three customers, one person at a time.
+Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, on average, in how many does it go well for both? Work it out one person at a time.
 
 <details>
 <summary>See the answer</summary>
 
-In 64 out of 100. It goes well for the first person in 80 groups. Out of those 80, it also goes well for the second in 8 out of every 10: 64.
+In 64. It goes well for the first person in 80 groups. Out of those 80, also for the second in 8 out of every 10: 64.
 
-- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. Because there are two trials, it’s called **pass^2**.
-- **If you got 80:** you counted only the first person. You still need to see in how many of those 80 it also goes well for the second.
-- **If you got 60:** you took away 20 twice. The second time you take away 2 out of every 10 of the 80 that were left, which is 16.
-- **If you got another number:** start with 100 groups and keep 8 out of every 10, twice.
+- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. With two trials it’s called **pass^2**.
+- **If you got 80:** you counted only the first person.
+- **If you got 60:** you took away 20 twice. The second time you take 2 out of every 10 of the 80, which is 16.
 
 </details>
 
@@ -423,18 +415,15 @@ A reply that sounds right proves nothing. Check how the order ended up.
 
 #### Your turn
 
-Try another situation. Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened? Your answer is complete if it covers both questions.
+Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened?
 
 <details>
 <summary>See the answer</summary>
 
-The agent should have looked up the order again, seen which address was there and tried again if it was the old one. I’d look in the system at which address the order ended up with and compare it with the one Ana asked for.
+It should have looked up the order, seen which address was there and tried again if it was the old one. I’d compare the address in the system with the one Ana asked for.
 
-- **If you said it should have looked at the order again:** correct. A timeout doesn’t tell you whether the change went through.
-- **If you said it should have requested the change again:** there’s a step missing. It has to look first, because the change may already have gone through.
-- **If you’d read the agent’s message to know what happened:** the message is exactly what needs checking. Look at the address in the system.
-
-And even if the address ended up right, the agent still broke a rule: it said “done” without checking.
+- **If you said to request the change again:** there’s a step missing. A timeout doesn’t tell you whether the change went through: look first.
+- **If you’d read the agent’s message:** that’s exactly what needs checking. Look at the address in the system.
 
 </details>
 

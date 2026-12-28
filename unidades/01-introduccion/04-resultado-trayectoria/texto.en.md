@@ -26,9 +26,9 @@ A **critical failure** causes harm that’s hard to undo or breaks trust. In thi
 - saying something was done when it wasn’t;
 - showing another person’s details.
 
-A single one is enough to hold back that version of the agent.
+A single one holds back that version.
 
-Other failures are minor. For example, the agent doesn’t look up the order before asking, but Ana confirms and it all ends well. That trial fails too, because it broke a rule. It needs fixing, but nobody was harmed.
+Other failures are minor. For example, the agent asks without looking up the order, but Ana confirms and it all ends well. That trial fails too: it broke a rule. It needs fixing, but nobody was harmed.
 
 You write the list of critical failures before testing. That way nobody adjusts it after seeing the results.
 

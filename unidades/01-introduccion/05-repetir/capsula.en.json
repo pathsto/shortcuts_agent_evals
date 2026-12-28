@@ -1,5 +1,5 @@
 {
-  "original": "1e4fff8b3067",
+  "original": "8596f7d82b98",
   "titulo": "Three customers in a row",
   "fuentes": {
     "evals": {
@@ -11,9 +11,9 @@
   },
   "preguntas": {
     "pass-2": {
-      "enunciado": "Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Imagine 100 groups of two: on average, in how many does it go well for both? Work it out as in the example of the three customers, one person at a time.",
-      "respuesta_modelo": "In 64 out of 100. It goes well for the first person in 80 groups. Out of those 80, it also goes well for the second in 8 out of every 10: 64.",
-      "explicacion": "- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. Because there are two trials, it’s called **pass^2**.\n- **If you got 80:** you counted only the first person. You still need to see in how many of those 80 it also goes well for the second.\n- **If you got 60:** you took away 20 twice. The second time you take away 2 out of every 10 of the 80 that were left, which is 16.\n- **If you got another number:** start with 100 groups and keep 8 out of every 10, twice."
+      "enunciado": "Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, on average, in how many does it go well for both? Work it out one person at a time.",
+      "respuesta_modelo": "In 64. It goes well for the first person in 80 groups. Out of those 80, also for the second in 8 out of every 10: 64.",
+      "explicacion": "- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. With two trials it’s called **pass^2**.\n- **If you got 80:** you counted only the first person.\n- **If you got 60:** you took away 20 twice. The second time you take 2 out of every 10 of the 80, which is 16."
     }
   }
 }

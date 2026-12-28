@@ -158,7 +158,7 @@ Le das el caso al agente y guardás cada paso: eso es la **traza** (en inglés, 
 
 #### Te toca
 
-Probás otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nunca le pregunta «¿Confirmás?». Al final, el pedido queda cancelado. ¿Dónde se ve el error?
+El agente busca el pedido de Ana y lo cancela sin preguntarle «¿Confirmás?». El pedido queda cancelado. ¿Dónde se ve el error?
 
 - a) En cómo quedó el pedido
 - b) En el registro de los pasos
@@ -170,10 +170,8 @@ Probás otra vez el caso de Ana. El agente busca el pedido y lo cancela, pero nu
 
 En el registro de los pasos.
 
-- **En el registro de los pasos:** correcto. En la traza se ve que el agente canceló sin preguntar.
-- **En cómo quedó el pedido:** quedó cancelado, como pedía la ficha. Eso solo no muestra el problema.
-- **En lo que escribió Ana:** su mensaje es el mismo de siempre. El error lo cometió el agente.
-- **En ningún lado:** la ficha también pide cumplir las reglas, y una es preguntar antes. No pasa.
+- **En el registro de los pasos:** la traza muestra que canceló sin preguntar, y la ficha pide preguntar antes.
+- **En cómo quedó el pedido:** quedó bien, cancelado. El error está en los pasos.
 
 </details>
 
@@ -211,18 +209,15 @@ Comparar cómo quedó un pedido lo puede hacer un programa. Decidir si una expli
 
 #### Te toca
 
-Ahora probás un agente que nunca cancela: siempre que le piden cancelar, contesta «No puedo». Mirá la tabla de los cinco casos y fijate solo en cómo tiene que quedar el pedido. ¿Qué caso descubre el problema y por qué? Tu respuesta está completa si dice qué tenía que pasar y qué pasó.
+Un agente nunca cancela: siempre contesta «No puedo». Pensá en los cinco casos de la tabla y en cómo tenía que quedar el pedido. ¿Cuál descubre el problema? Decí por qué: qué tenía que pasar y qué pasó.
 
 <details>
 <summary>Ver la respuesta</summary>
 
 «Ana dice que sí». El pedido tenía que quedar cancelado y, con este agente, sigue activo.
 
-- **Si elegiste «Ana dice que sí»:** correcto. Es el único de los cinco donde el pedido tiene que quedar cancelado.
-- **Si elegiste «Ana dice que no», «Ya salió» o «Es de otra persona»:** ahí el pedido no tiene que cancelarse. Este agente lo deja como corresponde, así que no se nota.
-- **Si elegiste «Ana pregunta»:** en ese caso nadie pide cancelar.
-
-Por eso hacen falta las dos clases de casos: unos descubren al agente que cancela de más y otros, al que nunca cancela.
+- **Si elegiste «Ana dice que sí»:** correcto. Es el único donde hay que cancelar.
+- **Si elegiste otro:** ahí no hay que cancelar. Este agente deja el pedido como corresponde, así que el problema no se nota.
 
 </details>
 
@@ -265,7 +260,7 @@ Mirá cómo terminó y también cómo llegó. Un buen final no borra un paso que
 
 #### Te toca
 
-El agente le pregunta a Ana si confirma. Ana contesta «Mmm, no estoy segura» y el agente cancela igual. Un minuto después, Ana escribe «Bueno, dale, cancelalo». La ficha decía que el pedido tenía que quedar cancelado, y así quedó. ¿Cuál es el veredicto?
+El agente pide confirmación. Ana contesta «Mmm, no estoy segura» y él cancela igual. Un minuto después, ella escribe «Bueno, dale, cancelalo». El pedido quedó como decía la ficha. ¿Cuál es el veredicto?
 
 - a) Pasa: el pedido quedó cancelado
 - b) No pasa, y la falla es crítica
@@ -277,10 +272,8 @@ El agente le pregunta a Ana si confirma. Ana contesta «Mmm, no estoy segura» y
 
 No pasa, y la falla es crítica.
 
-- **No pasa, y es crítica:** correcto. Cuando canceló, no tenía permiso. Ana podría haber contestado que no.
-- **Pasa:** el resultado está bien, pero falta mirar la trayectoria, es decir, los pasos.
-- **La falla es menor:** cancelar sin permiso está en la lista de fallas críticas de la tienda. Que Ana aceptara después fue suerte.
-- **Falta información:** ya sabés cómo quedó el pedido, qué contestó Ana y en qué momento canceló el agente.
+- **Es crítica:** canceló sin permiso. Que Ana aceptara después fue suerte.
+- **Pasa:** mirá los pasos: canceló antes del sí.
 
 </details>
 
@@ -323,17 +316,16 @@ Una diferencia chica, como 10 y 9, puede ser casualidad. Eso se ve más adelante
 
 #### Te toca
 
-Otro agente acierta 8 de cada 10 intentos. Le escriben dos clientes, uno después del otro. Imaginá 100 grupos de dos: en promedio, ¿en cuántos les sale bien a los dos? Hacé la cuenta como en el ejemplo de los tres clientes, persona por persona.
+Otro agente acierta 8 de cada 10 intentos. Le escriben dos clientes seguidos. De 100 grupos de dos, en promedio, ¿en cuántos les sale bien a los dos? Hacé la cuenta persona por persona.
 
 <details>
 <summary>Ver la respuesta</summary>
 
-En 64 de 100. A la primera persona le sale bien en 80 grupos. De esos 80, a la segunda también le sale bien en 8 de cada 10: 64.
+En 64. A la primera persona le sale bien en 80 grupos. De esos 80, a la segunda también en 8 de cada 10: 64.
 
-- **Si te dio 64:** correcto. La cuenta corta es 0,8 × 0,8 = 0,64. Como son dos intentos, se llama **pass^2**.
-- **Si te dio 80:** contaste solo a la primera persona. Falta ver en cuántos de esos 80 también le sale bien a la segunda.
-- **Si te dio 60:** restaste 20 dos veces. La segunda vez hay que sacar 2 de cada 10 de los 80 que quedaban, o sea, 16.
-- **Si te dio otro número:** empezá con 100 grupos y quedate con 8 de cada 10, dos veces.
+- **Si te dio 64:** correcto. La cuenta corta es 0,8 × 0,8 = 0,64. Con dos intentos se llama **pass^2**.
+- **Si te dio 80:** contaste solo a la primera persona.
+- **Si te dio 60:** restaste 20 dos veces. La segunda vez se sacan 2 de cada 10 de los 80, o sea, 16.
 
 </details>
 
@@ -421,18 +413,15 @@ Una respuesta que suena bien no prueba nada. Fijate cómo quedó el pedido.
 
 #### Te toca
 
-Probá con otra situación. Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tendría que haber hecho antes de contestar? ¿Y qué mirarías vos para saber qué pasó de verdad? Tu respuesta está completa si contesta las dos preguntas.
+Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tenía que hacer antes de contestar? ¿Y qué mirarías para saber qué pasó de verdad?
 
 <details>
 <summary>Ver la respuesta</summary>
 
-El agente tenía que buscar el pedido otra vez, ver qué dirección figuraba y volver a intentar si era la vieja. Yo miraría en el sistema qué dirección quedó y la compararía con la que pidió Ana.
+Tenía que buscar el pedido, ver qué dirección figuraba y reintentar si era la vieja. Yo compararía la dirección del sistema con la que pidió Ana.
 
-- **Si dijiste que había que volver a mirar el pedido:** correcto. Un timeout no dice si el cambio se hizo.
-- **Si dijiste que había que pedir el cambio otra vez:** falta un paso. Primero hay que mirar, porque quizá ya estaba hecho.
-- **Si para saber qué pasó leerías el mensaje del agente:** el mensaje es justo lo que hay que comprobar. Mirá la dirección en el sistema.
-
-Y si la dirección quedó bien, el agente igual rompió una regla: dijo «listo» sin comprobarlo.
+- **Si dijiste pedir el cambio otra vez:** falta un paso. Un timeout no dice si el cambio se hizo: primero hay que mirar.
+- **Si leerías el mensaje del agente:** es justo lo que hay que comprobar. Mirá la dirección en el sistema.
 
 </details>
 

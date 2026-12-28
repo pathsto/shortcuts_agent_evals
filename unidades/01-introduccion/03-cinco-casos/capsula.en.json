@@ -1,5 +1,5 @@
 {
-  "original": "c272a8433728",
+  "original": "83f0efa1f91c",
   "titulo": "When the right move is not to cancel",
   "fuentes": {
     "evals": {
@@ -11,9 +11,9 @@
   },
   "preguntas": {
     "no-actuar": {
-      "enunciado": "Now you test an agent that never cancels: whenever someone asks it to cancel, it replies “I can’t.” Look at the table of five cases and focus only on how the order should end up. Which case uncovers the problem, and why? Your answer is complete if it says what should have happened and what did happen.",
+      "enunciado": "An agent never cancels: it always replies “I can’t.” Think of the five cases in the table and how the order should end up. Which one uncovers the problem? Say why: what should have happened and what did.",
       "respuesta_modelo": "“Ana says yes”. The order should have been cancelled and, with this agent, it’s still active.",
-      "explicacion": "- **If you chose “Ana says yes”:** correct. It’s the only one of the five where the order should end up cancelled.\n- **If you chose “Ana says no”, “Already shipped” or “Someone else’s”:** there, the order shouldn’t be cancelled. This agent leaves it as it should be, so you don’t notice.\n- **If you chose “Ana asks”:** nobody asks to cancel in that case.\n\nThat’s why you need both kinds of case: some uncover the agent that cancels too much and others, the one that never cancels."
+      "explicacion": "- **If you chose “Ana says yes”:** correct. It’s the only one where the order should be cancelled.\n- **If you chose another:** there, the order shouldn’t be cancelled. This agent leaves it as it should be, so you don’t notice the problem."
     }
   }
 }

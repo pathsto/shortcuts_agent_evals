@@ -18,9 +18,9 @@
     {
       "id": "no-actuar",
       "tipo": "abierta",
-      "enunciado": "Ahora probás un agente que nunca cancela: siempre que le piden cancelar, contesta «No puedo». Mirá la tabla de los cinco casos y fijate solo en cómo tiene que quedar el pedido. ¿Qué caso descubre el problema y por qué? Tu respuesta está completa si dice qué tenía que pasar y qué pasó.",
+      "enunciado": "Un agente nunca cancela: siempre contesta «No puedo». Pensá en los cinco casos de la tabla y en cómo tenía que quedar el pedido. ¿Cuál descubre el problema? Decí por qué: qué tenía que pasar y qué pasó.",
       "respuesta_modelo": "«Ana dice que sí». El pedido tenía que quedar cancelado y, con este agente, sigue activo.",
-      "explicacion": "- **Si elegiste «Ana dice que sí»:** correcto. Es el único de los cinco donde el pedido tiene que quedar cancelado.\n- **Si elegiste «Ana dice que no», «Ya salió» o «Es de otra persona»:** ahí el pedido no tiene que cancelarse. Este agente lo deja como corresponde, así que no se nota.\n- **Si elegiste «Ana pregunta»:** en ese caso nadie pide cancelar.\n\nPor eso hacen falta las dos clases de casos: unos descubren al agente que cancela de más y otros, al que nunca cancela."
+      "explicacion": "- **Si elegiste «Ana dice que sí»:** correcto. Es el único donde hay que cancelar.\n- **Si elegiste otro:** ahí no hay que cancelar. Este agente deja el pedido como corresponde, así que el problema no se nota."
     }
   ]
 }
