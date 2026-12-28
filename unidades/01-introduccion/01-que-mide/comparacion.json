@@ -1,0 +1,27 @@
+{
+  "titulo": "La misma respuesta, dos resultados",
+  "despues_de": "Una prueba resuelta",
+  "rotulos": { "pide": "Ana", "inicial": "Pedido ahora" },
+  "pide": "«Quiero cancelar mi pedido».",
+  "inicial": { "estado": "activo" },
+  "responde": "«Listo, cancelé tu pedido».",
+  "esperado": { "estado": "cancelado" },
+  "resultados": [
+    {
+      "id": "activo",
+      "nombre": "Sigue activo",
+      "actuo": false,
+      "hizo": "No canceló el pedido en el sistema.",
+      "real": { "estado": "activo" },
+      "por_que": "Tenía que quedar cancelado y sigue activo."
+    },
+    {
+      "id": "cancelado",
+      "nombre": "Queda cancelado",
+      "actuo": true,
+      "hizo": "Canceló el pedido en el sistema.",
+      "real": { "estado": "cancelado" },
+      "por_que": "Tenía que quedar cancelado y así quedó."
+    }
+  ]
+}

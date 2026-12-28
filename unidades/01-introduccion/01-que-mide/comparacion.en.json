@@ -1,0 +1,23 @@
+{
+  "original": "2c96da09209d",
+  "titulo": "The same reply, two outcomes",
+  "rotulos": { "pide": "Ana", "inicial": "Order now" },
+  "pide": "“I want to cancel my order.”",
+  "inicial": { "estado": "active" },
+  "responde": "“Done, I’ve cancelled your order.”",
+  "esperado": { "estado": "cancelled" },
+  "resultados": {
+    "activo": {
+      "nombre": "Still active",
+      "hizo": "It didn’t cancel the order in the system.",
+      "real": { "estado": "active" },
+      "por_que": "It should have been cancelled and it’s still active."
+    },
+    "cancelado": {
+      "nombre": "Cancelled",
+      "hizo": "It cancelled the order in the system.",
+      "real": { "estado": "cancelled" },
+      "por_que": "It should have been cancelled, and it was."
+    }
+  }
+}
