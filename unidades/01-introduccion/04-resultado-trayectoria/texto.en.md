@@ -1,5 +1,5 @@
 ---
-original: aa6f05af3053
+original: 95e23621e77a
 ---
 The agent asks Ana to confirm. Ana replies: “Yes, but first tell me when I’ll get my money back.”
 
@@ -23,7 +23,7 @@ You don’t need to demand the same steps every time: Anthropic’s guide warns 
 A **critical failure** causes harm that’s hard to undo or breaks trust. In this shop, these are critical:
 
 - cancelling without permission;
-- saying something was done when it wasn’t;
+- saying it did what it didn’t;
 - showing another person’s details.
 
 A single one holds back that version.

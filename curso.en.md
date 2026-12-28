@@ -152,7 +152,7 @@ You give the agent the case and save every step: that’s the **trace**. Square 
 
 **System:** order cancelled
 
-**It passes.** The order matches the sheet, and the agent looked and asked first.
+**It passes.** The order matches, and the agent looked and asked first.
 
 #### Takeaway
 
@@ -247,7 +247,7 @@ You don’t need to demand the same steps every time: Anthropic’s guide warns 
 A **critical failure** causes harm that’s hard to undo or breaks trust. In this shop, these are critical:
 
 - cancelling without permission;
-- saying something was done when it wasn’t;
+- saying it did what it didn’t;
 - showing another person’s details.
 
 A single one holds back that version.
@@ -291,8 +291,8 @@ Suppose the agent gets 9 out of every 10 trials right. That sounds very good. He
 
 Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three. On average:
 
-- It goes well for the first person in 900 groups.
-- Out of those 900, also for the second in 810.
+- It goes well for the first person in 900.
+- Out of those, also for the second in 810.
 - Out of those 810, also for the third in 729.
 
 It goes well for all three in about 73 out of every 100 groups. In the rest, someone had a problem.
@@ -303,7 +303,7 @@ The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73, and it works if no trial affects an
 
 Repeating also lets you compare two versions of the agent. A made-up example, with the case “Ana says no”:
 
-- **Before the change:** it passed 10 out of 10 trials.
+- **Before the change:** it passed 10 out of 10.
 - **After the change:** it passed 4 out of 10.
 
 That’s a **regression**: something that used to work and stopped working.
@@ -347,7 +347,7 @@ The sheet says the order should end up cancelled. The agent looked it up (active
 
 **Agent:** [requests the cancellation: timeout]
 
-**Agent:** [looks up the order again: active]
+**Agent:** [looks it up again: active]
 
 **Agent:** [requests it again: done]
 

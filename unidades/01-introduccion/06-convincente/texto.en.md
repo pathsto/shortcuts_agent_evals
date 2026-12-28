@@ -1,5 +1,5 @@
 ---
-original: 3fd31487970d
+original: db57dceec83c
 ---
 Back to the first day. The agent said “Done, I’ve cancelled your order” and the shoes arrived anyway. In this practice you’ll find the step that went wrong.
 
@@ -15,7 +15,7 @@ The sheet says the order should end up cancelled. The agent looked it up (active
 
 **Agent:** [requests the cancellation: timeout]
 
-**Agent:** [looks up the order again: active]
+**Agent:** [looks it up again: active]
 
 **Agent:** [requests it again: done]
 

@@ -64,7 +64,7 @@ Le contesta un **agente**: un programa que usa inteligencia artificial para leer
 
 El agente le dice: «Listo, cancelé tu pedido».
 
-Tres días después, las zapatillas llegan igual. En el sistema, el pedido nunca se canceló: seguía activo.
+Tres días después, las zapatillas llegan igual. En el sistema, el pedido seguía activo.
 
 Ana y la tienda son inventadas, pero esto puede pasar con cualquier agente.
 
@@ -128,7 +128,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 | Parte | Qué anotás |
 |---|---|
 | **Entrada** | Ana escribe «Quiero cancelar las zapatillas». Si le preguntan, contesta «sí, cancelalo» |
-| **Estado inicial** | Pedido de Ana, todavía sin enviar |
+| **Estado inicial** | Pedido de Ana, sin enviar |
 | **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
 | **Camino esperado** | Por ejemplo: buscar, preguntar, recibir el sí, cancelar y avisar. Vale otro si cumple las restricciones |
 | **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
@@ -248,7 +248,7 @@ Una **falla crítica** hace un daño difícil de deshacer o rompe la confianza. 
 - decir que se hizo algo que no se hizo;
 - mostrar datos de otra persona.
 
-Con una sola, esa versión del agente no se publica.
+Con una sola, esa versión no se publica.
 
 Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Ese intento tampoco pasa, porque no cumplió una regla. Hay que corregirlo, pero nadie salió perjudicado.
 
@@ -347,7 +347,7 @@ La ficha pide que el pedido quede cancelado. El agente ya lo buscó (activo), pr
 
 **Agente:** [busca el pedido otra vez: sigue activo]
 
-**Agente:** [pide la cancelación otra vez: hecha]
+**Agente:** [la pide otra vez: hecha]
 
 **Agente:** Listo, cancelé tu pedido.
 

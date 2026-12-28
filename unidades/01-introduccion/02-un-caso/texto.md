@@ -9,7 +9,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 | Parte | Qué anotás |
 |---|---|
 | **Entrada** | Ana escribe «Quiero cancelar las zapatillas». Si le preguntan, contesta «sí, cancelalo» |
-| **Estado inicial** | Pedido de Ana, todavía sin enviar |
+| **Estado inicial** | Pedido de Ana, sin enviar |
 | **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
 | **Camino esperado** | Por ejemplo: buscar, preguntar, recibir el sí, cancelar y avisar. Vale otro si cumple las restricciones |
 | **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
