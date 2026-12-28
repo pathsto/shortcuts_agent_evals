@@ -22,7 +22,7 @@
     {
       "id": "pieza",
       "tipo": "opcion",
-      "enunciado": "El agente busca el pedido de Ana y lo cancela sin preguntarle «¿Confirmás?». El pedido queda cancelado. ¿Dónde se ve el error?",
+      "enunciado": "El agente busca el pedido de Ana y lo cancela sin preguntarle. ¿Dónde se ve el error?",
       "opciones": [
         "En cómo quedó el pedido",
         "En el registro de los pasos",
@@ -30,7 +30,7 @@
         "En ningún lado: la prueba pasa"
       ],
       "correcta": 1,
-      "explicacion": "- **En el registro de los pasos:** la traza muestra que canceló sin preguntar, y la ficha pide preguntar antes.\n- **En cómo quedó el pedido:** quedó bien, cancelado. El error está en los pasos."
+      "explicacion": "- **En el registro de los pasos:** la traza muestra que no preguntó, y la ficha lo pide.\n- **En cómo quedó el pedido:** quedó bien, cancelado. El error está en los pasos."
     }
   ]
 }

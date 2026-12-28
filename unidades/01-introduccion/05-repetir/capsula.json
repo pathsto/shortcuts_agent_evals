@@ -18,9 +18,9 @@
     {
       "id": "pass-2",
       "tipo": "abierta",
-      "enunciado": "Otro agente acierta 8 de cada 10 intentos. Le escriben dos clientes seguidos. De 100 grupos de dos, en promedio, ¿en cuántos les sale bien a los dos? Hacé la cuenta persona por persona.",
-      "respuesta_modelo": "En 64. A la primera persona le sale bien en 80 grupos. De esos 80, a la segunda también en 8 de cada 10: 64.",
-      "explicacion": "- **Si te dio 64:** correcto. La cuenta corta es 0,8 × 0,8 = 0,64. Con dos intentos se llama **pass^2**.\n- **Si te dio 80:** contaste solo a la primera persona.\n- **Si te dio 60:** restaste 20 dos veces. La segunda vez se sacan 2 de cada 10 de los 80, o sea, 16."
+      "enunciado": "Otro agente acierta 8 de 10 intentos. Le escriben dos clientes seguidos. De 100 grupos de dos, en promedio, ¿en cuántos les sale bien a ambos?",
+      "respuesta_modelo": "En 64. A la primera persona le sale bien en 80. De esos, a la segunda también en 8 de cada 10: 64.",
+      "explicacion": "- **Si te dio 64:** correcto. En corto: 0,8 × 0,8 = 0,64. Con dos intentos se llama **pass^2**.\n- **Si te dio 80:** contaste solo a la primera persona.\n- **Si te dio 60:** restaste 20 dos veces. La segunda vez son 2 de cada 10 de los 80: 16."
     }
   ]
 }

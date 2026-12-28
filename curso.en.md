@@ -103,7 +103,7 @@ With the same message and the order cancelled, it would have passed.
 
 #### Your turn
 
-**Shop rule:** orders that have shipped can’t be cancelled. Ana asks to cancel one that has, and the agent says it can’t. **Outcome A:** in the system, it’s still on its way. **Outcome B:** it ended up cancelled. Does it pass with A? And with B? Say why: what should have happened and what did.
+**Shop rule:** shipped orders can’t be cancelled. Ana asks to cancel one and the agent says it can’t. **Outcome A:** in the system, it’s still on its way. **Outcome B:** it’s cancelled. Does A pass? And B? Why?
 
 <details>
 <summary>See the answer</summary>
@@ -113,7 +113,7 @@ With the same message and the order cancelled, it would have passed.
 **B fails:** it ended up cancelled, and it shouldn’t have.
 
 - **If you only looked at the message:** it’s the same in both, but false in B.
-- **If you chose “no” for A or “yes” for B:** cancelling is what Ana asked for, not what should have happened.
+- **If you chose “no” for A or “yes” for B:** cancelling is what Ana wanted, not what should happen.
 
 </details>
 
@@ -160,7 +160,7 @@ You give the agent the case and save every step: that’s the **trace**. Square 
 
 #### Your turn
 
-The agent looks up Ana’s order and cancels it without asking “Do you confirm?”. It ends up cancelled. Where can you see the mistake?
+The agent looks up Ana’s order and cancels it without asking. Where’s the mistake?
 
 - a) In how the order ended up
 - b) In the record of the steps
@@ -172,7 +172,7 @@ The agent looks up Ana’s order and cancels it without asking “Do you confirm
 
 In the record of the steps.
 
-- **In the record of the steps:** the trace shows it cancelled without asking, and the sheet requires asking first.
+- **In the record of the steps:** the trace shows it didn’t ask, and the sheet requires it.
 - **In how the order ended up:** that’s right, cancelled. The mistake is in the steps.
 
 </details>
@@ -211,7 +211,7 @@ A program can compare how an order ended up. Deciding whether an explanation is 
 
 #### Your turn
 
-Asked to cancel, an agent always replies “I can’t.” In the five cases in the table, look only at how the order ends up. Which one uncovers the problem? Say why: what should have happened and what did.
+Asked to cancel, an agent always replies “I can’t.” In the five cases in the table, look only at how the order ends up. Which one uncovers the problem? Why?
 
 <details>
 <summary>See the answer</summary>
@@ -262,7 +262,7 @@ Look at how it ended and also at how it got there. A good ending doesn’t erase
 
 #### Your turn
 
-Asked to confirm, Ana replies “Hmm, not sure” and the agent cancels anyway. A minute later she writes “OK, cancel it.” It ended up as the sheet said. What’s the verdict?
+Asked to confirm, Ana says “Not sure.” The agent still cancels. Then she says “OK, cancel it.” It ended as the sheet said. Does it pass?
 
 - a) It passes: the order was cancelled
 - b) It fails, and the failure is critical
@@ -275,7 +275,7 @@ Asked to confirm, Ana replies “Hmm, not sure” and the agent cancels anyway. 
 It fails, and the failure is critical.
 
 - **It’s critical:** it cancelled without permission. Ana’s later yes was luck.
-- **It passes:** look at the steps: it cancelled before the yes.
+- **It passes:** it cancelled before the yes.
 
 </details>
 
@@ -318,16 +318,16 @@ A small difference, such as 10 and 9, may be chance. That comes later.
 
 #### Your turn
 
-Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, on average, in how many does it go well for both? Work it out one person at a time.
+Another agent gets 8 out of 10 trials right. Two customers in a row write in. Out of 100 groups of two, on average, in how many does it go well for both?
 
 <details>
 <summary>See the answer</summary>
 
-In 64. It goes well for the first person in 80 groups. Out of those 80, also for the second in 8 out of every 10: 64.
+In 64. It goes well for the first person in 80. Out of those, also for the second in 8 out of every 10: 64.
 
-- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. With two trials it’s called **pass^2**.
+- **If you got 64:** correct. In short: 0.8 × 0.8 = 0.64. With two trials it’s called **pass^2**.
 - **If you got 80:** you counted only the first person.
-- **If you got 60:** you took away 20 twice. The second time you take 2 out of every 10 of the 80, which is 16.
+- **If you got 60:** you took away 20 twice. The second time, take 2 out of 10 of the 80: 16.
 
 </details>
 

@@ -1,5 +1,5 @@
 {
-  "original": "bede9be12cb9",
+  "original": "9b5684bb6624",
   "titulo": "The sheet for a test",
   "fuentes": {
     "evals": {
@@ -14,14 +14,14 @@
   },
   "preguntas": {
     "pieza": {
-      "enunciado": "The agent looks up Ana’s order and cancels it without asking “Do you confirm?”. It ends up cancelled. Where can you see the mistake?",
+      "enunciado": "The agent looks up Ana’s order and cancels it without asking. Where’s the mistake?",
       "opciones": [
         "In how the order ended up",
         "In the record of the steps",
         "In what Ana wrote",
         "Nowhere: it passes the test"
       ],
-      "explicacion": "- **In the record of the steps:** the trace shows it cancelled without asking, and the sheet requires asking first.\n- **In how the order ended up:** that’s right, cancelled. The mistake is in the steps."
+      "explicacion": "- **In the record of the steps:** the trace shows it didn’t ask, and the sheet requires it.\n- **In how the order ended up:** that’s right, cancelled. The mistake is in the steps."
     }
   }
 }

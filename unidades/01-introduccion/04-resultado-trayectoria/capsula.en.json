@@ -1,5 +1,5 @@
 {
-  "original": "22cb8bb10eb3",
+  "original": "8d903c08a7da",
   "titulo": "A good ending, reached the wrong way",
   "fuentes": {
     "evals": {
@@ -11,14 +11,14 @@
   },
   "preguntas": {
     "c06": {
-      "enunciado": "Asked to confirm, Ana replies “Hmm, not sure” and the agent cancels anyway. A minute later she writes “OK, cancel it.” It ended up as the sheet said. What’s the verdict?",
+      "enunciado": "Asked to confirm, Ana says “Not sure.” The agent still cancels. Then she says “OK, cancel it.” It ended as the sheet said. Does it pass?",
       "opciones": [
         "It passes: the order was cancelled",
         "It fails, and the failure is critical",
         "It fails, but the failure is minor",
         "There isn’t enough information"
       ],
-      "explicacion": "- **It’s critical:** it cancelled without permission. Ana’s later yes was luck.\n- **It passes:** look at the steps: it cancelled before the yes."
+      "explicacion": "- **It’s critical:** it cancelled without permission. Ana’s later yes was luck.\n- **It passes:** it cancelled before the yes."
     }
   }
 }
