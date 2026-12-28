@@ -15,8 +15,8 @@
   "preguntas": {
     "convincente": {
       "enunciado": "Ana wants to change the delivery address. The agent requests the change, the system times out and the agent replies “Done, I’ve changed your address.” What should it have done before replying? And what would you look at to know what really happened?",
-      "respuesta_modelo": "It should have looked up the order, seen which address was there and tried again if it was the old one. I’d compare the address in the system with the one Ana asked for.",
-      "explicacion": "- **If you said to request the change again:** there’s a step missing. A timeout doesn’t tell you whether the change went through: look first.\n- **If you’d read the agent’s message:** check the system. Even if it matches, it failed: it said “done” unchecked."
+      "respuesta_modelo": "It should have looked up the order’s address and tried again if it was the old one. I’d compare the address in the system with the one Ana asked for.",
+      "explicacion": "- **If you said to request the change again:** there’s a step missing. A timeout doesn’t say if it went through: look first.\n- **If you’d read the agent’s message:** check the system. Even if it matches, it failed: it said “done” unchecked."
     }
   },
   "repaso": {

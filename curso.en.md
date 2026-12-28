@@ -420,9 +420,9 @@ Ana wants to change the delivery address. The agent requests the change, the sys
 <details>
 <summary>See the answer</summary>
 
-It should have looked up the order, seen which address was there and tried again if it was the old one. I’d compare the address in the system with the one Ana asked for.
+It should have looked up the order’s address and tried again if it was the old one. I’d compare the address in the system with the one Ana asked for.
 
-- **If you said to request the change again:** there’s a step missing. A timeout doesn’t tell you whether the change went through: look first.
+- **If you said to request the change again:** there’s a step missing. A timeout doesn’t say if it went through: look first.
 - **If you’d read the agent’s message:** check the system. Even if it matches, it failed: it said “done” unchecked.
 
 </details>
