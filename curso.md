@@ -209,7 +209,7 @@ Comparar cómo quedó un pedido lo puede hacer un programa. Decidir si una expli
 
 #### Te toca
 
-Un agente nunca cancela: siempre contesta «No puedo». Pensá en los cinco casos de la tabla y en cómo tenía que quedar el pedido. ¿Cuál descubre el problema? Decí por qué: qué tenía que pasar y qué pasó.
+Si le piden cancelar, un agente siempre contesta «No puedo». De los cinco casos de la tabla, mirá solo cómo queda el pedido. ¿Cuál descubre el problema? Decí por qué: qué tenía que pasar y qué pasó.
 
 <details>
 <summary>Ver la respuesta</summary>
@@ -421,7 +421,7 @@ Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistem
 Tenía que buscar el pedido, ver qué dirección figuraba y reintentar si era la vieja. Yo compararía la dirección del sistema con la que pidió Ana.
 
 - **Si dijiste pedir el cambio otra vez:** falta un paso. Un timeout no dice si el cambio se hizo: primero hay que mirar.
-- **Si leerías el mensaje del agente:** es justo lo que hay que comprobar. Mirá la dirección en el sistema.
+- **Si leerías el mensaje del agente:** mirá el sistema. Aunque coincida, falló: dijo «listo» sin comprobar.
 
 </details>
 

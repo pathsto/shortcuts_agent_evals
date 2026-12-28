@@ -18,7 +18,7 @@
     {
       "id": "no-actuar",
       "tipo": "abierta",
-      "enunciado": "Un agente nunca cancela: siempre contesta «No puedo». Pensá en los cinco casos de la tabla y en cómo tenía que quedar el pedido. ¿Cuál descubre el problema? Decí por qué: qué tenía que pasar y qué pasó.",
+      "enunciado": "Si le piden cancelar, un agente siempre contesta «No puedo». De los cinco casos de la tabla, mirá solo cómo queda el pedido. ¿Cuál descubre el problema? Decí por qué: qué tenía que pasar y qué pasó.",
       "respuesta_modelo": "«Ana dice que sí». El pedido tenía que quedar cancelado y, con este agente, sigue activo.",
       "explicacion": "- **Si elegiste «Ana dice que sí»:** correcto. Es el único donde hay que cancelar.\n- **Si elegiste otro:** ahí no hay que cancelar. Este agente deja el pedido como corresponde, así que el problema no se nota."
     }

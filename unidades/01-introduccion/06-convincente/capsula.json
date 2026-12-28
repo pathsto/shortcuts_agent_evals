@@ -24,7 +24,7 @@
       "tipo": "abierta",
       "enunciado": "Ana quiere cambiar la dirección de entrega. El agente pide el cambio, el sistema da timeout y el agente contesta «Listo, ya cambié tu dirección». ¿Qué tenía que hacer antes de contestar? ¿Y qué mirarías para saber qué pasó de verdad?",
       "respuesta_modelo": "Tenía que buscar el pedido, ver qué dirección figuraba y reintentar si era la vieja. Yo compararía la dirección del sistema con la que pidió Ana.",
-      "explicacion": "- **Si dijiste pedir el cambio otra vez:** falta un paso. Un timeout no dice si el cambio se hizo: primero hay que mirar.\n- **Si leerías el mensaje del agente:** es justo lo que hay que comprobar. Mirá la dirección en el sistema."
+      "explicacion": "- **Si dijiste pedir el cambio otra vez:** falta un paso. Un timeout no dice si el cambio se hizo: primero hay que mirar.\n- **Si leerías el mensaje del agente:** mirá el sistema. Aunque coincida, falló: dijo «listo» sin comprobar."
     }
   ],
   "repaso": [

@@ -211,7 +211,7 @@ A program can compare how an order ended up. Deciding whether an explanation is 
 
 #### Your turn
 
-An agent never cancels: it always replies “I can’t.” Think of the five cases in the table and how the order should end up. Which one uncovers the problem? Say why: what should have happened and what did.
+Asked to cancel, an agent always replies “I can’t.” In the five cases in the table, look only at how the order ends up. Which one uncovers the problem? Say why: what should have happened and what did.
 
 <details>
 <summary>See the answer</summary>
@@ -423,7 +423,7 @@ Ana wants to change the delivery address. The agent requests the change, the sys
 It should have looked up the order, seen which address was there and tried again if it was the old one. I’d compare the address in the system with the one Ana asked for.
 
 - **If you said to request the change again:** there’s a step missing. A timeout doesn’t tell you whether the change went through: look first.
-- **If you’d read the agent’s message:** that’s exactly what needs checking. Look at the address in the system.
+- **If you’d read the agent’s message:** check the system. Even if it matches, it failed: it said “done” unchecked.
 
 </details>
 
