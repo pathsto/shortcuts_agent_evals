@@ -11,8 +11,8 @@ Suppose the agent gets 9 out of every 10 trials right. That sounds very good. He
 
 Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three. On average:
 
-- It goes well for the first person in 900 groups.
-- Out of those 900, also for the second in 810.
+- It goes well for the first person in 900.
+- Out of those, also for the second in 810.
 - Out of those 810, also for the third in 729.
 
 It goes well for all three in about 73 out of every 100 groups. In the rest, someone had a problem.
@@ -23,7 +23,7 @@ The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73, and it works if no trial affects an
 
 Repeating also lets you compare two versions of the agent. A made-up example, with the case “Ana says no”:
 
-- **Before the change:** it passed 10 out of 10 trials.
+- **Before the change:** it passed 10 out of 10.
 - **After the change:** it passed 4 out of 10.
 
 That’s a **regression**: something that used to work and stopped working.

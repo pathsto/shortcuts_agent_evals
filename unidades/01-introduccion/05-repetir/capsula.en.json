@@ -1,5 +1,5 @@
 {
-  "original": "8596f7d82b98",
+  "original": "f04809908eb1",
   "titulo": "Three customers in a row",
   "fuentes": {
     "evals": {
@@ -11,9 +11,9 @@
   },
   "preguntas": {
     "pass-2": {
-      "enunciado": "Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, on average, in how many does it go well for both? Work it out one person at a time.",
-      "respuesta_modelo": "In 64. It goes well for the first person in 80 groups. Out of those 80, also for the second in 8 out of every 10: 64.",
-      "explicacion": "- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. With two trials it’s called **pass^2**.\n- **If you got 80:** you counted only the first person.\n- **If you got 60:** you took away 20 twice. The second time you take 2 out of every 10 of the 80, which is 16."
+      "enunciado": "Another agent gets 8 out of 10 trials right. Two customers in a row write in. Out of 100 groups of two, on average, in how many does it go well for both?",
+      "respuesta_modelo": "In 64. It goes well for the first person in 80. Out of those, also for the second in 8 out of every 10: 64.",
+      "explicacion": "- **If you got 64:** correct. In short: 0.8 × 0.8 = 0.64. With two trials it’s called **pass^2**.\n- **If you got 80:** you counted only the first person.\n- **If you got 60:** you took away 20 twice. The second time, take 2 out of 10 of the 80: 16."
     }
   }
 }

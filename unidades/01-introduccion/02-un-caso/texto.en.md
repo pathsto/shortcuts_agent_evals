@@ -1,5 +1,5 @@
 ---
-original: 11b8e65aaca2
+original: e8b11b04ed04
 ---
 In the last lesson you saw how to prepare a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
 
@@ -34,7 +34,7 @@ You give the agent the case and save every step: that’s the **trace**. Square 
 
 **System:** order cancelled
 
-**It passes.** The order matches the sheet, and the agent looked and asked first.
+**It passes.** The order matches, and the agent looked and asked first.
 
 ## Takeaway {llevarte}
 

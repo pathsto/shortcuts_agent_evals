@@ -18,8 +18,8 @@
     {
       "id": "estado",
       "tipo": "abierta",
-      "enunciado": "**Regla de la tienda:** lo que ya salió no se cancela. Ana pide cancelar un pedido que ya salió y el agente dice que no puede. **Resultado A:** en el sistema, sigue en camino. **Resultado B:** quedó cancelado. ¿Pasa la prueba con A? ¿Y con B? Escribí por qué: qué tenía que pasar y qué pasó.",
-      "respuesta_modelo": "**A pasa:** tenía que seguir en camino, y sigue.\n\n**B no pasa:** tenía que seguir en camino y quedó cancelado.",
+      "enunciado": "**Regla de la tienda:** lo que ya salió no se cancela. Ana pide cancelar un pedido que ya salió y el agente dice que no puede. **Resultado A:** en el sistema, sigue en camino. **Resultado B:** quedó cancelado. ¿Pasa la prueba con A? ¿Y con B? ¿Por qué?",
+      "respuesta_modelo": "**A pasa:** tenía que seguir en camino, y sigue.\n\n**B no pasa:** tenía que seguir así y quedó cancelado.",
       "explicacion": "- **Si miraste solo el mensaje:** es igual en los dos, pero en B es falso.\n- **Si pusiste «no» en A o «sí» en B:** cancelar es lo que pedía Ana, no lo que tenía que pasar."
     }
   ]

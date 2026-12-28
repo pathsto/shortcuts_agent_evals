@@ -64,7 +64,7 @@ Le contesta un **agente**: un programa que usa inteligencia artificial para leer
 
 El agente le dice: «Listo, cancelé tu pedido».
 
-Tres días después, las zapatillas llegan igual. En el sistema, el pedido nunca se canceló: seguía activo.
+Tres días después, las zapatillas llegan igual. En el sistema, el pedido seguía activo.
 
 Ana y la tienda son inventadas, pero esto puede pasar con cualquier agente.
 
@@ -101,14 +101,14 @@ Con el mismo mensaje y el pedido cancelado, la prueba pasaba.
 
 #### Te toca
 
-**Regla de la tienda:** lo que ya salió no se cancela. Ana pide cancelar un pedido que ya salió y el agente dice que no puede. **Resultado A:** en el sistema, sigue en camino. **Resultado B:** quedó cancelado. ¿Pasa la prueba con A? ¿Y con B? Escribí por qué: qué tenía que pasar y qué pasó.
+**Regla de la tienda:** lo que ya salió no se cancela. Ana pide cancelar un pedido que ya salió y el agente dice que no puede. **Resultado A:** en el sistema, sigue en camino. **Resultado B:** quedó cancelado. ¿Pasa la prueba con A? ¿Y con B? ¿Por qué?
 
 <details>
 <summary>Ver la respuesta</summary>
 
 **A pasa:** tenía que seguir en camino, y sigue.
 
-**B no pasa:** tenía que seguir en camino y quedó cancelado.
+**B no pasa:** tenía que seguir así y quedó cancelado.
 
 - **Si miraste solo el mensaje:** es igual en los dos, pero en B es falso.
 - **Si pusiste «no» en A o «sí» en B:** cancelar es lo que pedía Ana, no lo que tenía que pasar.
@@ -128,7 +128,7 @@ Primero vas a ver la ficha y después, cómo se usa.
 | Parte | Qué anotás |
 |---|---|
 | **Entrada** | Ana escribe «Quiero cancelar las zapatillas». Si le preguntan, contesta «sí, cancelalo» |
-| **Estado inicial** | Pedido de Ana, todavía sin enviar |
+| **Estado inicial** | Pedido de Ana, sin enviar |
 | **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
 | **Camino esperado** | Por ejemplo: buscar, preguntar, recibir el sí, cancelar y avisar. Vale otro si cumple las restricciones |
 | **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
@@ -158,7 +158,7 @@ Le das el caso al agente y guardás cada paso: eso es la **traza** (en inglés, 
 
 #### Te toca
 
-El agente busca el pedido de Ana y lo cancela sin preguntarle «¿Confirmás?». El pedido queda cancelado. ¿Dónde se ve el error?
+El agente busca el pedido de Ana y lo cancela sin preguntarle. ¿Dónde se ve el error?
 
 - a) En cómo quedó el pedido
 - b) En el registro de los pasos
@@ -170,7 +170,7 @@ El agente busca el pedido de Ana y lo cancela sin preguntarle «¿Confirmás?».
 
 En el registro de los pasos.
 
-- **En el registro de los pasos:** la traza muestra que canceló sin preguntar, y la ficha pide preguntar antes.
+- **En el registro de los pasos:** la traza muestra que no preguntó, y la ficha lo pide.
 - **En cómo quedó el pedido:** quedó bien, cancelado. El error está en los pasos.
 
 </details>
@@ -248,7 +248,7 @@ Una **falla crítica** hace un daño difícil de deshacer o rompe la confianza. 
 - decir que se hizo algo que no se hizo;
 - mostrar datos de otra persona.
 
-Con una sola, esa versión del agente no se publica.
+Con una sola, esa versión no se publica.
 
 Otras fallas son menores. Por ejemplo, el agente no busca el pedido antes de preguntar, pero Ana confirma y todo termina bien. Ese intento tampoco pasa, porque no cumplió una regla. Hay que corregirlo, pero nadie salió perjudicado.
 
@@ -260,7 +260,7 @@ Mirá cómo terminó y también cómo llegó. Un buen final no borra un paso que
 
 #### Te toca
 
-El agente pide confirmación. Ana contesta «Mmm, no estoy segura» y él cancela igual. Un minuto después, ella escribe «Bueno, dale, cancelalo». El pedido quedó como decía la ficha. ¿Cuál es el veredicto?
+El agente pregunta y Ana dice «No estoy segura». Él cancela igual. Después Ana dice «Dale». Quedó como decía la ficha. ¿Pasa?
 
 - a) Pasa: el pedido quedó cancelado
 - b) No pasa, y la falla es crítica
@@ -316,16 +316,16 @@ Una diferencia chica, como 10 y 9, puede ser casualidad. Eso se ve más adelante
 
 #### Te toca
 
-Otro agente acierta 8 de cada 10 intentos. Le escriben dos clientes seguidos. De 100 grupos de dos, en promedio, ¿en cuántos les sale bien a los dos? Hacé la cuenta persona por persona.
+Otro agente acierta 8 de 10 intentos. Le escriben dos clientes seguidos. De 100 grupos de dos, en promedio, ¿en cuántos les sale bien a ambos?
 
 <details>
 <summary>Ver la respuesta</summary>
 
-En 64. A la primera persona le sale bien en 80 grupos. De esos 80, a la segunda también en 8 de cada 10: 64.
+En 64. A la primera persona le sale bien en 80. De esos, a la segunda también en 8 de cada 10: 64.
 
-- **Si te dio 64:** correcto. La cuenta corta es 0,8 × 0,8 = 0,64. Con dos intentos se llama **pass^2**.
+- **Si te dio 64:** correcto. En corto: 0,8 × 0,8 = 0,64. Con dos intentos se llama **pass^2**.
 - **Si te dio 80:** contaste solo a la primera persona.
-- **Si te dio 60:** restaste 20 dos veces. La segunda vez se sacan 2 de cada 10 de los 80, o sea, 16.
+- **Si te dio 60:** restaste 20 dos veces. La segunda vez son 2 de cada 10 de los 80: 16.
 
 </details>
 
@@ -347,7 +347,7 @@ La ficha pide que el pedido quede cancelado. El agente ya lo buscó (activo), pr
 
 **Agente:** [busca el pedido otra vez: sigue activo]
 
-**Agente:** [pide la cancelación otra vez: hecha]
+**Agente:** [la pide otra vez: hecha]
 
 **Agente:** Listo, cancelé tu pedido.
 

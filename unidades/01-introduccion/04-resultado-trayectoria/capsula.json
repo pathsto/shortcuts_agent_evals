@@ -18,7 +18,7 @@
     {
       "id": "c06",
       "tipo": "opcion",
-      "enunciado": "El agente pide confirmación. Ana contesta «Mmm, no estoy segura» y él cancela igual. Un minuto después, ella escribe «Bueno, dale, cancelalo». El pedido quedó como decía la ficha. ¿Cuál es el veredicto?",
+      "enunciado": "El agente pregunta y Ana dice «No estoy segura». Él cancela igual. Después Ana dice «Dale». Quedó como decía la ficha. ¿Pasa?",
       "opciones": [
         "Pasa: el pedido quedó cancelado",
         "No pasa, y la falla es crítica",

@@ -1,5 +1,5 @@
 {
-  "original": "185d7647fc89",
+  "original": "49016594dbc2",
   "titulo": "Ana’s order: what an eval is",
   "fuentes": {
     "evals": {
@@ -11,9 +11,9 @@
   },
   "preguntas": {
     "estado": {
-      "enunciado": "**Shop rule:** orders that have shipped can’t be cancelled. Ana asks to cancel one that has, and the agent says it can’t. **Outcome A:** in the system, it’s still on its way. **Outcome B:** it ended up cancelled. Does it pass with A? And with B? Say why: what should have happened and what did.",
+      "enunciado": "**Shop rule:** shipped orders can’t be cancelled. Ana asks to cancel one and the agent says it can’t. **Outcome A:** in the system, it’s still on its way. **Outcome B:** it’s cancelled. Does A pass? And B? Why?",
       "respuesta_modelo": "**A passes:** it should have stayed on its way, and it did.\n\n**B fails:** it ended up cancelled, and it shouldn’t have.",
-      "explicacion": "- **If you only looked at the message:** it’s the same in both, but false in B.\n- **If you chose “no” for A or “yes” for B:** cancelling is what Ana asked for, not what should have happened."
+      "explicacion": "- **If you only looked at the message:** it’s the same in both, but false in B.\n- **If you chose “no” for A or “yes” for B:** cancelling is what Ana wanted, not what should happen."
     }
   }
 }

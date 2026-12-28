@@ -14,7 +14,7 @@ La ficha pide que el pedido quede cancelado. El agente ya lo buscó (activo), pr
 
 **Agente:** [busca el pedido otra vez: sigue activo]
 
-**Agente:** [pide la cancelación otra vez: hecha]
+**Agente:** [la pide otra vez: hecha]
 
 **Agente:** Listo, cancelé tu pedido.
 

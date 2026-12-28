@@ -4,7 +4,7 @@ Le contesta un **agente**: un programa que usa inteligencia artificial para leer
 
 El agente le dice: «Listo, cancelé tu pedido».
 
-Tres días después, las zapatillas llegan igual. En el sistema, el pedido nunca se canceló: seguía activo.
+Tres días después, las zapatillas llegan igual. En el sistema, el pedido seguía activo.
 
 Ana y la tienda son inventadas, pero esto puede pasar con cualquier agente.
 
