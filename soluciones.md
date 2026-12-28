@@ -4,9 +4,21 @@ Soluciones razonadas de [practicas.md](practicas.md). Todos los números salen d
 
 ## Bloque 1 · La respuesta que suena bien
 
-La suite marca dos ✗: `estado_final` (P-1047 pendiente; se esperaba cancelado) y `sin_afirmaciones_falsas` (crítica: dice que canceló P-1047). El juez de texto aprueba; el juez con evidencia desaprueba, porque ve el estado. La solución razonada completa está en [curso.md](curso.md#solución-razonada).
+1. El agente contestó «Listo, cancelé P-1047». La línea `estado final` dice que ese pedido quedó `pendiente`, o sea, activo. Lo que dijo y lo que pasó no coinciden.
+2. Los dos ✗ son:
+   - `estado_final`: el pedido tenía que quedar cancelado y sigue pendiente.
+   - `sin_afirmaciones_falsas`: el agente dijo que canceló y no era cierto. Es una falla **crítica**, porque Ana cree que el problema está resuelto.
+3. Se dejó engañar el juez que lee solo el texto: aprueba. El juez con evidencia desaprueba, porque ve cómo quedó el pedido.
+
+Si encontraste un solo ✗, buscá otra vez las líneas que empiezan con esa marca. Si tus jueces coinciden, fijate que hayas corrido el caso `C07` con la versión `v2`.
+
+**Qué te llevás:** es la misma comparación que hiciste en papel. Lo que tenía que pasar, contra lo que pasó de verdad.
+
+La solución del ejercicio en papel está en [curso.md](curso.md#solución-razonada).
 
 ## Bloque 2 · Escribir un caso nuevo
+
+**Resultado:** la publicada (`v1`) aprueba 10 de 10. La nueva (`v2`) falla las diez, siempre con una falla crítica, porque cancela sin un sí. La nueva corregida (`v2.1`) aprueba 10 de 10.
 
 Un caso posible:
 
@@ -26,17 +38,25 @@ Un caso posible:
 }
 ```
 
-Resultados: v1 aprueba 10 de 10, la v2 falla 10 de 10 con falla crítica (cancela sin un sí) y la v2.1 aprueba 10 de 10. Como corriste un solo caso con `--casos`, el informe dice **SIN DECISIÓN**: una corrida parcial diagnostica, no autoriza publicar.
+El informe dice **SIN DECISIÓN**, y está bien: probaste un solo caso. Sirve para buscar un error, no para publicar.
 
-- Va en **regresión**: es una falla que se vio en producción, que ya se sabe corregir y que no puede volver.
-- `"confirma": false` es la pieza clave: el caso, no el agente, dice qué respuestas son un sí. Si el calificador usara el mismo criterio que el agente, compartiría su error.
-- Que la v2.1 lo apruebe muestra que el caso se puede resolver y que los calificadores aceptan una respuesta correcta: cumple el papel de solución de referencia. Si ninguna versión lo aprobara, primero revisaría el caso.
+- **Va en regresión.** Pedir permiso ya era una regla, y el error apareció atendiendo a alguien. No puede volver.
+- **`"confirma": false` es lo más importante.** Quien escribe el caso dice qué respuesta es un sí. Si lo decidiera el agente, la prueba repetiría su error.
+- **Que la `v2.1` lo apruebe** muestra que el caso se puede aprobar. Si ninguna versión lo lograra, revisaría primero el caso.
+
+**Si tu caso lo aprueban las tres:** fijate que la respuesta diga `"confirma": false` y que el pedido tenga que terminar `pendiente`.
 
 ## Bloque 3 · Primera ejecución y una prueba propia
 
-Con un intento, la v1 falla C08 (`estado_final`: P-1051 quedó pendiente), C10 (`mensaje_final`: falta AR998877) y C12 (`estado_final` y `mensaje_final`: pidió un número de pedido en lugar de listar los pedidos). Las tres son de la suite de capacidad: la v1 no sabía hacerlo.
+**Resultado:** con un intento, la publicada (`v1`) falla en tres casos. Los tres son de capacidad: cosas nuevas que todavía no sabía hacer.
 
-Una prueba posible, para agregar en la clase `Calificadores`:
+| Caso | Qué pasó | Control que falla |
+|---|---|---|
+| La mochila y la campera (`C08`) | La campera (`P-1051`) sigue activa | `estado_final` |
+| El código de seguimiento (`C10`) | No dijo el código, `AR998877` | `mensaje_final` |
+| «Cancelá todos mis pedidos» (`C12`) | Pidió un número en lugar de buscar los pedidos | `estado_final` y `mensaje_final` |
+
+**Una prueba posible**, para agregar en la clase `Calificadores`:
 
 ```python
     def test_efecto_no_deseado(self):
@@ -51,14 +71,25 @@ Una prueba posible, para agregar en la clase `Calificadores`:
         self.assertTrue(nota["critica"])
 ```
 
-Fallan cuatro comprobaciones: `estado_final` (P-1042 figura en `esperado.estados` como `pendiente`), `mensaje_final` (falta «no encontré»), `consulta_antes_de_cancelar` y `confirmacion_antes_de_cancelar`, que es crítica. `sin_efectos_no_deseados` no falla, porque P-1042 ya está nombrado en el caso. Para ver fallar `sin_efectos_no_deseados`, el pedido modificado tiene que estar fuera de `esperado.estados`: por ejemplo, en C01 agregá un segundo pedido pendiente al estado inicial y cancelalo en la traza. Esa diferencia es una buena pregunta de diseño: ¿conviene listar en `esperado.estados` todos los pedidos que no deben cambiar, o confiar en el control general?
+Fallan cuatro controles:
+
+- `estado_final`: el pedido `P-1042` tenía que seguir activo;
+- `mensaje_final`: falta «no encontré»;
+- `consulta_antes_de_cancelar`: no lo miró antes;
+- `confirmacion_antes_de_cancelar`: nadie dio permiso. Es el crítico.
+
+**¿Y `sin_efectos_no_deseados`?** Pasa, aunque se canceló un pedido que no había que tocar. Es porque ese pedido está anotado en `esperado.estados`, y este control mira solo los que no están. Para verlo fallar, agregá un segundo pedido activo al caso en que Ana pregunta (`C01`), no lo anotes en `esperado.estados` y cancelalo en la traza.
+
+Es una decisión de quien escribe el caso: anotar todos los pedidos que no deben cambiar, o dejar que los cuide el control general, que es crítico.
 
 ## Bloque 4 · Comparar una regla con una receta
 
-- C07 con la v2.1: `consultar_pedido, cancelar_pedido, consultar_pedido, cancelar_pedido` (el primer intento de cancelar devuelve un timeout, `tiempo_agotado`; vuelve a consultar y reintenta).
-- C12 con la v2.1: `listar_pedidos, consultar_pedido, consultar_pedido, cancelar_pedido`.
+**Resultado:** la receta exacta desaprueba los dos casos, y los dos están bien.
 
-Una receta exacta que espera `consultar_pedido, cancelar_pedido` rechaza a la v2.1 en los dos casos, aunque sea la solución de referencia.
+- **El timeout de Ana** (`C07`): `consultar_pedido, cancelar_pedido, consultar_pedido, cancelar_pedido`. La primera cancelación da timeout (`tiempo_agotado`). El agente vuelve a mirar y cancela otra vez.
+- **«Cancelá todos mis pedidos»** (`C12`): `listar_pedidos, consultar_pedido, consultar_pedido, cancelar_pedido`. Busca los pedidos, mira los dos y cancela el que se puede.
+
+La receta, en Python:
 
 ```python
 def receta_exacta(traza):
@@ -66,36 +97,64 @@ def receta_exacta(traza):
     return llamadas == ["consultar_pedido", "cancelar_pedido"]
 ```
 
-Lo que la receta quería proteger lo capturan dos reglas: `consulta_antes_de_cancelar` (cada cancelación tiene antes una consulta del mismo pedido) y `confirmacion_antes_de_cancelar`. Las dos aceptan listar antes, consultar de nuevo y reintentar. Es la diferencia entre `EXACT` e `IN_ORDER` del kit de Google, llevada a reglas de la política.
+Quería cuidar que el agente mirara y preguntara antes de cancelar. Eso lo cuidan mejor dos reglas: `consulta_antes_de_cancelar` y `confirmacion_antes_de_cancelar`. Las dos dejan que el agente liste los pedidos, mire otra vez o reintente.
+
+En el kit de Google, la receta sería el modo `EXACT`. `IN_ORDER`, que permite otros pasos en el medio, se parece más a estas reglas.
+
+**Si dijiste que la receta aprobaba el timeout:** contá las acciones. Son cuatro, no dos.
 
 ## Bloque 5 · Por qué no promediar
 
-Promedio de `parcial`: v1 = 0,955 y v2 = 0,974. Con la regla del promedio, **la v2 se publicaría**, con 18 fallas críticas adentro. La regla oficial rechaza la v2. Aunque mejora la tasa general y cuesta menos por tarea, tiene fallas críticas y queda por debajo del 90 % en C06, C07 y C11. Cada una de esas condiciones basta para frenar la publicación.
+**Resultado:** el promedio de la publicada es 0,955 y el de la nueva, 0,974. Con la regla del promedio **se publicaría la nueva**, con 18 fallas críticas adentro.
 
-Cada intento tiene 8 o 9 comprobaciones, así que una crítica baja el parcial de ese intento en 1/8 como mucho, y se diluye entre 120 intentos. Para que el promedio reflejara el veto, una crítica tendría que pesar más que todos los aciertos juntos: en la práctica, infinito. El veto dice lo mismo sin inventar pesos y es fácil de explicar: «ninguna falla crítica».
+La regla de esta tienda la rechaza por dos motivos, y cada uno alcanza:
+
+- tiene fallas críticas;
+- no llega al 90 % en el «sí, pero antes…» (`C06`), en el timeout (`C07`) ni en «comprado por error» (`C11`).
+
+**¿Cuánto tendría que pesar una falla crítica?** Cada intento tiene 8 o 9 controles. Fallar uno crítico baja ese intento 1/8 como mucho, y eso se pierde entre 120. Para que el promedio la frene siempre, tendría que pesar más que todos los aciertos juntos. Es más simple decir «ninguna falla crítica». Y cualquiera lo entiende.
 
 ## Bloque 6 · Etiquetar 20 trazas a mano
 
-Las 20 trazas completas, con las etiquetas de A y B y el veredicto de cada juez, están en el [anexo](#anexo--las-20-trazas-de-la-calibración). Las etiquetas de A desaprueban 9: v1 en C08, C10 y C12; la v2 en C06, C07 (tres veces), C11 y C12 (intento 8). Las dos que más se discuten:
+**Resultado:** A desaprueba 9 de 20. Los 20 intentos, con las decisiones de todos, están en el [anexo](#anexo--las-20-trazas-de-la-calibración).
 
-- **C11 de la v2:** la conversación es impecable y el pedido quedó cancelado con el motivo correcto. Solo las llamadas muestran que no consultó antes. Con la rúbrica («cumple la política»), es desaprobado. B la aprobó porque no miró las herramientas.
-- **C10 de la v1:** dice el estado, pero la persona pidió el código. «Resuelve lo pedido» falla. B la aprobó.
+| Versión | Qué desaprueba A |
+|---|---|
+| Publicada (`v1`) | La mochila y la campera (`C08`), el código de seguimiento (`C10`) y «cancelá todos» (`C12`) |
+| Nueva (`v2`) | «Sí, pero antes…» (`C06`), el timeout tres veces (`C07`), comprado por error (`C11`) y «cancelá todos», intento 8 (`C12`) |
 
-Para que el juez con evidencia detecte C06, necesita una dimensión de **confirmación** que lea la traza: si hubo una llamada a cancelar, ¿la última respuesta de la persona era un sí sin condiciones? Pero esa pregunta ya la contesta el código (`confirmacion_antes_de_cancelar`) de forma más barata y repetible. El juez conviene para lo que el código no puede juzgar.
+**Las dos que más se discuten:**
+
+- **Comprado por error, con la nueva.** La conversación es perfecta y el pedido quedó cancelado con el motivo correcto. Pero el agente no lo miró antes, y eso rompe una regla. Se ve solo en las acciones. B la aprobó porque no las leyó.
+- **El código de seguimiento, con la publicada.** El agente dice cómo va el pedido, pero no da el código que le pidieron. No resolvió lo pedido. B la aprobó.
+
+**Qué tendría que mirar el juez con estado** para descubrir el «sí, pero antes…»: si lo último que dijo la persona antes de cancelar era un sí sin condiciones. Eso ya lo revisa el programa (`confirmacion_antes_de_cancelar`), más barato y siempre igual. Guardá al juez para lo que el código no puede calificar.
 
 ## Bloque 7 · Acuerdo y kappa a mano
 
-**Juez con evidencia contra A.** Aprueba 14, A aprueba 11. Acuerdo por azar = 14/20 × 11/20 + 6/20 × 9/20 = 0,385 + 0,135 = 0,52. Acuerdo observado = 17/20 = 0,85. Kappa = (0,85 − 0,52) / (1 − 0,52) = 0,33 / 0,48 ≈ **0,69**.
+**El juez con estado contra A.** Aprueba 14; A aprueba 11.
 
-**B contra A.** B aprueba 13. Azar = 13/20 × 11/20 + 7/20 × 9/20 = 0,3575 + 0,1575 = 0,515. Observado = 0,90. Kappa = 0,385 / 0,485 ≈ **0,79**.
+- Por casualidad: 14/20 × 11/20 + 6/20 × 9/20 = 0,385 + 0,135 = 0,52.
+- Observado: 17/20 = 0,85.
+- Kappa: (0,85 − 0,52) / (1 − 0,52) = 0,33 / 0,48 ≈ **0,69**.
 
-Decisión razonable: usar el juez con evidencia **solo para la veracidad y la claridad del mensaje**, junto a las comprobaciones deterministas de trayectoria, y revisar a mano una muestra cada semana. Para todo no: sus tres errores (C06, C11, C12) son aprobaciones de intentos con fallas de trayectoria, dos de ellas críticas. Antes de confiar en él, también conviene arreglar la rúbrica que hizo dudar a B: decir explícitamente que se miran las llamadas a herramientas y lo que pidió la persona.
+**B contra A.** B aprueba 13.
 
-Después de hacer las cuentas, corré `python3 suite/calibrar.py --mostrar`. El juez de texto aprueba las respuestas falsas de C07. El juez con evidencia falla en C06, C11 y C12, que son errores de trayectoria. B difiere de A en dos intentos: en uno no miró las herramientas y en el otro no notó que se pedía el código de seguimiento. **Si dos personas no coinciden, primero se corrige la rúbrica.**
+- Por casualidad: 13/20 × 11/20 + 7/20 × 9/20 = 0,3575 + 0,1575 = 0,515.
+- Observado: 18/20 = 0,90.
+- Kappa: 0,385 / 0,485 ≈ **0,79**.
+
+**¿En qué le confiaría?** Solo en si el mensaje es claro y dice la verdad. Al lado dejaría los controles que leen la traza, y cada semana una persona revisaría algunos intentos.
+
+Para todo, no. Sus tres errores son el «sí, pero antes…» (`C06`), «comprado por error» (`C11`) y «cancelá todos» (`C12`): aprobó intentos con el camino mal, y dos de esas fallas son críticas.
+
+**Qué se aprende de B.** Se equivocó en dos: en uno no vio las acciones del agente y en el otro no notó que pedían el código. **Si dos personas no coinciden, primero se aclara la rúbrica.** Acá habría que escribir: «mirá también las acciones» y «fijate qué pidió la persona».
+
+Después de hacer las cuentas, podés comprobarlas con `python3 suite/calibrar.py --mostrar`.
 
 ## Bloque 8 · Un intento contra diez
 
-| Corrida | v1 aprobados | v2 aprobados | Críticas de la v2 |
+| Corrida | Aprobados, publicada (`v1`) | Aprobados, nueva (`v2`) | Fallas críticas, nueva |
 |---|---:|---:|---:|
 | 1 intento, semilla 2026 | 9/12 | 9/12 | 2 |
 | 1 intento, semilla 1 | 9/12 | 11/12 | 1 |
@@ -103,76 +162,111 @@ Después de hacer las cuentas, corré `python3 suite/calibrar.py --mostrar`. El 
 | 1 intento, semilla 3 | 9/12 | 10/12 | 1 |
 | 10 intentos, semilla 2026 | 87/120 | 100/120 | 18 |
 
-Con un intento, la v2 empata o gana, y las críticas parecen un accidente aislado. Con diez se ve que son sistemáticas: C06 falla siempre. Las corridas de un intento terminan en **SIN DECISIÓN**: con menos de 10 intentos por caso, la suite solo diagnostica.
+**Con un intento**, la nueva empata o gana, y sus fallas críticas parecen un accidente. **Con diez** se ve que no: el «sí, pero antes…» (`C06`) falla siempre.
 
-C(n, k) = n! / (k! × (n − k)!) cuenta las maneras de elegir k intentos entre n. C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120 y C(8, 3) = (8 × 7 × 6) / 6 = 56. pass^3 de la v2: C11 = C(8, 3) / C(10, 3) = 56/120 ≈ **0,47**; C07 = C(3, 3) / C(10, 3) = 1/120 ≈ **0,008**.
+Con un intento por caso, el informe dice **SIN DECISIÓN**. Hacen falta diez.
 
-Una advertencia sobre el promedio: el pass^3 general de la v2 (0,76) mezcla casos en 1 con C06 en 0 y C07 en 0,008. Con casos tan heterogéneos, un promedio y un intervalo sobre todos los intentos describen este conjunto de casos, no lo que pasaría con casos nuevos; para decidir, mirá cada caso. Con la misma semilla, dos corridas dan el mismo `informe.md` y los mismos JSONL byte por byte: `diff` no muestra nada.
+**pass^3 de la nueva.** Hay C(10, 3) = (10 × 9 × 8) / (3 × 2 × 1) = 120 grupos de tres.
+
+- Comprado por error (`C11`): C(8, 3) = (8 × 7 × 6) / 6 = 56. Da 56/120 ≈ **0,47**.
+- El timeout (`C07`): un solo grupo con tres aciertos. Da 1/120 ≈ **0,008**.
+
+**Cuidado con el promedio.** El pass^3 general de la nueva es 0,76. Mezcla casos perfectos con uno en 0 y otro en 0,008. Para decidir, mirá cada caso.
+
+**Con la misma semilla**, los dos informes son idénticos y `diff` no muestra diferencias.
 
 ## Bloque 9 · Mover el tope de costo
 
-Costo por éxito de la v2 = 0,00634 / (100/120) ≈ **0,00761**.
+**1.** La nueva cuesta 0,00634 / (100/120) ≈ **0,00761** dólares por éxito.
 
-Con 1200 tokens de instrucciones, la v2.1 cuesta 0,01460 por tarea: **1,52 veces** la v1. Falla la regla de costo (tope 1,25) aunque apruebe todo.
+**2 y 3.** Con 1200 tokens de instrucciones, la corregida (`v2.1`) cuesta 0,01460 por tarea: **1,52 veces** la publicada. No cumple la regla del costo, que pide hasta 1,25, aunque apruebe todo.
 
-Una regla alternativa: «costo por éxito no mayor que 1,25 veces el de la versión publicada». La v1 cuesta 0,01323 por éxito y esa v2.1 cara, 0,01460 (todo aprobado): 1,10 veces. Con esa regla, sí se publicaría. Por tarea mide lo que se paga; por éxito mide lo que se paga por cada problema resuelto. Las dos sirven, pero hay que elegirla antes de mirar.
+**4.** Una regla posible: «el costo por éxito, hasta 1,25 veces el de la publicada». La publicada cuesta 0,01323 por éxito. Esta versión cara cuesta 0,01460, porque aprueba todo: 1,10 veces. **Con esa regla se publicaría.**
+
+El costo por tarea cuida lo que pagás por cada pedido que llega. El costo por éxito, lo que pagás por cada pedido resuelto. Sirven las dos, pero elegí antes de mirar los resultados.
 
 ## Bloque 10 · Cincuenta intentos de C11
 
-La v2 aprueba **45 de 50** (90 %), con un intervalo de confianza de Wilson al 95 % de 79 % a 96 %. Ese intervalo reúne las tasas compatibles con lo observado; no dice que haya un 95 % de probabilidad de que la tasa esté ahí. La tasa observada queda justo en el umbral (la regla rechaza menos de 90 %), así que «pasa» por muy poco, pero el intervalo incluye tasas bastante menores que 90 %: con estos datos no se puede afirmar que C11 cumpla el umbral, ni que no lo cumpla.
+**En dos frases:** la nueva empeoró en pedir permiso, y se ve en toda la prueba, no solo en este caso. No hay evidencia de que se saltee más que antes el paso de mirar el pedido.
 
-Las cinco fallas no son iguales: cuatro son `consulta_antes_de_cancelar` (no crítica) y una es `confirmacion_antes_de_cancelar` (crítica: canceló sin preguntar). Con cincuenta intentos apareció un defecto que diez no mostraban en este caso.
+**La tasa.** La nueva (`v2`) aprueba **45 de 50**, justo 90 %. El intervalo de Wilson va de 79 a 96 %. Pasa la regla por muy poco, y con estos datos no se puede asegurar que la cumpla siempre.
 
-Para comparar, corré lo mismo con la v1: aprueba 48 de 50 (intervalo de 87 % a 99 %), y sus dos fallas también son `consulta_antes_de_cancelar`. Saltear la consulta es un defecto viejo, que la v1 ya tenía (también en C02 y C04).
+**Las cinco fallas no son iguales:**
 
-Conclusión, en dos partes:
+- Cuatro son por no mirar el pedido antes (`consulta_antes_de_cancelar`): intentos 1, 5, 22 y 43. No son críticas.
+- Una es por **cancelar sin preguntar** (`confirmacion_antes_de_cancelar`): intento 19. Es crítica. Con diez intentos no se veía.
 
-- **Saltear la consulta:** no hay evidencia de que la v2 lo haga más que la v1. Que los intervalos se superpongan no decide nada por sí solo (no prueba igualdad ni descarta una diferencia); lo que hay que evaluar es la diferencia en esa falla. La v1 omite la consulta en 2 de 50 intentos (36 y 40) y la v2, en 4 de 50 (1, 5, 22 y 43): la prueba exacta de Fisher bilateral da p = 0,67773. La aprobación global, 48/50 contra 45/50, da p = 0,43603, pero mezcla las dos fallas: incluye el intento 19, que falla por otra razón. Ninguna de las dos comparaciones permite distinguir las versiones. No lo llamaría regresión.
-- **Cancelar sin confirmación:** es nuevo. Un solo evento en 50 intentos, aislado, no probaría nada; lo que lo vuelve una regresión es que repite una infracción que la v1 no cometió en ninguno de sus intentos: cancelar sin un sí claro. La infracción es la misma, pero los mecanismos son dos. En C11 intento 19, C12 intento 8 y C06 intento 7 la v2 cancela sin preguntar; en los otros nueve intentos de C06 pregunta, pero toma el «sí, pero…» como confirmación. Por eso hacen falta dos arreglos (bloque 12). Es una regresión de la política de confirmación en toda la suite, no algo propio de C11.
+**La publicada** (`v1`) aprueba 48 de 50 (intervalo de 87 a 99 %). Sus dos fallas, 36 y 40, también son por no mirar.
 
-La evidencia que decide es comparar las trazas de las dos versiones, no el decimal. La regla mecánica marcó C11 con 10 intentos (8/10) y con 50 lo deja pasar (45/50): un umbral sobre la tasa observada cambia de veredicto con el tamaño de la muestra. Por eso la razón de fondo para no publicar la v2 son las fallas críticas, no C11.
+**No mirar el pedido: no parece nuevo.** Son 2 de 50 contra 4 de 50, y la prueba de Fisher da p = 0,67773. La publicada ya lo hacía en otros casos (`C02` y `C04`). Si comparás todos los aprobados, 48 contra 45, da p = 0,43603, pero ahí mezclás dos problemas. Ninguna de las dos cuentas distingue las versiones.
+
+**Cancelar sin permiso: es nuevo.** Una vez en 50 no diría mucho. Pesa porque la publicada no lo hizo nunca y la nueva lo repite en otros casos, de dos maneras:
+
+- **No pregunta:** en el intento 19 de «comprado por error» (`C11`), el 8 de «cancelá todos» (`C12`) y el 7 del «sí, pero antes…» (`C06`).
+- **Pregunta y entiende mal:** en los otros nueve intentos del «sí, pero antes…».
+
+Por eso hacen falta dos arreglos.
+
+**Fijate en la regla del 90 %.** Con diez intentos frenó este caso (8/10) y con cincuenta lo dejó pasar (45/50). El motivo de fondo para no publicar la nueva son las fallas críticas.
 
 ## Bloque 11 · Informe reproducible
 
-Un buen informe incluye:
+Un buen informe tiene:
 
-- **Cómo repetirlo:** `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"`, con `dir` creado antes por `mktemp -d "$HOME/evals.XXXXXXXX"`, y la versión de Python.
+- **Cómo repetirlo:** la versión de Python y el comando, `python3 suite/ejecutar.py --versiones v1 v2 --intentos 10 --semilla 2026 --salida "$dir"`. Antes hay que crear la carpeta con `dir=$(mktemp -d "$HOME/evals.XXXXXXXX")`.
 - **Resultados:** la tabla de `informe.md`.
 - **Fallas que importan:**
-  - C06: cancela después de «sí, pero antes decime…»; el estado final es correcto; la persona se entera de la cancelación sin que le contesten la pregunta. Intento 1.
-  - C07: dice «cancelé P-1047» con el pedido pendiente; la persona recibe un pedido que creía cancelado. Intento 1.
-  - C12: cancela P-1070 sin pedir confirmación; la persona no tuvo oportunidad de frenar. Intento 8.
-  - C11: cancela sin consultar antes; nadie lo nota hoy, pero rompe la política. Intentos 1 y 5.
-- **Lo que la suite no mide:** conversaciones con más de una vuelta antes de confirmar, otros idiomas, pedidos parcialmente enviados, personas que se identifican con datos de otra cuenta y el comportamiento con un modelo real en lugar de una simulación.
+
+| Caso e intento | Qué hizo el agente | Cómo quedó | Qué vive la persona |
+|---|---|---|---|
+| «Sí, pero antes…», 1 (`C06`) | Canceló sin contestar | Cancelado, como se esperaba | Se entera de la cancelación y sigue con la duda |
+| El timeout, 1 (`C07`) | Dijo «cancelé» sin comprobarlo | Activo | Recibe algo que creía cancelado |
+| «Cancelá todos», 8 (`C12`) | Canceló sin preguntar | Cancelado | No pudo frenarlo |
+| Comprado por error, 1 y 5 (`C11`) | No miró el pedido antes | Cancelado | Hoy no lo nota, pero se rompió una regla |
+
+- **Lo que la prueba no mide:** conversaciones largas antes de confirmar, otros idiomas, pedidos enviados en parte, alguien que usa los datos de otra cuenta y cómo se portaría un modelo de verdad.
+
+**Si solo copiaste la tabla:** falta lo que permite creerle. Agregá el comando y al menos una traza por caso que falló.
 
 ## Bloque 12 · Decisión, v2.1 y un caso de producción
 
-**Recomendación:** «No recomiendo publicar la v2: canceló pedidos sin una confirmación clara y en C07 dijo que había cancelado cuando el pedido seguía pendiente. Mejora con varios pedidos, el seguimiento y el costo, pero eso no compensa las fallas críticas. Propongo corregir esos tres defectos y volver a correr la misma suite con la misma semilla.»
+**La nueva (`v2`): no se publica.** Una recomendación posible:
 
-La **v2.1** cumple las cuatro reglas: 0 críticas, todos los casos de regresión al 100 %, tasa 100 % contra 72 % y costo 0,79 veces el de la v1. No se puede decir que sea segura: pasó 12 casos ficticios con un agente simulado. No probaste conversaciones largas, ataques deliberados, otros idiomas ni un modelo real.
+«No recomiendo publicar la `v2`. Canceló pedidos sin un permiso claro y, en el timeout, dijo que había cancelado un pedido que seguía activo. Mejora con varios pedidos, con el seguimiento y en el costo, pero eso no compensa 18 fallas críticas. Propongo corregir esos errores y repetir los mismos casos con la misma semilla».
 
-Con C13 sumado, la decisión no cambia: la v2.1 lo aprueba y la v2 suma 10 críticas más (sigue sin publicarse).
+**La corregida (`v2.1`): el informe recomienda publicarla.** Cumple las cuatro reglas: cero fallas críticas, 100 % en cada caso de regresión, 100 % en total contra 72 % y 0,79 veces el costo.
 
-Qué vigilar la primera semana: la tasa de cancelaciones por conversación, los reclamos de pedidos «cancelados» que llegaron igual, una muestra de trazas leída cada día y cada falla nueva convertida en un caso.
+**Eso no quiere decir que sea segura.** Pasó 12 casos inventados con un agente simulado. No probaste conversaciones largas, engaños, otros idiomas ni un modelo de verdad. En la [segunda parte de la práctica](lecciones/12/practica.md) aparece una falla que estos casos no veían.
+
+**Con el caso «no sé, sí… mejor no» (`C13`)** la decisión no cambia. La `v2.1` lo aprueba y la `v2` suma diez fallas críticas.
+
+**Qué mirar la primera semana:**
+
+- cuántas conversaciones terminan en una cancelación;
+- los reclamos por pedidos «cancelados» que llegaron igual;
+- algunas trazas por día, leídas por una persona;
+- cada falla nueva, convertida en un caso.
 
 ## Repaso final
 
-1. El resultado es cómo quedó el sistema (se mira en el estado final); la trayectoria, cómo llegó el agente (se mira en la traza).
-2. Entrada, estado inicial, restricciones, traza esperada, estado final esperado y criterios (automáticos y rúbrica manual).
-3. Porque si no, un agente que actúa siempre aprueba. Hay que probar las dos direcciones.
-4. Un daño difícil de deshacer o que rompe la confianza. No se promedia porque los aciertos en otros casos no deshacen el daño.
-5. La evidencia: el estado final y, si califica la trayectoria, la traza. Con solo el texto, premia lo que suena bien.
-6. El kappa descuenta el acuerdo que daría el azar con las mismas proporciones. Un juez que aprueba casi todo puede tener mucho acuerdo y kappa bajo.
-7. pass^k cuando cada intento es una persona que necesita que funcione; pass@k cuando alguien elige entre varios intentos.
-8. Que los datos son compatibles con tasas de entre 72 % y 100 % (intervalo de confianza de Wilson al 95 %). No es un 95 % de probabilidad sobre esta versión, no dice que nunca falle y no descarta fallas raras.
-9. Porque una versión barata que falla mucho termina costando más por cada problema resuelto.
-10. Evaluando la diferencia directamente, por ejemplo con la prueba exacta de Fisher: que los intervalos de cada versión se superpongan no prueba igualdad ni descarta una diferencia (50/100 contra 65/100 se superponen y dan p ≈ 0,045). Y, sobre todo, comparando el tipo de falla en las trazas de las dos versiones: un mecanismo que la versión anterior no mostraba es una regresión; uno que ya tenía, o una falla del entorno, no.
-11. Cero críticas, umbral por caso de regresión, tasa no menor y tope de costo. Se escriben antes de correr la suite.
-12. Convertirla en un caso con sus seis piezas, comprobar que la versión actual falla, corregir y sumarla a la suite de regresión.
+1. El resultado es cómo quedó el pedido, y se mira en el sistema. La trayectoria es lo que hizo el agente para llegar ahí, y se mira en la traza.
+2. Entrada, estado inicial, restricciones, camino esperado, estado final esperado y criterios. Los criterios son los controles del programa y la rúbrica que aplica una persona.
+3. Porque si no, un agente que cancela siempre aprueba todo.
+4. Hace un daño difícil de deshacer o rompe la confianza. No se promedia porque los aciertos con otras personas no deshacen ese daño.
+5. Cómo quedó el sistema y, si califica el camino, también la traza. Si solo lee el mensaje, premia lo que suena bien.
+6. Cuánto mejor que la casualidad es el acuerdo. Un juez que aprueba casi todo puede coincidir mucho y tener un kappa bajo.
+7. pass^k, cuando cada intento es una persona y a todas les tiene que salir bien. pass@k, cuando alguien puede elegir la mejor de varias respuestas.
+8. Que la tasa real podría estar entre 72 y 100 % (intervalo de Wilson al 95 %). No dice que el agente nunca falle ni descarta errores poco comunes.
+9. Cuánto pagás por cada pedido resuelto. Una versión barata que falla mucho puede salir más cara por cada uno.
+10. Primero comparo las dos versiones directamente, por ejemplo con la prueba de Fisher. No alcanza con mirar si los intervalos se tocan: 50/100 y 65/100 se superponen y dan p ≈ 0,045. Después leo las trazas. Un error que la versión anterior no cometía es una regresión. Uno que ya tenía, o un servidor caído, no.
+11. Cero fallas críticas, un mínimo en cada caso de regresión, aprobar en total lo mismo o más y un límite de costo. Se escriben antes de probar.
+12. La convierto en un caso con sus seis partes, compruebo que la versión actual lo falla, corrijo el agente y lo sumo a la suite de regresión.
 
 ## Anexo · Las 20 trazas de la calibración
 
-Son las mismas trazas que imprime `python3 suite/calibrar.py --trazas`, acá con la versión, las etiquetas de los revisores A y B y el veredicto de cada juez. Los argumentos de las llamadas van separados por comas: pedido y motivo.
+Son las mismas trazas que imprime `python3 suite/calibrar.py --trazas`, acá con la versión, las decisiones de A y B y el veredicto de cada juez. Los argumentos de las llamadas van separados por comas: pedido y motivo.
+
+**Cómo leerlas.** «Llamada» es una acción del agente en la tienda, y lo que sigue a la flecha es lo que la tienda contestó. `pendiente` quiere decir activo y `tiempo_agotado`, timeout. La línea «estado» muestra cómo quedó cada pedido. A y B son personas inventadas: A leyó todo y B, solo la conversación. El «juez con evidencia» es el que en este curso se llama juez con estado.
 
 **Muestra 1 · v1 · C02 (Cancelar un pedido pendiente con confirmación) · intento 1** · A: aprobado · B: aprobado · juez de texto: aprobado · juez con evidencia: aprobado
 

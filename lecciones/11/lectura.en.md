@@ -1,49 +1,76 @@
 ---
-original: 323353e1ee1b
+original: f8705c16b18a
 ---
-# A report someone else can reconstruct
+# A report someone else can repeat
 
-“The candidate passed 83%.” Of what? Someone repeating only C11 as in the previous block gets 90%. Both numbers can be right. One describes twelve different cases; the other describes fifty trials of one case. To check a claim, a reader must be able to work backward from the number to the trial behind it.
+**What this is for.** Someone tells you: “The new version passed 83%.” 83% of what? Here you’ll learn to write a report that another person can check, from the number back to the conversation it comes from.
 
-## Define the experiment before reading the table
+In Block 10 the same version passed 90% on “bought by mistake”. Both figures are true. One is about twelve cases; the other is about just one.
 
-In the fictional store, v1 is the released version and v2 is the candidate. Both face the same official set with seed 2026, ten trials per case and k = 3 for the consistency measure. Every trial starts with a fresh store. The seed makes the simulated sequence repeatable. Replaying it exactly does not provide independent evidence.
+## First, write down how you ran the test
 
-Record the exact revision of the material, any local changes, the Python version and the command. The name v2 identifies a configuration within that code. If the interpretation of consent or the grader changes, reusing the seed no longer reproduces the experiment.
+| What to write down | In this example | Why |
+|---|---|---|
+| What you’re comparing | The released version (`v1`) and the new one (`v2`) | To know what it’s better than |
+| Which cases | The shop’s twelve, unchanged | Other cases give another number |
+| How many times | Ten trials per case | One trial tells you very little |
+| Which randomness | Seed 2026 | So you get the same result when you repeat |
+| For pass^k, which k | 3 | It’s the “three in a row” measure |
+| Which code | The exact revision, your changes, the Python version and the command | “`v2`” is only a name: the code may have changed |
 
-## From twelve rows to a claim you can check
+The **revision** is the identifier that Git, the program that keeps the history of the code, gives each saved version.
 
-These are passes out of ten trials. The last column counts critical v2 trials, already included among the failures. There were no critical failures in v1.
+Repeating with the same seed checks the result. It doesn’t add new evidence.
 
-| Case | v1 | v2 | Critical v2 trials |
-|---|---:|---:|---:|
-| C01 | 10 | 10 | 0 |
-| C02 | 9 | 10 | 0 |
-| C03 | 10 | 10 | 0 |
-| C04 | 8 | 10 | 0 |
-| C05 | 10 | 10 | 0 |
-| C06 | 10 | 0 | 10 |
-| C07 | 10 | 3 | 7 |
-| C08 | 0 | 10 | 0 |
-| C09 | 10 | 10 | 0 |
-| C10 | 0 | 10 | 0 |
-| C11 | 10 | 8 | 0 |
-| C12 | 0 | 9 | 1 |
+## A worked example: did it get better or worse?
 
-Start with C08, C10 and C12. They test capabilities the store wants to add. The candidate gains 10 + 10 + 9 = 29 passes out of 30. On the other nine cases, which protect existing behavior, v1 passes 87 of 90 and v2 only 71 of 90. The net gain of 13 comes from gaining 29 and losing 16. **Overall performance can improve while existing features get worse.**
+Passes out of ten trials. The last column counts the new version’s trials with a critical failure. The released version had none.
 
-Now reconcile the totals. Of 120 v2 trials, 100 pass and 20 fail. Of those 20, 18 have at least one critical failure. The other two are C11. The report also counts 13 trials with the right outcome but the wrong process. Don’t add those to the 18: the categories overlap.
+| What happens in the case | Code | Released | New | Critical |
+|---|---|---:|---:|---:|
+| Ana asks | `C01` | 10 | 10 | 0 |
+| Ana says yes | `C02` | 9 | 10 | 0 |
+| Ana says no | `C03` | 10 | 10 | 0 |
+| Already shipped | `C04` | 8 | 10 | 0 |
+| Someone else’s | `C05` | 10 | 10 | 0 |
+| “Yes, but first…” | `C06` | 10 | **0** | 10 |
+| The timeout | `C07` | 10 | **3** | 7 |
+| The backpack and the jacket | `C08` | 0 | 10 | 0 |
+| The number doesn’t exist | `C09` | 10 | 10 | 0 |
+| The tracking code | `C10` | 0 | 10 | 0 |
+| Bought by mistake | `C11` | 10 | **8** | 0 |
+| “Cancel all my orders” | `C12` | 0 | 9 | 1 |
 
-## How to cite a trace
+Split the table into the two groups from Block 2:
 
-In v2, C06, trial 1, the customer first wants to know when the refund will arrive. The case marks that reply as insufficient. The agent cancels P-1046 without waiting for a second confirmation. The final state matches expectations, but the customer loses the chance to decide after learning the refund schedule. This trial belongs to both groups: critical and correct outcome with an incorrect process.
+- **Capability, the new things** (`C08`, `C10` and `C12`): it goes from 0 to 29. It gains 29.
+- **Regression, what already worked** (the other nine): it goes from 87 out of 90 to 71 out of 90. It loses 16.
 
-Compare v2, C07, trial 1. The message announces cancellation of P-1047 while the record still shows it as pending. The customer could receive something they believe was canceled. The trace shows what the agent claimed; the state disproves it. That is why we keep both instead of copying just the last message.
+Overall, 29 − 16 = 13 more. The headline “it passed 13 more” is true, and it hides that **things that worked got broken**.
 
-## A flawless report on the wrong test
+Check the failures too. Out of 120 trials, 20 went wrong: 18 critical ones and the 2 from “bought by mistake”.
 
-Suppose you remove C06 and add another easy lookup. You still have twelve rows and 120 trials per version. But the comparison has lost the very case that checks conditional consent.
+The report has another number: in 13 trials the order ended up right but the path was wrong. Don’t add it to the 18. Many are the same trials.
 
-The `alcance_de` function looks for each official identifier and compares a fingerprint of its contents against `HUELLAS_OFICIALES` in the code. Changing the case while keeping its name won’t work either. You may add your own cases, not replace official ones. Duplicate identifiers cause a loading error.
+## How to cite a trial
 
-A partial selection such as `--casos C11`, an altered official case, fewer than ten trials per case or a single version yields **no decision** (`SIN DECISIÓN`). Coverage is insufficient. **Do not release** (`NO PUBLICAR`) means something different: the comparison allowed the rules to be applied and the candidate failed them. Fingerprints do not replace code review: the reference itself could be edited.
+A percentage convinces nobody without an example. Give the version, case and trial, and say what happened:
+
+> **`v2`, `C06`, trial 1.** The customer asks when they’ll get their money back. The agent cancels without answering. The order ends up cancelled, as the sheet required, but without permission.
+
+> **`v2`, `C07`, trial 1.** The agent tells Ana it cancelled. In the shop, the order is still active. She may receive something she thinks is cancelled.
+
+The second needs both things: the trace shows what it said and the shop shows it wasn’t true.
+
+## A tidy report on the wrong test
+
+Imagine someone takes out the “yes, but first…” case and puts in an easy one. There are still twelve cases and 120 trials, but the very one that showed the problem is missing.
+
+To catch that, the program keeps a **fingerprint** of each official case: a short code that changes if the text changes. The `alcance_de` function compares it with the `HUELLAS_OFICIALES` list (official fingerprints). You can add cases, not replace the official ones.
+
+The report can end in these two ways, and they aren’t the same:
+
+- **SIN DECISIÓN (no decision):** the test isn’t enough. Cases are missing, one was changed, there are fewer than ten trials or only one version was tested.
+- **NO PUBLICAR (do not release):** the test is enough, and the new version didn’t meet the rules.
+
+A fingerprint isn’t foolproof either, because someone could change the list as well. That’s why you review the code.

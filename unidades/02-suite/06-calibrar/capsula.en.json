@@ -1,6 +1,6 @@
 {
-  "original": "b1e9d15af218",
-  "titulo": "Integration · Calibrating the judge against people",
+  "original": "0e556fc5d1c2",
+  "titulo": "Integration · Comparing automatic grades with people’s",
   "fuentes": {
     "kappa": {
       "para_que": "The coefficient of agreement beyond chance."
@@ -14,9 +14,9 @@
   },
   "preguntas": {
     "rol-juez": {
-      "enunciado": "Looking back at the 20 store trials, what role would you give the judge with access to the final state?",
-      "respuesta_modelo": "It agreed with A on 17 of 20 trials. I’d use it as a second check and keep the trajectory checks for C06, C11 and C12. The judge receives the trace but never checks whether the customer authorized the cancellation.",
-      "explicacion": "The two judges also use different rules and thresholds, so this comparison cannot isolate the effect of seeing the final state. In C12, adding the confirmation request and the customer’s consent changes the suite’s verdict while all five scores stay the same."
+      "enunciado": "The judge that looks at the message and also at how the shop ended up agreed with person A on 17 of 20 trials. On the other 3 it passed things A rejected: a “yes, but…” taken as permission, an order cancelled without looking at it first and another cancelled without asking. Would you let it decide alone? What job would you give it?",
+      "respuesta_modelo": "I wouldn’t let it decide alone. I’d use it to help check whether the message is clear and true. To know whether the agent looked at the order and had permission, I’d keep the checks written in code, because all three of the judge’s mistakes are of that kind.",
+      "explicacion": "This judge receives the full record but doesn’t check whether the customer authorised the cancellation. The two judges also use different rules and minimums, so this comparison can’t tell you how much seeing the final state helps by itself."
     }
   }
 }

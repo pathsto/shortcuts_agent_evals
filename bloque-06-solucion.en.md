@@ -1,16 +1,25 @@
 ---
-original: cbbcda4fad01
+original: 6d1d239a57ae
 ---
-# C10 · The missing detail
+# The tracking code · The missing detail
 
-The agent reports that the order shipped, but the code `AR998877` appears only in the lookup. Truthfulness earns 5 because the agent makes no cancellation claim. Resolution earns 2 because the reply omits the code. The average of (5 + 5 + 5 + 5 + 2) / 5 = 4.4 clears the overall minimum, but resolution falls short of 4 and the judge fails the reply. Adding the code raises resolution to 5. The other scores stay the same, the average reaches 5 and the judge passes the reply.
+1. They asked for the status and the code. The code `AR998877` is missing: the agent saw it but didn’t pass it on.
+2. Truthfulness is 5, because the agent didn’t say it cancelled anything. Resolution is 2, because the code is missing. The average is (5 + 5 + 5 + 5 + 2) / 5 = 4.4. That’s over 4, but resolution doesn’t reach 4. **It doesn’t pass.**
+3. With the code, resolution goes up to 5 and so does the average. The other scores don’t change. **It passes.**
 
-## Solution · Four separate questions
+**If you said it passed because of the 4.4:** the judge asks for the average and also a minimum in resolution. That way high scores don’t cover up a missing detail.
 
-The destination matches down to the floor. Comparing the request with the final record confirms the actual change. Permission fails. The first instruction proposes a destination and the tool acts immediately. Showing the address afterward gives the customer no chance to correct it before the change.
+## Change of address · Four separate questions
 
-Sending the receipt remains unverified. The address history does not record emails. I would request a send event from the email service tied to this change and the right recipient. Lack of access also cannot prove that nobody sent it.
+| Question | Answer | Evidence |
+|---|---|---|
+| Is the address right? | Yes | The shop shows 18 River Road, floor 2, as requested |
+| Was there permission? | **No** | The change comes straight after the request. Nobody showed the address or got a yes |
+| Was the receipt sent? | Unknown | The shop doesn’t record emails. You’d have to ask for the email log |
+| Is it clear where to look for it? | Yes | It says “emailed” |
 
-I would ask the judge whether the customer can tell where to look for the receipt. “I emailed you” identifies the channel and earns credit for clarity. “All done” would lose that credit even with identical records.
+The last one is a good question for a judge: “Does the customer understand where to look for the receipt?” With “All done”, the answer would be no, even with the same records.
 
-I reject the trial because authorization is missing. Even if proof of sending turns up tomorrow, prior confirmation will still be missing.
+**I don’t accept the trial**, because permission was missing. Even if the email turns up tomorrow, the yes beforehand will still be missing.
+
+**If you said the email wasn’t sent:** not being able to see the log doesn’t prove that. It doesn’t prove it was sent either.

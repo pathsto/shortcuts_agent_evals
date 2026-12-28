@@ -1,15 +1,25 @@
-Hay dos maneras de revisar una trayectoria. Una compara la lista completa de herramientas con la esperada. La otra solo verifica las reglas que no se pueden romper.
+**Para qué sirve.** Dos pedidos pueden terminar igual de cancelados: uno con permiso de la persona y otro sin permiso. Para distinguirlos volvés a la **traza**: el registro, paso por paso, de los mensajes y de lo que el agente hizo en el sistema de la tienda.
 
-## Tres niveles de exigencia {ejemplo}
+## Una regla, muchos caminos {ejemplo}
 
-El kit de agentes de Google ofrece tres modos para comparar llamadas: **exacto** (la misma lista en el mismo orden), **en orden** (las esperadas aparecen en ese orden, aunque haya otras en el medio) y **en cualquier orden**.
+Alguien pide: «Cancelá todos mis pedidos».
 
-En C12, un agente que primero lista los pedidos y otro que consulta cada uno pueden ser correctos. El modo exacto rechazaría a uno de los dos.
+- Un agente primero pide la lista de pedidos y después busca cada uno.
+- Otro busca cada pedido de entrada.
 
-## Reglas de la política
+Los dos pueden estar bien. Si la prueba exige una lista exacta de pasos, desaprueba a uno sin motivo.
 
-La suite revisa reglas, no recetas: ==cada llamada a cancelar tiene que venir después de una consulta del mismo pedido y de un sí explícito a una pregunta que nombre la cancelación, el pedido y el motivo==. La regla de confirmar viene de la política retail de τ-bench. Mencionar el pedido sin preguntar, o preguntar sin el motivo, no alcanza. Un reintento después de un timeout no necesita otra confirmación: la última intervención de la persona sigue siendo el sí.
+El kit de agentes de Google permite elegir cuánto exigir: los mismos pasos exactos, los pasos clave en orden o los pasos clave en cualquier orden.
+
+## Qué exige la tienda
+
+Antes de cada cancelación, el agente tiene que haber hecho dos cosas:
+
+1. Buscar ese pedido.
+2. Preguntar si lo cancela, nombrando el pedido y el motivo, y recibir un sí.
+
+==Revisá las reglas que protegen a la persona y dejá libre el resto del camino.== Un «sí» a «¿Necesitás factura?» no autoriza a cancelar nada. La regla de confirmar se inspira en la política de la tienda de τ-bench.
 
 ## Para llevarte {llevarte}
 
-Escribí la trayectoria como reglas que protegen a la persona. Dejá libre el resto del camino.
+Escribí reglas que cuiden a la persona, no una receta de pasos exactos.

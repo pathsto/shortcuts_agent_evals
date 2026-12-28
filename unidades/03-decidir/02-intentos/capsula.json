@@ -1,6 +1,6 @@
 {
   "id": "decidir/02",
-  "titulo": "Cuántos intentos, y por qué aislados",
+  "titulo": "Cuántos intentos, y por qué empezar siempre de cero",
   "version": "0.1.0",
   "estado": "publicada",
   "minutos": 3,
@@ -22,15 +22,15 @@
     {
       "id": "diez-diez",
       "tipo": "opcion",
-      "enunciado": "Una versión aprobó 10 de 10 intentos de un caso. ¿Qué podés afirmar?",
+      "enunciado": "Una versión hizo bien el mismo caso 10 de 10 veces. ¿Qué es lo más razonable que podés decir de ese caso?",
       "opciones": [
-        "Que nunca falla en ese caso",
+        "Que nunca va a fallar",
         "Que falla menos del 1 % de las veces",
-        "Que es compatible con tasas de 72 % a 100 %",
-        "Que es mejor que una versión con 9 de 10"
+        "Que su tasa puede ir de 72 % a 100 %",
+        "Que es mejor que otra con 9 de 10"
       ],
       "correcta": 2,
-      "explicacion": "Diez intentos dejan mucha incertidumbre. El intervalo de Wilson al 95 % muestra el rango de tasas compatible con lo observado. No es una probabilidad sobre la versión ni descarta fallas raras."
+      "explicacion": "Diez intentos son pocos. El intervalo de Wilson al 95 % da el rango de tasas que encajan con lo que viste. No es la probabilidad de que la versión sea buena ni descarta fallas raras."
     }
   ]
 }

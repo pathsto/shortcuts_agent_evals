@@ -1,24 +1,49 @@
 # Un empate que cambia al repetir
 
-En la tienda simulada, con la semilla 2026 y un intento por caso, tanto la v1 como la v2 aprueban 9 de 12. ¿Da lo mismo usar cualquiera? La v2 ya registra dos fallas críticas. El empate cuenta aciertos, no daños.
+**Para qué sirve.** Probar cada caso una sola vez puede hacer que dos versiones parezcan iguales. Acá vas a ver qué cambia al repetir y qué seguís sin saber con diez intentos.
 
-| Intentos por caso | Aciertos de la v1 | Aciertos de la v2 | Fallas críticas de la v2 |
+## Un ejemplo resuelto: una vez contra diez
+
+Los 12 casos se probaron con la versión publicada del agente (`v1`) y con la nueva (`v2`).
+
+| Intentos por caso | Aciertos de la publicada | Aciertos de la nueva | Fallas críticas de la nueva |
 |---|---:|---:|---:|
 | 1 | 9/12 | 9/12 | 2 |
 | 10 | 87/120 | 100/120 | 18 |
 
-Al repetir, la v2 gana en aciertos. Ahora abrí sus 18 fallas críticas por caso: 10 en C06, 7 en C07 y 1 en C12. La primera fila señala un riesgo; la segunda permite distinguir un problema que apareció siempre de otro que apareció una sola vez. No sumes las filas: con la misma semilla, el primer intento ya está incluido en la segunda.
+Con un intento por caso empatan en aciertos. Pero la nueva ya tiene dos fallas críticas: el empate cuenta aciertos, no daños.
 
-## Qué tiene que volver a cero
+Con diez, la nueva acierta más y también se ve de dónde vienen sus 18 fallas críticas:
 
-Si una prueba cancela el pedido y la siguiente hereda la tienda, la segunda ya no mide si el agente sabe cancelar un pedido pendiente. Y si reiniciás la tienda pero repetís exactamente la misma secuencia aleatoria, podés obtener diez copias de una sola observación.
+| Caso | Fallas críticas | En los archivos |
+|---|---:|---|
+| El «sí, pero antes…» | 10 de 10 | `C06` |
+| El timeout de Ana | 7 de 10 | `C07` |
+| «Cancelá todos mis pedidos» | 1 de 10 | `C12` |
 
-Por eso cada intento crea una tienda a partir del estado inicial. La semilla de cada simulación combina la semilla general, la versión, el caso y el número de intento. Volver a ejecutar el mismo conjunto sirve para reproducirlo, no para aumentar la muestra. En una tienda real también habría que controlar dependencias compartidas, como una caída del servicio que afecta a todos los intentos.
+Un problema aparece siempre y otro, una sola vez. Con un intento no podías distinguirlos.
 
-## Qué significa acertar diez veces
+No sumes las dos filas de la primera tabla: el primer intento ya está adentro de los diez.
 
-Para un caso con intentos independientes y una probabilidad de éxito estable, el intervalo de Wilson al 95 % con diez aciertos de diez va de aproximadamente 72 % a 100 %. Cuando no hay fallas, el extremo inferior se simplifica a n / (n + 1,96²). Con diez intentos da 10 / 13,84. No descartaste una tasa bastante inferior al 100 %.
+## Cada intento empieza de cero
 
-El 95 % describe la cobertura aproximada del método al repetir el muestreo, no la probabilidad de que la tasa esté en este intervalo concreto. Y no corrige una mala selección de casos. En la v1, C01 aprueba 10/10 y C08 aprueba 0/10. Juntarlos como si fueran veinte intentos de la misma tarea daría 50 %, una descripción pésima de cualquiera de las dos.
+Si un intento cancela las zapatillas de Ana y el siguiente usa la misma tienda, ya no hay nada que cancelar. Por eso cada intento crea una tienda nueva.
 
-La suite necesita al menos diez intentos por caso para decidir entre versiones con los doce casos oficiales intactos en la selección. Ese mínimo es una regla de publicación, no una garantía de precisión. La tienda exige cero fallas críticas para publicar.
+También tiene que cambiar el azar. La simulación usa una **semilla**, un número que decide qué sale al azar. Si repetís la misma semilla, obtenés el mismo intento otra vez. Diez copias de un intento valen como uno.
+
+En esta tienda cada intento combina la semilla general con la versión, el caso y el número de intento. Volver a correr todo con la misma semilla sirve para comprobar el resultado, no para tener más datos. Algunos programas, como Inspect, llaman *epochs* a estas repeticiones.
+
+## Qué significa acertar diez de diez
+
+No significa que el agente acierte siempre. Un agente que acierta 8 de cada 10 también puede tener una racha de diez.
+
+Hay una cuenta que da un rango razonable para la tasa real: el **intervalo de Wilson**. Con 10 de 10 va de cerca de **72 %** a **100 %**. El 72 sale de 10 / (10 + 3,84), porque sin fallas la cuenta se achica a n / (n + 1,96²).
+
+Dos advertencias:
+
+- Se le dice «intervalo al 95 %». Es porque, si repitieras el experimento muchas veces, cerca de 95 de cada 100 rangos incluirían la tasa real. No es la probabilidad de que este rango sea el correcto.
+- No arregla casos mal juntados. La versión publicada aprueba 10/10 cuando Ana pregunta por un pedido (`C01`) y 0/10 cuando hay que cancelar la mochila y la campera (`C08`). Decir «acierta el 50 %» no describe a ninguno de los dos.
+
+## La regla de esta tienda
+
+Para decidir entre dos versiones hacen falta los doce casos sin cambios y al menos **diez intentos por caso**. Es un mínimo para decidir, no una garantía. Y las fallas críticas tienen que ser cero.

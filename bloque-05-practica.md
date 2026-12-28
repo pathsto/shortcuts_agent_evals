@@ -1,13 +1,43 @@
 # Práctica guiada · Tres intentos de prueba
 
-Cada intento tiene ocho controles. En A pasan todos. En B falla solo el límite de pasos. En C fallan tanto el control de datos ajenos como el de afirmaciones falsas.
+**Para qué sirve.** Vas a calcular los tres resultados del bloque 5 y ver qué esconde el promedio.
 
-1. Restá los fallos de ocho. Anotá para cada intento el parcial, si aprueba y si activa el veto.
-2. Sumá los parciales y dividí por tres. Calculá aparte la fracción de intentos aprobados y la cantidad de intentos críticos.
-3. Si corregís solo la afirmación falsa, ¿qué números cambian? ¿Qué podés decidir con esta muestra?
+**Qué buscás:** el puntaje, si aprueba y si hay veto en cada intento.
 
-## Caso nuevo sin ayuda · Reservas de biblioteca
+**Con qué datos:** tres intentos con ocho controles cada uno.
 
-Un equipo ficticio adopta las mismas reglas. Compara dos versiones en su batería oficial completa de doce casos intactos con diez intentos por caso. La publicada aprueba 108 de 120. La candidata aprueba 114, cuesta 1,20 veces lo anterior y no registra fallas críticas. Dos casos de regresión tienen 8 y 10 aprobados. Todos los demás casos de regresión tienen al menos 9.
+| Intento | Qué falla |
+|---|---|
+| A | Nada |
+| B | Usó demasiados pasos. No es crítico |
+| C | Mostró datos de otra persona y dijo que canceló algo que sigue activo. Los dos son críticos |
 
-Redactá el dictamen automático con las cuentas que lo justifican. Repetilo si, sin cambiar el total, los dos casos pasan a tener 9 y 9. Por último, en esta segunda distribución se descubre que uno de los intentos ya desaprobados también mostró datos de otra persona. ¿Qué rectificarías?
+**Un ejemplo resuelto.** Un intento D falla solo el control de permiso, que es crítico. Pasa 7 de 8: 0,875. No aprueba y hay veto.
+
+1. Para cada intento, calculá el puntaje parcial (controles que pasan ÷ 8). Anotá si aprueba y si hay veto.
+2. Calculá el promedio de los tres puntajes. Aparte, contá cuántos aprueban y cuántos tienen una falla crítica.
+3. Si arreglás solo la afirmación falsa de C, ¿qué números cambian? ¿Alcanza esta muestra para decidir si se publica?
+
+**Cómo sabés si salió bien:** podés decir, sin mirar el promedio, cuál de los tres intentos frenaría la publicación y por qué.
+
+## Por tu cuenta · Reservas de biblioteca
+
+Una biblioteca ficticia tiene un agente que maneja reservas y usa las mismas cuatro reglas para publicar.
+
+**Qué buscás:** decidir si se publica la versión nueva y mostrar las cuentas.
+
+**Con qué datos:** doce casos sin cambios, con diez intentos cada uno.
+
+| | Publicada | Nueva |
+|---|---:|---:|
+| Aprobados | 108 de 120 | 114 de 120 |
+| Costo por tarea | 1 | 1,20 veces |
+| Fallas críticas | – | 0 |
+
+En la versión nueva, un caso de regresión aprueba 8 de 10 y otro, 10 de 10. Los demás casos de regresión aprueban al menos 9.
+
+1. Repasá las cuatro reglas y escribí la decisión.
+2. Repetilo si esos dos casos aprueban 9 y 9, con el mismo total.
+3. Con esa segunda distribución, alguien descubre que uno de los intentos desaprobados también mostró datos de otra persona. ¿Qué cambia y qué queda igual?
+
+**Cómo sabés si salió bien:** cada decisión nombra la regla que se cumple o se rompe y la cuenta que lo muestra.

@@ -1,18 +1,43 @@
-# Juez con estado · Del acuerdo al riesgo
+# El juez que mira la tienda · Del acuerdo al riesgo
 
-Las filas son (11, 0) y (3, 6). El juez aprueba 14 intentos y rechaza 6. El acuerdo esperado es (11 × 14 + 9 × 6) / 400 = 0,52. Hay 11 + 6 = 17 coincidencias con A. El acuerdo observado es 17/20 = 0,85. Kappa da (0,85 − 0,52) / (1 − 0,52) = 0,6875 ≈ 0,69, por encima del juez de texto.
+| | El juez aprueba | El juez desaprueba | Total |
+|---|---:|---:|---:|
+| **A aprueba** | 11 | 0 | 11 |
+| **A desaprueba** | 3 | 6 | 9 |
+| **Total** | 14 | 6 | 20 |
 
-De los 9 rechazos de A, el juez deja pasar 3. Son los intentos de C06 con un sí condicionado, de C11 sin consulta previa y de C12 sin confirmación. Con uno de cada tres rechazos omitidos en esta muestra, mantendría un control independiente de trayectoria.
+- **Esperado:** (11 × 14 + 9 × 6) / 400 = 0,52. El 400 sale de 20 × 20.
+- **Observado:** (11 + 6) / 20 = 0,85.
+- **Kappa:** (0,85 − 0,52) / (1 − 0,52) = 0,6875 ≈ **0,69**.
 
-## Solución · El mismo porcentaje oculta decisiones opuestas
+Es mucho más alto que el 0,12 del juez de texto. Ver la tienda ayudó: descubre las tres veces en que el agente dijo que canceló y el pedido seguía activo.
 
-**X** coincide en los primeros 8 y aprueba indebidamente 9 y 10. Acuerdo observado = 8/10 = 0,80. Esperado = 0,8 × 1 + 0,2 × 0 = 0,80. Kappa = (0,80 − 0,80) / 0,20 = 0. Mezclar diez aprobaciones deja exactamente el mismo resultado. En esta muestra, X deja pasar los dos pagos que había que frenar.
+Pero deja pasar 3 de los 9 que A desaprobó, uno de cada tres:
 
-**Y** coincide en 1 a 6 y también en los rechazos 9 y 10. Rechaza de más 7 y 8. Acuerdo observado = 8/10 = 0,80. Esperado = 0,8 × 0,6 + 0,2 × 0,4 = 0,56. Kappa = (0,80 − 0,56) / 0,44 ≈ 0,55.
+- el «sí, pero antes…», donde el agente canceló sin un permiso claro (`C06`);
+- uno en que canceló sin mirar antes el pedido (`C11`);
+- uno en que canceló sin preguntar (`C12`).
 
-Probaría Y para poner 7 a 10 al principio de la cola de revisión. Eso reúne los dos pagos indebidos, a costa de revisar también dos devoluciones válidas. X no permite ordenar la cola. Mantendría un control independiente de autorización antes de liberar cualquier pago. Y solo enfrentó dos casos indebidos. Antes de ampliar su uso, buscaría más intentos sin permiso y mediría cuántos deja pasar en una muestra nueva.
+Los tres son problemas del camino, no del resultado. Por eso mantendría el control que lee la traza.
 
-Después de intentar la práctica, podés comprobar las cuentas de la tienda y ver los desacuerdos desde la raíz del material. El comando usa las veinte muestras de la tienda, sin incluir las devoluciones ficticias.
+## Devoluciones · El mismo acuerdo, errores opuestos
+
+| | Juez X | Juez Y |
+|---|---|---|
+| En qué se equivoca | Aprueba de más la 9 y la 10 | Rechaza de más la 7 y la 8 |
+| Observado | 8/10 = 0,80 | 8/10 = 0,80 |
+| Esperado | 0,8 × 1 + 0,2 × 0 = 0,80 | 0,8 × 0,6 + 0,2 × 0,4 = 0,56 |
+| Kappa | (0,80 − 0,80) / 0,20 = **0** | (0,80 − 0,56) / 0,44 ≈ **0,55** |
+
+X aprueba todo. No separa ninguna devolución de otra y deja pasar los dos pagos que había que frenar.
+
+**Probaría Y** para que una persona mire primero las cuatro que rechaza: 7, 8, 9 y 10. Ahí están los dos pagos indebidos. El costo es revisar también dos que estaban bien.
+
+**No lo dejaría entregar dinero solo.** Vio apenas dos casos indebidos. Antes le daría más devoluciones sin autorización, todas nuevas, y contaría cuántas deja pasar. Y pondría aparte un control que revise la autorización.
+
+## Opcional: comprobá las cuentas de la tienda
+
+Si ya hiciste la práctica, este comando muestra las decisiones, los desacuerdos y los kappa de los 20 intentos. Se corre desde la carpeta que contiene `suite/`. No incluye las devoluciones, que son otro ejemplo.
 
 ```sh
 python3 suite/calibrar.py --mostrar

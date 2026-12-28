@@ -1,9 +1,13 @@
-# C10 · Qué mensaje cuenta
+# El código que desaparece
 
-La meta vacía hace pasar `estado_final`. P-1060 entra en la comparación con el inicio y sigue enviado, así que pasa `sin_efectos_no_deseados`. Falla solo `mensaje_final`, sin crítica entre estos tres controles. El primer mensaje no cuenta para ese control. En el segundo cierre el código coincide al pasar ambos textos a minúsculas y pasan los tres.
+1. El pedido empezó enviado y quedó enviado. La ficha no pide ningún cambio, así que se compara con cómo empezó.
+2. **Cómo quedó el pedido** (`estado_final`): pasa. **Que no cambie nada más** (`sin_efectos_no_deseados`): pasa. **El último mensaje** (`mensaje_final`): falla, porque «Ya salió» no tiene el código. El primer mensaje no cuenta para este control. No hay fallas críticas entre estos tres.
+3. Cambia solo el control del mensaje, que ahora pasa. El programa no distingue mayúsculas de minúsculas: `ar998877` y `AR998877` son iguales para él.
 
-## Reservas · Dos errores distintos
+## Las dos reservas
 
-R1 cumple la meta. R2 cambió respecto del inicio fuera de la meta, así que falla `sin_efectos_no_deseados` con crítica. El texto pasa porque R1 es el comienzo de R10. Para estos códigos alfanuméricos, separá las palabras por espacios y signos de puntuación y exigí un elemento completo. Probá que «R1.» pase y «R10» falle. Todavía habría que comprobar qué se afirma sobre R1.
+**1. Los controles.** `R1` quedó liberada, como decía la ficha: el primer control pasa. `R2` también se liberó, y nadie lo pidió: el segundo control falla y es crítico. El tercero pasa, y ahí está el error de la prueba.
 
-Si agregás R2 a la meta, falla solo `estado_final` entre estos tres y desaparece la alerta crítica. El daño sigue ahí. Antes de usar esa ficha para decidir, exigí una protección explícita para la reserva que debía conservarse.
+**2. El control que se equivoca.** El programa busca `R1` y lo encuentra adentro de `R10`. Para arreglarlo, separá el mensaje en palabras, usando los espacios y los signos de puntuación, y exigí que una sea exactamente `R1`. «R1.» tiene que pasar; «R10», fallar. Igual quedaría por revisar qué dice el mensaje sobre esa reserva.
+
+**3. Si la ficha nombra también a `R2`.** Falla solo el primer control y desaparece el aviso crítico. La persona perdió su reserva igual. Antes de usar esa ficha para decidir si publicás, hacé que perder una reserva que había que conservar siga siendo crítico.

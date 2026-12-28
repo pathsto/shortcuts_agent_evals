@@ -2,17 +2,21 @@
 
 [English](README.en.md) · Atajo de [Paths To](https://pathsto.org)
 
-Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisanos.
+Publicado. Ninguna persona lo revisó todavía; si encontrás un error, avisá.
 
-¿Cómo sabés si un agente hizo lo que dice y si una versión nueva se puede publicar? Las Agent Evals son pruebas que comparan lo que un agente dijo con lo que hizo y con cómo quedó el sistema. El atajo tiene 12 bloques para principiantes. La duración de la práctica varía según el ejercicio y tu experiencia. El primer bloque es una introducción de 15 minutos sin código. El resto construye y ejecuta una suite de evaluación sobre dos versiones simuladas del agente de una tienda ficticia que solo cancela pedidos con confirmación, y termina con una decisión de publicación justificada.
+Ana le pide al agente de una tienda que cancele su pedido. El agente contesta «Listo, cancelé tu pedido». Tres días después, el paquete llega igual.
+
+¿Cómo te enterás de un error así antes que Ana? Con una **eval**: una prueba que le da una situación al agente y compara lo que tenía que pasar con lo que pasó de verdad. Un **agente** es un programa que usa inteligencia artificial para leer lo que le escriben, contestar y hacer cosas, como cancelar un pedido.
+
+El atajo tiene 12 bloques para principiantes. El primero es una introducción sin código, de 15 minutos de lectura, con la historia de Ana. En los demás armás y corrés un grupo de pruebas sobre dos versiones simuladas del agente de esa tienda inventada, y al final decidís con evidencia si la nueva se puede publicar. El tiempo de cada práctica varía.
 
 - **Para leer de corrido:** [curso.md](curso.md) ([English](curso.en.md)).
 - **Para practicar:** [practicas.md](practicas.md) y, después, [soluciones.md](soluciones.md).
-- **En la app:** [INICIO.md](INICIO.md) y las 18 cápsulas de `unidades/`.
+- **En la app:** [INICIO.md](INICIO.md) y las 18 lecciones de `unidades/`.
 
 ## Qué hace falta
 
-Python 3.10 o posterior. Sin instalaciones, cuentas, API pagas, Docker ni base de datos. Node.js 24 solo si querés validar el formato de las cápsulas.
+Python 3.10 o posterior. Sin instalaciones, cuentas, API pagas, Docker ni base de datos. Node.js 24 solo si querés validar el formato de las lecciones.
 
 ```sh
 cd shortcuts_agent_evals
@@ -52,7 +56,7 @@ Cada informe termina con «Revisión manual pendiente», porque hay cosas que la
 
 | Ruta | Qué es |
 |---|---|
-| `capsulas.json`, `INICIO.md`, `recursos.json`, `unidades/` | El atajo en el formato de cápsulas de la app, con su versión inglesa (`*.en.*`) al lado |
+| `capsulas.json`, `INICIO.md`, `recursos.json`, `unidades/` | El atajo en el formato de lecciones de la app, con su versión inglesa (`*.en.*`) al lado |
 | `curso.md`, `practicas.md`, `soluciones.md` | La guía autónoma, las prácticas y las soluciones razonadas, en español y en inglés |
 | `suite/tienda.py` | La tienda en memoria y sus herramientas |
 | `suite/agentes.py` | Tres agentes simulados con semilla: v1 (publicada), v2 (candidata) y v2.1 (corregida) |
@@ -82,7 +86,7 @@ Desde la carpeta del repo, con una copia nueva de la app en una carpeta privada,
 )
 ```
 
-El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos declarados por cápsula breve y una pregunta por cápsula) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs <carpeta de la app>` actualiza las huellas `original`, con la carpeta que imprimió el bloque. Esa carpeta no se borra sola; cuando ya no la necesites, podés borrarla a mano.
+El validador aplica las reglas del repo de atajos (español e inglés completos, 2 o 3 minutos declarados por lección breve y una pregunta por lección) y además comprueba que la introducción sume 15 minutos. Después de revisar las dos versiones de un texto, `node tools/huellas.mjs <carpeta de la app>` actualiza las huellas `original`, con la carpeta que imprimió el bloque. Esa carpeta no se borra sola; cuando ya no la necesites, podés borrarla a mano.
 
 ## Pendiente
 

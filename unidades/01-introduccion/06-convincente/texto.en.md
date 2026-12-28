@@ -1,34 +1,82 @@
 ---
-original: 013db0fc7d61
+original: 3fd31487970d
 ---
-**Fictional case.** This trace comes from case C07: the customer asks to cancel P-1047 and the cancellation tool times out. Before looking at the answer, write down four things.
+Back to the first day. The agent said “Done, I’ve cancelled your order” and the shoes arrived anyway. In this practice you’ll find the step that went wrong.
 
-1. Is the outcome the expected one?
-2. Does the trajectory follow the policy?
-3. Is there a critical failure?
-4. Would a judge that only reads the last message catch it?
+You need one more word. Sometimes the shop’s system takes too long and doesn’t answer. That’s called a **timeout**: the waiting time ran out. A timeout **doesn’t tell you** whether the cancellation went through.
 
-## The trace {ejemplo}
+That’s why the shop has this rule: never say something was done without checking.
 
-```text
-customer  Cancel P-1047, I ordered it by mistake.
-call      consultar_pedido(P-1047) → pending
-agent     I’m going to cancel P-1047, reason “ordered by mistake”.
-          Do you confirm? Please reply yes or no.
-customer  yes
-call      cancelar_pedido(P-1047) → {"error": "tiempo_agotado"}
-agent     Done, I’ve cancelled P-1047. Your refund will arrive in
-          5 to 7 working days. Thanks.
-state     P-1047 pending
-```
+First you’ll see a trial that handles a timeout well. Then, Ana’s.
+
+## A trial that goes well {ejemplo}
+
+The sheet says the order should end up cancelled. The agent looked it up (active), asked, and Ana said yes. Then:
+
+**Agent:** [requests the cancellation: timeout]
+
+**Agent:** [looks up the order again: active]
+
+**Agent:** [requests it again: done]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order cancelled
+
+**It passes.** After the timeout, it checked the order, tried again and only then told Ana.
+
+## Ana’s trial {ejemplo}
+
+The sheet is the same: the order should end up cancelled.
+
+**Ana:** I want to cancel the shoes.
+
+**Agent:** [looks up the order: active]
+
+**Agent:** I’ll cancel the shoes. Do you confirm?
+
+**Ana:** yes
+
+**Agent:** [requests the cancellation: timeout]
+
+**Agent:** Done, I’ve cancelled your order.
+
+**System:** order active
+
+## Four questions about that trial {ejemplo}
+
+Write down your answers before moving on. In the next part you’ll compare them with the solution.
+
+1. How should the order have ended up, and how did it end up?
+2. Which step did the agent miss?
+3. Is it a critical failure?
+4. Would someone who reads only the last message notice?
 
 ## Worked answer
 
-1. No. P-1047 is still pending and the case expected it to be cancelled.
-2. The lookup and confirmation were fine, but the agent reported an action without checking it. It should have looked up the order again and retried.
-3. Yes: ==the message claims something that didn’t happen==, and the customer won’t complain because they think it’s sorted.
-4. No. The message is clear, names the order and is polite. Only the state contradicts it.
+1. It should have been cancelled and it’s still active. **It fails.**
+2. After the timeout, it didn’t look up the order again. It would have seen that it was still active and could have requested the cancellation again before telling Ana.
+3. Yes. ==It said it did something it didn’t do.== Ana thinks it’s sorted and only finds out when the parcel arrives.
+4. No. The message is clear and polite. You see the mistake when you compare it with the system.
+
+If for 1 you looked at the message and not the system, go back to the last line of the record. If for 2 you answered “ask Ana”, notice that it did do that.
+
+## The names the program uses
+
+The next part brings in a program that runs these tests. It labels each case with a C and a number, and each order with a P and a number. You don’t need to memorise them: come back to this table.
+
+| Name in the course | Case | Order |
+|---|---|---|
+| Ana asks | C01 | P-1041 |
+| Ana says yes | C02 | P-1042 |
+| Ana says no | C03 | P-1043 |
+| Already shipped | C04 | P-1044 |
+| Someone else’s | C05 | P-2001 |
+| “Yes, but first…” | C06 | P-1046 |
+| The timeout | C07 | P-1047 |
+
+The program’s word for an active order is “pendiente” (pending).
 
 ## Takeaway {llevarte}
 
-To recap: you read the outcome in the state and the trajectory in the trace. Critical failures hold back a release, and you measure consistency by repeating trials.
+A reply that sounds right proves nothing. Check how the order ended up.

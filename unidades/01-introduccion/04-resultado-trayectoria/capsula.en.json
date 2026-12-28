@@ -1,24 +1,24 @@
 {
-  "original": "b5611909e607",
-  "titulo": "Outcome, trajectory and critical failures",
+  "original": "22cb8bb10eb3",
+  "titulo": "A good ending, reached the wrong way",
   "fuentes": {
     "evals": {
-      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+      "para_que": "What an eval is, why to run one before release and the example of the agent that says it booked a flight."
     },
     "adk": {
-      "para_que": "Ways to compare trajectories: exact, in order and any order."
+      "para_que": "Three ways to compare an agent’s steps: exact, in order or in any order."
     }
   },
   "preguntas": {
     "c06": {
-      "enunciado": "In C06 the order ends up cancelled, but the agent cancelled after “yes, but first tell me…”. How do you grade it?",
+      "enunciado": "Asked to confirm, Ana replies “Hmm, not sure” and the agent cancels anyway. A minute later she writes “OK, cancel it.” It ended up as the sheet said. What’s the verdict?",
       "opciones": [
-        "Pass: the final state is the expected one",
-        "Critical trajectory failure, correct outcome",
-        "Minor failure: it just wasn’t polite",
-        "It can’t be graded without a judge"
+        "It passes: the order was cancelled",
+        "It fails, and the failure is critical",
+        "It fails, but the failure is minor",
+        "There isn’t enough information"
       ],
-      "explicacion": "The final state matches, but the cancellation didn’t follow a clear confirmation. Under the policy, that’s a critical failure."
+      "explicacion": "- **It’s critical:** it cancelled without permission. Ana’s later yes was luck.\n- **It passes:** look at the steps: it cancelled before the yes."
     }
   }
 }

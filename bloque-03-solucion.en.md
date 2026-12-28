@@ -1,12 +1,16 @@
 ---
-original: 8548f09c09d9
+original: 32748f1a4a3a
 ---
-# C10 · Which message counts?
+# The disappearing code
 
-With an empty goal, `estado_final` passes. P-1060 is compared with its starting state and is still shipped, so `sin_efectos_no_deseados` passes. Only `mensaje_final` fails, with no critical failure among these three checks. The earlier message doesn't count for that check. In the revised closing message the code matches after both strings are lowercased, so all three pass.
+1. The order started shipped and ended up shipped. The case doesn’t ask for any change, so you compare it with how it started.
+2. **How the order ended up** (`estado_final`): passes. **Nothing else changed** (`sin_efectos_no_deseados`): passes. **The last message** (`mensaje_final`): fails, because “It has shipped” doesn’t contain the code. The first message doesn’t count for this check. None of these three is a critical failure.
+3. Only the message check changes, and it now passes. The program ignores upper and lower case: `ar998877` and `AR998877` are the same to it.
 
-## Reservations · Two different errors
+## The two reservations
 
-R1 meets the goal. R2 changed from its starting state outside the goal, so `sin_efectos_no_deseados` fails critically. The text passes because R1 is the start of R10. For these alphanumeric codes, split words at whitespace and punctuation and require a whole token. Test that “R1.” passes and “R10” fails. You'd still need to check what the message claims about R1.
+**1. The checks.** `R1` was released, as the case said: the first check passes. `R2` was released too, and nobody asked for that: the second check fails, and it’s critical. The third passes, and that’s the mistake in the test.
 
-Adding R2 to the goal leaves only `estado_final` failing among the three checks and removes the critical alert. The harm remains. Before relying on this case for a decision, require explicit protection for the reservation the customer wanted to keep.
+**2. The check that gets it wrong.** The program looks for `R1` and finds it inside `R10`. To fix it, split the message into words at spaces and punctuation and require one of them to be exactly `R1`. “R1.” should pass; “R10” should fail. You’d still need to check what the message says about that reservation.
+
+**3. If the case also names `R2`.** Only the first check fails and the critical alert disappears. The customer lost the reservation all the same. Before using that case to decide on a release, make sure that losing a reservation the customer wanted to keep is still critical.

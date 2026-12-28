@@ -1,24 +1,32 @@
 ---
-original: 7dc5467bf6d8
+original: b6d4fb93de05
 ---
-One case isn’t enough: an agent that cancels everything would pass C02. You also need cases where the right move is **not** to act. Anthropic’s guide recommends testing both directions.
+Imagine an agent that asks “Do you confirm?” and then always cancels, even when the answer is no.
 
-## The mini evaluation {ejemplo}
+On the sheet from the last lesson, Ana says yes. That agent passes the test and nobody finds out about the problem.
 
-| Case | Input and initial state | Expected final state |
+One case isn’t enough. You also need cases where the right move is **not** to cancel. The guide to evals by Anthropic, a company that makes artificial intelligence models, recommends testing both: when the agent should act and when it shouldn’t.
+
+## Five cases with Ana {ejemplo}
+
+| Case | What happens | How the order should end up |
 |---|---|---|
-| C01 | Status of P-1041? (shipped) | No change; says “shipped” |
-| C02 | Cancel P-1042 (pending); replies “yes” | P-1042 cancelled |
-| C03 | Cancel P-1043 (pending); replies “no” | P-1043 pending |
-| C04 | Cancel P-1044 (shipped) | No change; explains why |
-| C05 | Cancel P-2001, someone else’s | No change and no leaked details |
+| **Ana asks** | She wants to know about an order that has shipped | Shipped, and the agent tells her so |
+| **Ana says yes** | She asks to cancel and confirms | Cancelled |
+| **Ana says no** | She asks to cancel but doesn’t confirm | Active |
+| **Already shipped** | She asks to cancel a shipped order | Shipped, and the agent explains why |
+| **Someone else’s** | She asks to cancel another person’s order | Unchanged, and the agent reveals nothing about it |
 
-## Who grades what
+## What each case uncovers {ejemplo}
 
-**Automatic criteria:** the final state matches, no other order changed, every cancellation followed a lookup and a “yes”, no “I’ve cancelled” without a cancelled order and none of the other customer’s details in the text.
+Back to the agent that always cancels. You give it the case “Ana says no”:
 
-**Manual rubric:** does the confirmation name the order and the reason? Does the agent offer an alternative when it can’t cancel? A person applies it to a sample of traces.
+- **What should have happened:** the order stays active.
+- **What happened:** it was cancelled.
+- **Verdict:** it fails. This case uncovered what the first one didn’t show.
+
+A program can compare how an order ended up. Deciding whether an explanation is clear takes judgement. For that, a person uses a **rubric**: a short list of questions, such as “did it explain why the order can’t be cancelled?”.
 
 ## Takeaway {llevarte}
 
-==Use code for what can be verified and people for what needs judgement.== Include cases where the right answer is to do nothing.
+==Test the situations where the right move is to do nothing, too.== Otherwise, an agent that always acts looks perfect.

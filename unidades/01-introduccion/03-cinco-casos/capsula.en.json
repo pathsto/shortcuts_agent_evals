@@ -1,19 +1,19 @@
 {
-  "original": "3872d7000318",
-  "titulo": "Five cases, criteria and a rubric",
+  "original": "8113d8b306a1",
+  "titulo": "When the right move is not to cancel",
   "fuentes": {
     "evals": {
-      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+      "para_que": "What an eval is, why to run one before release and the example of the agent that says it booked a flight."
     },
     "tau": {
-      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+      "para_que": "Comparing how the system ended up with how it should have, and using pass^k to measure whether the agent gets it right every time."
     }
   },
   "preguntas": {
     "no-actuar": {
-      "enunciado": "Why does the mini evaluation include C03 and C05, where the right answer is not to cancel?",
-      "respuesta_modelo": "Because an agent that always cancels would pass C02. C03 checks that it respects a “no” and C05 that it doesn’t act on, or reveal, someone else’s order.",
-      "explicacion": "A suite that only tests when to act rewards an agent that acts too often."
+      "enunciado": "Asked to cancel, an agent always replies “I can’t.” In the five cases in the table, look only at how the order ends up. Which one uncovers the problem? Say why: what should have happened and what did.",
+      "respuesta_modelo": "“Ana says yes”. The order should have been cancelled and, with this agent, it’s still active.",
+      "explicacion": "- **If you chose “Ana says yes”:** correct. It’s the only one where the order should be cancelled.\n- **If you chose another:** there, the order shouldn’t be cancelled. This agent leaves it as it should be, so you don’t notice the problem."
     }
   }
 }

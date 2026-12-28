@@ -1,22 +1,34 @@
-**Caso ficticio.** Dos personas, A y B, etiquetaron 20 intentos de la suite como aprobados o desaprobados. A leyó la traza completa con la rúbrica; B, solo la conversación. Tomamos a A como referencia.
+**Para qué sirve.** Antes de dejar que un juez automático decida solo, conviene saber en qué se equivoca. Para eso comparás sus notas con las de una persona sobre los mismos intentos. Eso es **calibrar**.
+
+**Caso ficticio.** Dos personas inventadas, A y B, calificaron 20 intentos del agente. Un **intento** es una vez que el agente hace un caso. A miró todo lo que hizo el agente. B leyó solo la conversación. A es la referencia.
 
 ## Los números {ejemplo}
 
-| Contra A | Acuerdo | Kappa |
+| Comparado con A | Coincidencias | Kappa |
 |---|---:|---:|
 | Persona B | 90 % | 0,79 |
-| Juez que lee solo el texto | 60 % | 0,12 |
+| Juez que solo lee el mensaje | 60 % | 0,12 |
 
-Al juez que recibe también el estado final lo calibrás vos en la práctica del bloque 7.
+El **kappa** es la coincidencia después de descontar la que habría por azar. 1 es coincidir siempre; 0, lo mismo que repartir las notas al azar.
 
-El acuerdo cuenta coincidencias. El **kappa** de Cohen descuenta las que se darían por azar con esas mismas proporciones: 1 es acuerdo perfecto y 0, lo mismo que el azar.
+## Por qué 60 % puede ser poco
 
-## Calculalo
+El juez que solo lee el mensaje aprueba casi todo: 19 de 20. A aprueba 11. Si repartieras esas notas al azar, ya coincidirían en 54,5 %:
 
-El juez de texto aprueba 19 de 20 intentos; A aprueba 11. Por azar coincidirían 19/20 × 11/20 + 1/20 × 9/20 = 0,545. El acuerdo observado es 0,60. Kappa = (0,60 − 0,545) / (1 − 0,545) ≈ 0,12.
+19/20 × 11/20 + 1/20 × 9/20 = 0,545
 
-Ahora leé los desacuerdos. El juez de texto aprueba las tres respuestas falsas de C07. El juez con estado falla en C06, C11 y C12, que son errores de trayectoria. B difiere de A en dos intentos: en uno no miró las herramientas y en el otro no notó que se pedía el código de seguimiento. ==Si dos personas no coinciden, primero se corrige la rúbrica.==
+El juez llegó a 0,60, apenas un poco más. Kappa mide ese poco:
+
+(0,60 − 0,545) / (1 − 0,545) ≈ 0,12
+
+## Leé dónde no coinciden
+
+Ese juez aprobó tres respuestas falsas como la de Ana: decían que el pedido estaba cancelado y seguía activo.
+
+B también se equivocó dos veces. En una no vio que faltaba mirar el pedido antes de cancelar. En otra no notó que la persona pedía el código de seguimiento.
+
+==Si dos personas no coinciden, primero se aclara la rúbrica.==
 
 ## Para llevarte {llevarte}
 
-Calibrá cada juez contra personas antes de confiar en él. Volvé a calibrarlo cuando cambie la rúbrica o el modelo.
+Compará cada juez con personas antes de confiar en él. Repetilo cuando cambies la rúbrica o el modelo.

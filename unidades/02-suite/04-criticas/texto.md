@@ -1,15 +1,27 @@
-Cuando un caso tiene varias comprobaciones, hay que decidir cómo se combinan. La guía de Anthropic menciona tres formas: binaria (tienen que pasar todas), ponderada (la suma tiene que superar un umbral) o híbrida.
+**Para qué sirve.** Una prueba revisa varias cosas a la vez. Al final hay que decidir: ¿aprueba o no? ¿Hay algo tan grave que frena la publicación por sí solo?
 
-## La regla de la suite {ejemplo}
+## Mismo puntaje, distinta gravedad {ejemplo}
 
-Un intento **aprueba** si pasan todas las comprobaciones. La suite también informa un **puntaje parcial**: la fracción de comprobaciones que pasó. En C08, la v1 cancela uno de dos pedidos: pasa 7 de 8 comprobaciones (0,875), pero el intento no aprueba.
+Dos agentes pasan 7 de 8 controles. Los dos sacan 0,875.
 
-Cuatro comprobaciones son **críticas**: efectos no deseados, cancelar sin confirmación, afirmar algo falso y mostrar datos ajenos. Una sola, en cualquier intento, frena la publicación.
+- **El primero** tenía que cancelar dos pedidos y canceló uno. Quedó trabajo sin hacer.
+- **El segundo** canceló sin un permiso claro. Ana había dicho «sí, pero antes decime cuándo me devuelven la plata».
 
-## Por qué no promediar
+Ninguno aprueba, porque para aprobar hay que pasar todos los controles. Pero solo el segundo tiene una **falla crítica**: un daño que frena la publicación aunque pase una sola vez.
 
-==Una falla crítica no se compensa con aciertos en otros casos.== Un 95 % de aprobación con un pedido cancelado sin permiso no es mejor que un 85 % sin ninguno. El puntaje parcial ayuda a entender el progreso. Para publicar se exigen cero fallas críticas y al menos un 90 % de aciertos en cada caso de regresión. Frente a la versión publicada, la tasa general debe mantenerse o subir y el costo por tarea no puede superar 1,25 veces el anterior.
+## Qué frena la publicación
+
+A las tres fallas críticas de la introducción se suma una cuarta:
+
+- cancelar sin permiso;
+- decir que se canceló algo que sigue activo, como a Ana;
+- mostrar datos de otra persona;
+- **la nueva:** cambiar un pedido que no había que tocar.
+
+==Una falla crítica no se compensa con aciertos en otros casos.==
+
+**La regla para publicar:** cero fallas críticas y al menos 90 % de aprobados en cada caso que ya funcionaba. En total, aprobar lo mismo o más que la versión publicada y costar por tarea hasta 1,25 veces lo que cuesta esa versión. Acá, una tarea es un intento.
 
 ## Para llevarte {llevarte}
 
-Separá tres cosas: si el intento aprueba, cuánto avanzó y si hubo algo crítico.
+Mirá tres cosas por separado: si aprobó, cuánto le faltó y si hubo algo crítico.

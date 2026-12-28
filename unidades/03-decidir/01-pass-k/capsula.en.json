@@ -1,6 +1,6 @@
 {
-  "original": "001ff0a5fcb4",
-  "titulo": "pass@k and pass^k from ten trials",
+  "original": "ae42ce20e301",
+  "titulo": "Going well once or every time",
   "fuentes": {
     "tau": {
       "para_que": "The definition and estimator of pass^k."
@@ -14,9 +14,9 @@
   },
   "preguntas": {
     "ocho-diez": {
-      "enunciado": "A case passes 8 of 10 trials. Work out pass^2 with the combinations estimator.",
-      "respuesta_modelo": "C(8, 2) / C(10, 2) = 28/45 ≈ 0.62.",
-      "explicacion": "The estimator counts passing pairs of trials among all possible pairs. It comes out slightly below 0.8² = 0.64 because it samples without replacement."
+      "enunciado": "A case went well in 8 of 10 trials. You want pass^2: if you pick any two trials, what share of the pairs has both right? Hint: 10 trials make 10 × 9 / 2 = 45 pairs. Count how many can be made from the 8 successes alone and divide.",
+      "respuesta_modelo": "The 8 successes make 8 × 7 / 2 = 28 pairs. pass^2 = 28/45 ≈ 0.62. In about 62 of every 100 pairs, both go well.",
+      "explicacion": "Multiplying 0.8 × 0.8 gives 0.64, slightly more. The difference appears because here you can’t pick the same trial twice."
     }
   }
 }

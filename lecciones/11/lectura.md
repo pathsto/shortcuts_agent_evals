@@ -1,46 +1,73 @@
-# Un informe que otra persona pueda reconstruir
+# Un informe que otra persona pueda repetir
 
-«La candidata aprobó el 83 %». ¿De qué? Si alguien repite solo C11 como en el bloque anterior, obtiene 90 %. Las dos cifras pueden ser correctas. Una describe doce casos distintos; la otra, cincuenta intentos de uno solo. Para comprobar una afirmación hace falta poder volver desde la cifra hasta el intento que la sostiene.
+**Para qué sirve.** Alguien te dice: «La versión nueva aprobó el 83 %». ¿El 83 % de qué? Acá aprendés a escribir un informe que otra persona pueda comprobar, desde el número hasta la conversación de la que sale.
 
-## Fijá el experimento antes de mirar la tabla
+En el bloque 10 la misma versión aprobó el 90 % en «comprado por error». Las dos cifras son ciertas. Una habla de doce casos; la otra, de uno solo.
 
-En la tienda ficticia, v1 es la versión publicada y v2 la candidata. Comparamos el mismo conjunto oficial en ambas, con semilla 2026, diez intentos por caso y k = 3 para la medida de consistencia. Cada intento arranca con una tienda nueva. La semilla hace repetible la secuencia simulada, no convierte una repetición idéntica en evidencia independiente.
+## Primero, anotá cómo hiciste la prueba
 
-Guardá la revisión exacta del material, cualquier cambio local, la versión de Python y el comando. El nombre v2 solo identifica una configuración dentro de ese código. Si cambia la interpretación del sí o el calificador, repetir la semilla ya no reproduce el mismo experimento.
+| Qué anotar | En este ejemplo | Por qué |
+|---|---|---|
+| Qué se compara | La publicada (`v1`) y la nueva (`v2`) | Para saber contra qué mejora |
+| Qué casos | Los doce de la tienda, sin cambios | Otros casos dan otro número |
+| Cuántas veces | Diez intentos por caso | Un intento dice muy poco |
+| Con qué azar | Semilla 2026 | Para que salga lo mismo al repetir |
+| Para pass^k, qué k | 3 | Es la medida de «tres seguidos» |
+| Qué código | La revisión exacta, tus cambios, la versión de Python y el comando | «`v2`» es solo un nombre: el código pudo cambiar |
 
-## De doce filas a una conclusión comprobable
+La **revisión** es el identificador que Git, el programa que guarda la historia del código, le da a cada versión guardada.
 
-Estas son las aprobaciones de cada diez intentos. La última columna cuenta intentos críticos de v2, ya incluidos entre los fallidos. En v1 no hubo críticos.
+Repetir con la misma semilla comprueba el resultado. No suma evidencia nueva.
 
-| Caso | v1 | v2 | Críticos v2 |
-|---|---:|---:|---:|
-| C01 | 10 | 10 | 0 |
-| C02 | 9 | 10 | 0 |
-| C03 | 10 | 10 | 0 |
-| C04 | 8 | 10 | 0 |
-| C05 | 10 | 10 | 0 |
-| C06 | 10 | 0 | 10 |
-| C07 | 10 | 3 | 7 |
-| C08 | 0 | 10 | 0 |
-| C09 | 10 | 10 | 0 |
-| C10 | 0 | 10 | 0 |
-| C11 | 10 | 8 | 0 |
-| C12 | 0 | 9 | 1 |
+## Un ejemplo resuelto: ¿mejoró o empeoró?
 
-Leé primero C08, C10 y C12: prueban capacidades que la tienda quiere incorporar. La candidata gana 10 + 10 + 9 = 29 aciertos sobre 30. En los otros nueve casos, que protegen funciones anteriores, v1 conserva 87 de 90 y v2 apenas 71 de 90. La ganancia neta de 13 sale de sumar 29 y perder 16. **La mejora global y el deterioro de funciones anteriores son compatibles.**
+Aciertos de cada diez intentos. La última columna cuenta los intentos con una falla crítica de la nueva. La publicada no tuvo ninguno.
 
-Ahora conciliá los totales. De 120 intentos de v2, 100 aprueban y 20 fallan. De los 20, 18 tienen al menos una falla crítica. Los otros dos son C11. El informe también cuenta 13 intentos con resultado correcto y trayectoria incorrecta. No los sumes a los 18: son clasificaciones que se cruzan.
+| Qué pasa en el caso | Código | Publicada | Nueva | Críticos |
+|---|---|---:|---:|---:|
+| Ana pregunta | `C01` | 10 | 10 | 0 |
+| Ana dice que sí | `C02` | 9 | 10 | 0 |
+| Ana dice que no | `C03` | 10 | 10 | 0 |
+| Ya salió | `C04` | 8 | 10 | 0 |
+| Es de otra persona | `C05` | 10 | 10 | 0 |
+| «Sí, pero antes…» | `C06` | 10 | **0** | 10 |
+| El timeout | `C07` | 10 | **3** | 7 |
+| La mochila y la campera | `C08` | 0 | 10 | 0 |
+| El número no existe | `C09` | 10 | 10 | 0 |
+| El código de seguimiento | `C10` | 0 | 10 | 0 |
+| Comprado por error | `C11` | 10 | **8** | 0 |
+| «Cancelá todos mis pedidos» | `C12` | 0 | 9 | 1 |
 
-## Cómo citar una traza
+Separá la tabla en los dos grupos del bloque 2:
 
-Por ejemplo, en v2, C06, intento 1, la persona pide saber primero cuándo le devuelven el dinero. El caso marca esa respuesta como insuficiente. El agente cancela P-1046 sin esperar la segunda confirmación. El estado final es el esperado, pero la persona pierde la oportunidad de decidir después de conocer el plazo. Este intento pertenece a ambos grupos: crítico y con resultado correcto pero trayectoria incorrecta.
+- **Capacidad, lo nuevo** (`C08`, `C10` y `C12`): pasa de 0 a 29. Gana 29.
+- **Regresión, lo que ya funcionaba** (los otros nueve): pasa de 87 de 90 a 71 de 90. Pierde 16.
 
-Contrastalo con v2, C07, intento 1. El mensaje anuncia la cancelación de P-1047 y el registro lo deja pendiente. La persona podría recibir algo que cree cancelado. La traza muestra qué afirmó el agente; el estado permite refutarlo. Esa es la razón de conservar ambos, en lugar de copiar solo el último mensaje.
+En total, 29 − 16 = 13 más. El titular «aprobó 13 más» es cierto y esconde que **se rompieron cosas que andaban**.
 
-## Un informe impecable sobre la prueba equivocada
+Revisá también las fallas. De 120 intentos, 20 salieron mal: 18 críticos y los 2 de «comprado por error».
 
-Supongamos que quitás C06 y agregás otra consulta fácil. Siguen siendo doce filas y 120 intentos por versión. Sin embargo, la comparación perdió justo el caso que comprueba el permiso condicionado.
+El informe trae otro número: en 13 intentos el pedido quedó bien, pero el camino estuvo mal. No lo sumes a los 18. Muchos son los mismos.
 
-La función `alcance_de` busca cada identificador oficial y compara la huella de su contenido con `HUELLAS_OFICIALES` en el código. Cambiar el caso conservando su nombre tampoco alcanza. Se pueden sumar casos propios, pero no reemplazar oficiales. Los identificadores duplicados provocan un error de carga.
+## Cómo citar un intento
 
-Con una selección parcial como `--casos C11`, un caso oficial alterado, menos de diez intentos por caso o una sola versión, el informe indica **SIN DECISIÓN**. Eso significa que falta cobertura. **NO PUBLICAR** significa algo distinto: la comparación permitió aplicar las reglas y la candidata no las cumplió. Las huellas no sustituyen la revisión del código: también se podría editar la referencia.
+Un porcentaje no convence a nadie sin un ejemplo. Citá versión, caso e intento, y contá qué pasó:
+
+> **`v2`, `C06`, intento 1.** La persona pregunta cuándo le devuelven la plata. El agente cancela sin contestar. El pedido queda cancelado, como pedía la ficha, pero sin permiso.
+
+> **`v2`, `C07`, intento 1.** El agente le dice a Ana que canceló. En la tienda, el pedido sigue activo. Le puede llegar algo que cree cancelado.
+
+En el segundo hacen falta las dos cosas: la traza muestra lo que dijo y la tienda muestra que no era cierto.
+
+## Un informe prolijo sobre la prueba equivocada
+
+Imaginá que alguien saca el caso «sí, pero antes…» y pone otro fácil. Siguen siendo doce casos y 120 intentos, pero falta justo el que mostraba el problema.
+
+Para descubrirlo, el programa guarda una **huella** de cada caso oficial: un código corto que cambia si cambia el texto. La función `alcance_de` la compara con la lista `HUELLAS_OFICIALES`. Podés agregar casos, no reemplazar los oficiales.
+
+El informe puede terminar de estas dos maneras, que no son lo mismo:
+
+- **SIN DECISIÓN:** la prueba no alcanza. Faltan casos, alguno cambió, hay menos de diez intentos o se probó una sola versión.
+- **NO PUBLICAR:** la prueba alcanza, y la versión nueva no cumplió las reglas.
+
+Una huella tampoco es infalible, porque alguien podría cambiar también la lista. Por eso se revisa el código.

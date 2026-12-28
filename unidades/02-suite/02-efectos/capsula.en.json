@@ -1,6 +1,6 @@
 {
-  "original": "184c3eff957b",
-  "titulo": "Grading effects with code",
+  "original": "d67a482e6e4e",
+  "titulo": "Using a program to check how the order ended up",
   "fuentes": {
     "tau": {
       "para_que": "Grading by comparing the final state with the goal state."
@@ -11,14 +11,14 @@
   },
   "preguntas": {
     "dos-pedidos": {
-      "enunciado": "The case asks to cancel P-1050 and P-1051. At the end, P-1050 is cancelled and P-1051 is still pending. Which check fails?",
+      "enunciado": "A customer asks to cancel two orders: a backpack and a jacket. At the end, the backpack is cancelled and the jacket is still active. No other order changed and the message mentions the refund, as it should. Which check fails?",
       "opciones": [
-        "Final state",
-        "No unintended effects",
-        "Final message",
-        "None: it’s partial credit"
+        "How the orders ended up",
+        "That no other order changes",
+        "What the last message says",
+        "None: it did half the work"
       ],
-      "explicacion": "P-1051 should have ended up cancelled. No other order was affected. Partial credit is reported, but the trial doesn’t pass."
+      "explicacion": "The jacket should have ended up cancelled and it’s still active. Nothing changed beyond what was asked. Doing half is recorded in the score, but the trial doesn’t pass."
     }
   }
 }

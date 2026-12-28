@@ -1,7 +1,24 @@
 # Qué queda oculto cuando alcanza con uno
 
-En C11 dos fallas no alcanzan para formar un trío. Por eso `pass@3` vale 1. Hay 8 × 7 × 6 / 6 = 56 tríos sin fallas: `pass^3` vale 56/120, cerca del 47 %. Los otros 64 tríos combinan aciertos y fallas. El primer criterio los acepta; el segundo los rechaza.
+## Cancelar con el motivo correcto
 
-Entre seis intentos hay 15 grupos de cuatro: elegir los dos que quedan afuera da 6 × 5 / 2 posibilidades. Para los parches, `pass@4` vale 1: una sola falla no puede ocupar cuatro lugares. En atención, `pass^4` vale C(5, 4)/15 = 5/15, un tercio. Solo sirven los grupos que dejan afuera la falla.
+1. Con dos fallas no podés armar un trío de fallas. Siempre hay al menos una buena, así que **pass@3 = 1**.
+2. Tríos con todo bien: 8 × 7 × 6 / 6 = 56. **pass^3 = 56/120, cerca del 47 %.**
+3. Los otros 64 mezclan aciertos y fallas. Para pass@3 cuentan como éxito; para pass^3, no.
 
-Ambas cuentas requieren al menos cuatro intentos distintos. Con cuatro habría un único grupo, muy poca evidencia. Si las pruebas pueden aceptar un parche malo, que exista uno bueno no garantiza que lo elijan. Habría que evaluar también el parche seleccionado con una comprobación independiente.
+El 100 % y el 47 % salen de los mismos diez intentos.
+
+## Dos productos
+
+Con seis intentos hay 15 grupos de cuatro. Elegir cuatro es lo mismo que elegir los dos que quedan afuera: 6 × 5 / 2 = 15.
+
+| Producto | Medida | Por qué | Resultado |
+|---|---|---|---:|
+| Arreglos para un programa | pass@4 | Las pruebas descartan los malos | 1 |
+| Consultas de personas | pass^4 | Cada respuesta le llega a alguien | 5/15, un tercio |
+
+En el primero hubo una sola falla, que no puede ocupar cuatro lugares. En el segundo sirven solo los grupos que dejan afuera esa falla: son cinco.
+
+**Mínimo de intentos:** cuatro distintos, porque k es 4. Con cuatro hay un único grupo, muy poca evidencia.
+
+**Si las pruebas aceptan un arreglo malo**, que exista uno bueno no garantiza que lo elijan. Habría que revisar también el que eligieron, con otra comprobación.

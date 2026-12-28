@@ -1,25 +1,37 @@
 ---
-original: 6de4eca9c5ef
+original: 9354b3183f8c
 ---
-**Fictional case.** Two people, A and B, labelled 20 trials from the suite as pass or fail. A read the full trace with the rubric; B read only the conversation. We take A as the reference.
+**What this is for.** Before letting an automated judge decide alone, find out where it goes wrong. You compare its grades with a person’s on the same trials. That’s called **calibrating**.
+
+**Fictional case.** Two invented people, A and B, graded 20 of the agent’s trials. A **trial** is one run of a case by the agent. A looked at everything the agent did. B read only the conversation. A is the reference.
 
 ## The numbers {ejemplo}
 
-| Against A | Agreement | Kappa |
+| Compared with A | Agreement | Kappa |
 |---|---:|---:|
 | Person B | 90% | 0.79 |
-| Text-only judge | 60% | 0.12 |
+| Judge that only reads the message | 60% | 0.12 |
 
-In the block 7 practice, you’ll calibrate the judge that also receives the final state.
+**Kappa** is agreement after discounting what you’d get by chance. 1 means they always agree; 0 means no better than dealing out the grades at random.
 
-Agreement counts matches. Cohen’s **kappa** discounts the matches you’d expect by chance with the same proportions: 1 is perfect agreement and 0 is no better than chance.
+## Why 60% can be low
 
-## Work it out
+The judge that only reads the message passes almost everything: 19 of 20. A passes 11. Deal those grades out at random and they’d already agree 54.5% of the time:
 
-The text-only judge passes 19 of 20 trials; A passes 11. By chance they’d match 19/20 × 11/20 + 1/20 × 9/20 = 0.545 of the time. Observed agreement is 0.60. Kappa = (0.60 − 0.545) / (1 − 0.545) ≈ 0.12.
+19/20 × 11/20 + 1/20 × 9/20 = 0.545
 
-Now read the disagreements. The text-only judge passes the three false replies in C07. The judge with the state misses C06, C11 and C12, which are trajectory errors. B differs from A on two trials: in one B didn’t look at the tool calls, and in the other B missed that the customer had asked for the tracking code. ==When two people disagree, fix the rubric first.==
+The judge reached 0.60, barely more. Kappa measures that small gain:
+
+(0.60 − 0.545) / (1 − 0.545) ≈ 0.12
+
+## Read where they disagree
+
+That judge passed three false replies like Ana’s: they said the order was cancelled and it was still active.
+
+B was wrong twice too. Once, B didn’t see that the agent skipped looking at the order before cancelling. The other time, B missed that the customer wanted the tracking code.
+
+==When two people disagree, clarify the rubric first.==
 
 ## Takeaway {llevarte}
 
-Calibrate every judge against people before trusting it. Recalibrate whenever the rubric or the model changes.
+Compare every judge with people before you trust it. Do it again when you change the rubric or the model.

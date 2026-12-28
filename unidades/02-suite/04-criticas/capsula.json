@@ -14,9 +14,9 @@
     {
       "id": "a-o-b",
       "tipo": "abierta",
-      "enunciado": "Se prueban dos candidatas. A aprueba el 95 % de los intentos con dos fallas críticas. B aprueba el 88 % sin ninguna. ¿Cuál descartás y qué falta saber para publicar la otra?",
-      "respuesta_modelo": "Descarto A por sus dos fallas críticas. B queda pendiente. Verificaría que se comparó con la versión publicada en los 12 casos oficiales intactos, con al menos 10 intentos por caso. B debe aprobar al menos el 90 % en cada caso de regresión, igualar o superar la tasa general de la publicada y costar por tarea como máximo 1,25 veces lo que cuesta la publicada.",
-      "explicacion": "El 88 % es global. B podría alcanzar el 90 % en cada regresión y fallar más en casos de capacidad. Aun así, si la publicada aprueba el 95 %, B pierde por tasa. Si la publicada aprueba el 85 % pero el costo por tarea de B es 1,26 veces el de la publicada, B excede el presupuesto."
+      "enunciado": "Dos versiones nuevas quieren reemplazar a la que atiende hoy. La primera aprueba el 95 % de los intentos, pero tuvo dos fallas críticas. La segunda aprueba el 88 % y no tuvo ninguna. ¿Cuál descartás ya? ¿Qué te falta saber para publicar la otra? Usá la regla para publicar de esta lección.",
+      "respuesta_modelo": "Descarto la primera por sus dos fallas críticas. La segunda queda pendiente. Me falta comprobar que se la comparó con la versión publicada en los 12 casos originales, con al menos 10 intentos por caso. También que apruebe al menos el 90 % en cada caso de regresión, que en total apruebe lo mismo o más que la publicada y que cueste por tarea como máximo 1,25 veces lo que cuesta esa versión.",
+      "explicacion": "El 88 % es un promedio de todos los casos. La segunda podría llegar al 90 % en cada caso de regresión y fallar más en los de capacidad. Aun así, si la publicada aprueba el 95 %, la segunda no alcanza. Y si la publicada aprueba el 85 % pero la segunda cuesta por tarea 1,26 veces lo que cuesta la publicada, se pasa del presupuesto."
     }
   ]
 }

@@ -1,19 +1,19 @@
 {
-  "original": "6da7bb0d6a46",
-  "titulo": "Repeating trials and comparing versions",
+  "original": "8596f7d82b98",
+  "titulo": "Three customers in a row",
   "fuentes": {
     "evals": {
-      "para_que": "Definitions of task, trial, transcript and outcome, with the flight-booking example."
+      "para_que": "What an eval is, why to run one before release and the example of the agent that says it booked a flight."
     },
     "tau": {
-      "para_que": "Grading by the final database state and measuring consistency with pass^k."
+      "para_que": "Comparing how the system ended up with how it should have, and using pass^k to measure whether the agent gets it right every time."
     }
   },
   "preguntas": {
     "pass-2": {
-      "enunciado": "An agent succeeds on 80% of trials for C02. What pass^2 would you expect, and what does it mean?",
-      "respuesta_modelo": "0.8 × 0.8 = 0.64. If two customers ask for the same thing, there’s a 64% chance that it works for both.",
-      "explicacion": "With independent trials, pass^k is the per-trial rate raised to the power k, and it drops quickly as k grows."
+      "enunciado": "Another agent gets 8 out of every 10 trials right. Two customers write in, one after the other. Out of 100 groups of two, on average, in how many does it go well for both? Work it out one person at a time.",
+      "respuesta_modelo": "In 64. It goes well for the first person in 80 groups. Out of those 80, also for the second in 8 out of every 10: 64.",
+      "explicacion": "- **If you got 64:** correct. The short sum is 0.8 × 0.8 = 0.64. With two trials it’s called **pass^2**.\n- **If you got 80:** you counted only the first person.\n- **If you got 60:** you took away 20 twice. The second time you take 2 out of every 10 of the 80, which is 16."
     }
   }
 }

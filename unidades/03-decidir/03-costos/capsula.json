@@ -1,6 +1,6 @@
 {
   "id": "decidir/03",
-  "titulo": "Costo y tiempo por éxito",
+  "titulo": "Costo por éxito",
   "version": "0.1.0",
   "estado": "publicada",
   "minutos": 3,
@@ -14,9 +14,9 @@
     {
       "id": "por-exito",
       "tipo": "abierta",
-      "enunciado": "Una versión cuesta USD 0,006 por tarea y aprueba la mitad. Otra cuesta 0,009 y aprueba el 90 %. ¿Cuál es más barata por éxito?",
-      "respuesta_modelo": "La segunda: 0,009 / 0,9 = 0,010 por éxito, contra 0,006 / 0,5 = 0,012.",
-      "explicacion": "El costo por éxito es el costo por tarea dividido por la tasa de aprobación."
+      "enunciado": "Una versión cuesta 0,006 dólares por intento y le sale bien la mitad. Otra cuesta 0,009 y le sale bien el 90 %. ¿Con cuál pagás menos por cada pedido bien resuelto? Pista: dividí el costo por la parte que sale bien.",
+      "respuesta_modelo": "Con la segunda. 0,009 / 0,9 = 0,010 dólares por acierto. La primera da 0,006 / 0,5 = 0,012.",
+      "explicacion": "La primera parece más barata, pero pagás dos intentos por cada acierto. Costo por acierto = costo por intento dividido por la parte que sale bien."
     }
   ]
 }

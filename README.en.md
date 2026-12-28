@@ -2,9 +2,13 @@
 
 [Español](README.md) · A [Paths To](https://pathsto.org) shortcut
 
-Published. No one has reviewed it yet; if you find a mistake, let us know.
+Published. No one has reviewed it yet; if you find a mistake, please report it.
 
-How do you know whether an agent did what it says, and whether a new version is ready to release? Agent evals are tests that compare what an agent said with what it did and with the state it left behind. The shortcut has 12 blocks for beginners. Practice time varies with the exercise and your experience. Block 1 is a 15-minute introduction with no code. The rest builds and runs an evaluation suite on two simulated versions of a fictional shop agent that cancels orders only after confirmation, and ends with a justified release decision.
+Ana asks a shop’s agent to cancel her order. The agent replies “Done, I’ve cancelled your order.” Three days later, the parcel arrives anyway.
+
+How do you find out about a mistake like that before Ana does? With an **eval**: a test that gives the agent a situation and compares what should have happened with what really happened. An **agent** is a program that uses artificial intelligence to read what people write, reply and do things, such as cancelling an order.
+
+The shortcut has 12 blocks for beginners. The first is an introduction with no code that takes 15 minutes to read, built on Ana’s story. In the others you put together and run a group of tests on two simulated versions of that made-up shop’s agent, and at the end you use the evidence to decide whether the new one is ready to release. Practice time varies.
 
 - **To read straight through:** [curso.en.md](curso.en.md) ([Spanish](curso.md)).
 - **To practise:** [practicas.en.md](practicas.en.md), then [soluciones.en.md](soluciones.en.md).
@@ -18,7 +22,7 @@ Python 3.10 or later. No installs, accounts, paid APIs, Docker or database. Node
 cd shortcuts_agent_evals
 if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
   python3 suite/ejecutar.py --salida "$dir"   # v1 against v2, 12 cases × 10 trials
-  python3 suite/calibrar.py --trazas           # unlabeled samples for practice
+  python3 suite/calibrar.py --trazas           # unlabelled samples for practice
   python3 -m unittest discover -s suite/pruebas   # 48 tests
 else
   echo "Could not create the private folder; stop here." >&2

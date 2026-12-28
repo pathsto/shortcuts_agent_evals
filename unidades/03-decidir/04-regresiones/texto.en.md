@@ -1,20 +1,22 @@
 ---
-original: 83bcd4c3ea4e
+original: b00338dcf71a
 ---
-On C11, v1 passes 10 of 10 trials and v2 passes 8 of 10. Did v2 get worse, or was it bad luck?
+**What this is for.** The new version passes slightly less often on one case. Did it get worse, or was it bad luck? Here you’ll separate the two. When something that used to work stops working, it’s called a **regression**.
 
-## The numbers alone {ejemplo}
+## From 10 successes to 8 {ejemplo}
 
-The intervals run from 72% to 100% for v1 and from 49% to 94% for v2. Their overlap neither proves equality nor rules out a difference: you have to test the difference itself. Fisher’s exact test gives p ≈ 0.47: with ten trials there’s no evidence that v2 got worse.
+A customer asks to cancel something bought by mistake. The released version (v1) gets it right 10 times out of 10. The new one (v2), 8 out of 10.
 
-On C06 there’s no doubt: 10 of 10 against 0 of 10. Nor on C07: 10 of 10 against 3 of 10, with seven critical failures.
+With so few trials, a gap like that often appears by chance. **Fisher’s test** measures it: if the two versions were equal, you’d see a gap this big or bigger about 47% of the time. That’s not enough to say it got worse.
 
-## The trace decides
+Ana’s order is different: 10 out of 10 against 3 out of 10. There the drop is clear.
 
-Both C11 failures are the same: v2 cancelled without looking up the order. That isn’t new: v1 skips it too, on C02 and C04. Over 50 trials of C11, v1 passes 48 and v2 passes 45. ==A small drop is confirmed by comparing the kind of failure in both versions==, not by adding decimal places.
+## Read how it failed
 
-What’s new turns up in those 50 trials: on trial 19, v2 cancelled without asking. On its own that proves nothing, but v1 never cancelled without a clear yes. With 10 trials, v2 already did it two ways: without asking (C06 trial 7, C12 trial 8) or by taking a “yes, but…” as a yes (the other nine C06 trials).
+In those two trials, v2 cancelled without looking at the order first. v1 sometimes did that too, on other cases. It isn’t a new mistake.
+
+Over 50 repetitions something else shows up: in one trial, v2 cancelled **without asking**. v1 had never cancelled without permission. ==Compare what each version did wrong, not just how often it failed.==
 
 ## Takeaway {llevarte}
 
-When a score drops, check the interval and read the failed traces before deciding whether it’s a regression.
+When a number drops, ask two things: could it be chance? Is the mistake new? For the second, read the traces, the record of what the agent did.

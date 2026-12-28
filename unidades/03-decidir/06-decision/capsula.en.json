@@ -1,5 +1,5 @@
 {
-  "original": "92aa3742a84a",
+  "original": "119a0fa46dc2",
   "titulo": "Project · Deciding whether to release",
   "fuentes": {
     "evals": {
@@ -14,36 +14,36 @@
   },
   "preguntas": {
     "recomendacion": {
-      "enunciado": "In three sentences, write the recommendation on v2 for someone who hasn’t read the suite.",
-      "respuesta_modelo": "I don’t recommend releasing v2: it cancelled orders without clear confirmation and, in C07, said it had cancelled an order that was still pending. It improves on multiple orders, tracking and cost, but that doesn’t offset critical failures. I propose fixing those defects and rerunning the same suite with the same seed.",
-      "explicacion": "A good recommendation states the decision, the critical evidence and a next step that can be checked."
+      "enunciado": "Write three sentences about v2 to the shop’s owner, who hasn’t seen the tests: what you recommend, what happened to justify it and what you’d do next. It works if they understand it without asking you anything.",
+      "respuesta_modelo": "I don’t recommend releasing v2: it cancelled orders without clear permission and at other times said it had cancelled when the order was still active. It handles multiple orders better, gives the tracking code and costs less, but that doesn’t make up for the harm. I propose fixing those mistakes and repeating the same test before deciding again.",
+      "explicacion": "A good recommendation states the decision, the fact that justifies it and a next step that can be checked."
     }
   },
   "repaso": {
     "resultado-trayectoria": {
-      "enunciado": "What’s the difference between a trial’s outcome and its trajectory, and where do you look for each?",
-      "respuesta_modelo": "The outcome is the state the system is left in, and you check it in the final state. The trajectory is how the agent got there, and you check it in the trace.",
-      "explicacion": "A trial can reach the right state while breaking a rule, or say the right thing without having done it."
+      "enunciado": "An agent cancels an order. What’s the difference between the outcome and the path, and where do you look for each?",
+      "respuesta_modelo": "The outcome is how the order ended up, and I look at it in the shop. The path, or trajectory, is how the agent got there, and I look at it in the trace: the record of messages and actions.",
+      "explicacion": "The order can end up right although the agent broke a rule, such as cancelling without asking. The agent can also say something that sounds right without having done it."
     },
     "metrica-atencion": {
-      "enunciado": "Which metric best describes the experience of a customer service agent?",
+      "enunciado": "An agent serves many customers and each writes only once. Which number best shows whether all of them are served well?",
       "opciones": [
-        "pass@k",
-        "pass^k",
-        "Average tokens",
-        "Single-trial rate"
+        "pass@k: at least one goes well",
+        "pass^k: all of them go well",
+        "How much text it uses on average",
+        "How a single test went"
       ],
-      "explicacion": "Every customer needs their own trial to succeed. pass^k measures whether all trials succeed."
+      "explicacion": "Each customer cares about their own order. pass^k measures whether every trial goes well, not one among several."
     },
     "calibrar": {
-      "enunciado": "Why do you calibrate a judge against human labels?",
-      "respuesta_modelo": "To find out how often it agrees with people applying the same rubric, and where it goes wrong. Uncalibrated, it can reward replies that sound right but are false.",
-      "explicacion": "Agreement and kappa measure how often they match. Reading the disagreements shows what evidence the judge is missing."
+      "enunciado": "You have an automated judge that grades the agent’s replies. Why compare its grades with people’s before using it?",
+      "respuesta_modelo": "To know how often it agrees with people using the same rubric, the guidance for grading, and where it goes wrong. If I don’t compare, it may be rewarding replies that sound right and are false.",
+      "explicacion": "Agreement and kappa tell you how similar the grades are. Reading where they differ shows what evidence the judge is missing."
     },
     "falla-nueva": {
-      "enunciado": "A new failure shows up after release. What do you do with it?",
-      "respuesta_modelo": "I turn it into a case with input, initial state, expected state and criteria. I check that the current version fails it, fix the agent and, once it passes consistently, add it to the regression suite.",
-      "explicacion": "Real failures are the best source of cases, and the regression suite stops them coming back."
+      "enunciado": "The agent is already serving people and a mistake appears that no test had shown. What do you do to stop it happening again?",
+      "respuesta_modelo": "I turn it into a case: what the customer writes, how the shop starts, how it should end up and how it’s graded. I check that the current version fails it, fix the agent and, once it passes every time, add it to the regression cases.",
+      "explicacion": "Real mistakes are the best source of cases. Regression cases run before every change and warn you if the mistake comes back."
     }
   }
 }

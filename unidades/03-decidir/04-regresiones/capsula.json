@@ -1,6 +1,6 @@
 {
   "id": "decidir/04",
-  "titulo": "¿Regresión o ruido?",
+  "titulo": "¿Empeoró o fue casualidad?",
   "version": "0.1.0",
   "estado": "publicada",
   "minutos": 3,
@@ -22,9 +22,9 @@
     {
       "id": "entorno",
       "tipo": "abierta",
-      "enunciado": "La v2 baja de 10/10 a 9/10 en un caso. La traza fallida muestra que la herramienta de la tienda no respondió por un problema del entorno de prueba, y el agente lo informó bien. ¿Es una regresión?",
-      "respuesta_modelo": "No es del agente: es ruido del entorno. Lo registro, arreglo el entorno y vuelvo a correr. Si el agente hubiera respondido mal a esa falla, sí sería un problema suyo.",
-      "explicacion": "Las fallas del entorno contaminan la medición. La traza muestra de quién fue el error."
+      "enunciado": "La versión nueva baja de 10 a 9 aciertos en un caso. Leés el intento que falló: la computadora donde corría la prueba se cortó, la tienda no respondió y el agente avisó, bien, que no había podido cancelar. ¿Empeoró el agente? ¿Qué hacés?",
+      "respuesta_modelo": "No empeoró: el problema fue del lugar donde corría la prueba. Lo anoto, lo arreglo y repito la prueba. Si el agente hubiera dicho «Listo, cancelé tu pedido» sin comprobarlo, ahí sí sería un error suyo.",
+      "explicacion": "Un corte del entorno de prueba ensucia la medición. El registro del intento muestra de quién fue el error."
     }
   ]
 }

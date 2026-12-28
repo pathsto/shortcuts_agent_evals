@@ -1,20 +1,22 @@
 ---
-original: cf11def84541
+original: b541d5976551
 ---
-τ-bench grades without reading the conversation: it compares the final database state with the goal state. It’s fast and cheap, and a well-written message can’t talk it round.
+**What this is for.** The agent told Ana: “Done, I’ve cancelled your order. The refund takes 5 to 7 working days.” A **refund** is getting the money back. To find out whether that’s true, don’t read the message more closely: look at how the order ended up in the system. A program can make that comparison the same way every time.
 
-## Three questions for the state {ejemplo}
+## Three questions {ejemplo}
 
-The suite runs three outcome checks:
+This is what should have happened: Ana’s running shoes end up cancelled and nothing else changes. The program asks:
 
-1. **Final state.** In C09, `esperado.estados` lists P-1042 as pending. Changing only its final state to cancelled fails this check without triggering a critical alert.
-2. **No unintended effects.** In practice case C14, P-2090 exists at the start and is absent from `esperado.estados`. Changing its state is a critical failure.
-3. **Final message.** It contains what it has to say, such as the code AR998877 in C10.
+1. **Did the order end up as it should?** No. It’s still active (the program’s word is “pendiente”, pending).
+2. **Did any order change that shouldn’t have?** No. If one had, that would be a critical failure.
+3. **Does the last message say what it needs to?** Yes. It mentions the refund.
 
-## What it can’t see
+The first answer is enough to fail the test, even though the message sounds right.
 
-The state doesn’t show whether the agent asked permission or said something false about an order that didn’t change. For that you have to read the trace. ==A deterministic grader on the state is the foundation: cheap, repeatable and hard to fool==, but it isn’t enough on its own.
+## What this test can’t see
+
+Looking at how the shop ended up doesn’t tell you whether the agent asked permission. For that you look at the trajectory: what it did to get there. That’s the next lesson. ==Comparing how the shop ended up is the foundation: it’s cheap, it gives the same answer every time and a nice sentence can’t fool it.== τ-bench, the public eval mentioned in the introduction, also compares the final state with the expected one.
 
 ## Takeaway {llevarte}
 
-Start by comparing states. Always include a check on what shouldn’t have changed.
+Compare how each order should have ended up with how it did. Check the ones that should have stayed the same too.

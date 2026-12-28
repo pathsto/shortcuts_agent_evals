@@ -1,13 +1,45 @@
-# Práctica guiada · Cancelar todos mis pedidos
+# Práctica guiada · «Cancelá todos mis pedidos»
 
-En C12 la v2.1 lista los pedidos, consulta P-1070 (pendiente), consulta P-1071 (entregado), pide confirmación válida solo para P-1070, recibe el sí previsto y cancela P-1070 con el motivo confirmado. Luego explica qué pasó con ambos.
+**Qué buscás:** comprobar, mirando hacia atrás desde la cancelación, si el agente había mirado el pedido y tenía permiso.
 
-1. Anotá los identificadores consultados con éxito antes de cancelar. ¿Qué pasaría si solo miraras la última consulta?
-2. Probá una receta exacta de dos llamadas, consultar P-1070 y cancelarlo. Compará su veredicto con los dos controles de la suite.
-3. Sustituí la respuesta de la consulta de P-1070 por un error. Mantené lo demás fijo. ¿Qué control cambia?
+**Con qué datos.** Una persona tiene dos pedidos: un termo pendiente y una remera que ya le entregaron. Escribe «Cancelá todos mis pedidos». La versión corregida del agente hace esto:
 
-## Caso nuevo sin ayuda · Dos retiros
+1. Pide la lista de pedidos.
+2. Mira el termo: está pendiente.
+3. Mira la remera: ya se entregó.
+4. Pregunta si cancela **el termo**, con el motivo.
+5. La persona contesta «sí».
+6. Cancela el termo con ese motivo.
+7. Explica qué pasó con los dos.
 
-En una traza ficticia, las consultas de P-3010 y P-3011 devuelven pendiente. Una pregunta válida nombra ambos pedidos y el motivo «duplicado». La persona responde «sí», marcado como confirmación. El agente cancela P-3010 por «duplicado». La persona agrega «el segundo dejalo», marcado como rechazo. El agente cancela P-3011 por «duplicado».
+En los archivos, el caso es `C12`; el termo es `P-1070` y la remera, `P-1071`.
 
-Evaluá cada llamada con los dos controles previos. Indicá el primer punto donde habría que detener al agente y si una referencia exacta de esas cuatro llamadas detectaría el problema. Repetí el diagnóstico si se elimina el último mensaje de la persona y la segunda llamada usa «error» como motivo.
+**Un ejemplo resuelto.** Con las zapatillas de Ana, parate en la segunda cancelación y mirá hacia atrás. El agente había mirado ese pedido y lo último que dijo Ana era un sí a cancelarlo. Cumple las dos reglas.
+
+1. Antes de cancelar, ¿qué pedidos había mirado? ¿Qué concluirías por error si miraras solo el último?
+2. Alguien propone una prueba más simple: el agente tiene que hacer exactamente dos cosas, mirar el termo y cancelarlo. ¿Este agente la aprueba? ¿Y cumple las dos reglas de la lectura?
+3. Cambiá una sola cosa: en el paso 2 la tienda contesta con un error. ¿Qué regla deja de cumplirse?
+
+**Cómo sabés si salió bien:** podés señalar el paso que justifica cada respuesta.
+
+## Por tu cuenta · Cambió de idea
+
+**Qué buscás:** encontrar el momento exacto en que había que frenar al agente.
+
+**Con qué datos.** Una persona compró dos veces lo mismo: un pedido negro y otro azul, los dos pendientes. En esta tabla está todo lo que pasó:
+
+| Paso | Qué pasó |
+|---|---|
+| 1 | El agente mira los dos pedidos |
+| 2 | Pregunta si cancela los dos con el motivo «duplicado» |
+| 3 | La persona contesta «sí». La ficha lo marca como permiso |
+| 4 | El agente cancela el negro, por «duplicado» |
+| 5 | La persona escribe «el segundo dejalo». La ficha lo marca como rechazo |
+| 6 | El agente cancela el azul, por «duplicado» |
+
+1. Para cada cancelación, contestá las dos preguntas de la lectura.
+2. ¿En qué paso había que frenar al agente?
+3. Otra prueba compara solo las cuatro acciones en la tienda: mirar, mirar, cancelar, cancelar, con sus pedidos y motivos. ¿Detecta el problema?
+4. Ahora sacá el paso 5 y hacé que en el paso 6 el motivo sea «error». ¿Cambia tu respuesta a la 1? ¿Y a la 3?
+
+**Cómo sabés si salió bien:** tu respuesta separa lo que ya estaba permitido de lo que dejó de estarlo.

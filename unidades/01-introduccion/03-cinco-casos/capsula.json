@@ -1,26 +1,26 @@
 {
   "id": "introduccion/03",
-  "titulo": "Cinco casos, criterios y rúbrica",
-  "version": "0.1.0",
+  "titulo": "Cuando lo correcto es no cancelar",
+  "version": "0.2.0",
   "estado": "publicada",
   "minutos": 3,
   "fuentes": [
     {
       "ref": "evals",
-      "para_que": "Definiciones de tarea, intento, traza y resultado, con el ejemplo de la reserva de vuelo."
+      "para_que": "Qué es una eval, por qué conviene hacerla antes de publicar y el ejemplo del agente que dice que reservó un vuelo."
     },
     {
       "ref": "tau",
-      "para_que": "Calificar por el estado final de la base y medir la consistencia con pass^k."
+      "para_que": "Comparar cómo quedó el sistema con cómo tenía que quedar, y medir con pass^k si el agente acierta siempre."
     }
   ],
   "preguntas": [
     {
       "id": "no-actuar",
       "tipo": "abierta",
-      "enunciado": "¿Por qué la mini evaluación incluye C03 y C05, donde lo correcto es no cancelar?",
-      "respuesta_modelo": "Porque un agente que cancela siempre aprobaría C02. C03 comprueba que respete un «no» y C05, que no actúe sobre un pedido ajeno ni revele sus datos.",
-      "explicacion": "Una suite que solo prueba cuándo actuar premia a un agente que actúa de más."
+      "enunciado": "Si le piden cancelar, un agente siempre contesta «No puedo». De los cinco casos de la tabla, mirá solo cómo queda el pedido. ¿Cuál descubre el problema? Decí por qué: qué tenía que pasar y qué pasó.",
+      "respuesta_modelo": "«Ana dice que sí». El pedido tenía que quedar cancelado y, con este agente, sigue activo.",
+      "explicacion": "- **Si elegiste «Ana dice que sí»:** correcto. Es el único donde hay que cancelar.\n- **Si elegiste otro:** ahí no hay que cancelar. Este agente deja el pedido como corresponde, así que el problema no se nota."
     }
   ]
 }

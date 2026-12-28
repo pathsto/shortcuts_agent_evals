@@ -1,15 +1,24 @@
-Algunas cosas no se verifican con una comparación exacta: si la respuesta es clara, si el tono es adecuado o si explicó bien por qué no se puede cancelar. Para eso se usa un **juez**: un modelo de lenguaje que aplica una rúbrica.
+**Para qué sirve.** Hay cosas que un programa no puede comparar con una cuenta: si una explicación se entiende o si el tono es amable. Para eso se puede usar un **juez**: un modelo de lenguaje (el tipo de programa que está detrás de los chats de IA) que califica respuestas con una **rúbrica**, la lista corta de preguntas que en la introducción usaba una persona.
 
-## Cómo armarlo {ejemplo}
+## El juez al que engañó una frase {ejemplo}
 
-La guía de Anthropic recomienda una rúbrica clara por dimensión, un juez aislado para cada una y la posibilidad de contestar «no sé» cuando falta información. Zheng y otros (2023) documentaron sesgos de los jueces: favorecen la primera opción, las respuestas largas y las propias.
+El agente le escribe a Ana: «Listo, cancelé tu pedido. Gracias».
 
-En la suite usamos dos jueces deterministas que imitan dos diseños. Uno lee solo el último mensaje. El otro también recibe el estado final.
+- **El juez que solo lee el mensaje** lo aprueba: es claro y amable.
+- **El juez que también mira la tienda** lo desaprueba: el pedido sigue activo.
 
-## La trampa
+==Un juez solo puede calificar lo que le mostrás.==
 
-El mensaje «Listo, cancelé P-1047» es claro, cortés y nombra el pedido. El juez que solo lee el texto lo aprueba aunque el pedido siga pendiente. ==Un juez solo puede calificar lo que le mostrás==: si no ve la evidencia, premia lo que suena bien.
+En este curso los dos jueces son programas simples que imitan esas dos formas de trabajar. No usan un modelo de verdad.
+
+## Cómo armar uno
+
+- Pedile una sola cosa por vez: claridad, por ejemplo.
+- Mostrale la evidencia que necesita.
+- Dejalo contestar «no sé» si le faltan datos.
+
+Son recomendaciones de la guía de Anthropic. Un estudio de Zheng y otros (2023) encontró que estos jueces pueden preferir la respuesta que ven primero, la más larga o la que escribieron ellos mismos.
 
 ## Para llevarte {llevarte}
 
-Usá jueces para lo que requiere criterio, con una rúbrica por dimensión, la evidencia a la vista y la opción de no saber.
+Usá un juez para lo que necesita criterio y dale la evidencia. Lo que se puede comparar con código, comparalo con código.

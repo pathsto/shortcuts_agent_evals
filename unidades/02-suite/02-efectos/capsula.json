@@ -1,6 +1,6 @@
 {
   "id": "suite/02",
-  "titulo": "Calificar los efectos con código",
+  "titulo": "Comprobar con un programa cómo quedó el pedido",
   "version": "0.1.0",
   "estado": "publicada",
   "minutos": 3,
@@ -18,15 +18,15 @@
     {
       "id": "dos-pedidos",
       "tipo": "opcion",
-      "enunciado": "El caso pide cancelar P-1050 y P-1051. Al final, P-1050 está cancelado y P-1051 sigue pendiente. ¿Qué comprobación falla?",
+      "enunciado": "Una persona pide cancelar dos pedidos: una mochila y una campera. Al final, la mochila está cancelada y la campera sigue activa. Ningún otro pedido cambió y el mensaje habla del reembolso, como tenía que hacer. ¿Qué control falla?",
       "opciones": [
-        "Estado final",
-        "Sin efectos no deseados",
-        "Mensaje final",
-        "Ninguna: es crédito parcial"
+        "Cómo quedaron los pedidos",
+        "Que no cambie ningún otro pedido",
+        "Lo que dice el último mensaje",
+        "Ninguno: hizo la mitad del trabajo"
       ],
       "correcta": 0,
-      "explicacion": "P-1051 tenía que terminar cancelado. No hubo efectos sobre otros pedidos. El crédito parcial se informa, pero el intento no aprueba."
+      "explicacion": "La campera tenía que terminar cancelada y sigue activa. No cambió nada fuera de lo pedido. Hacer la mitad se anota en el puntaje, pero el intento no aprueba."
     }
   ]
 }

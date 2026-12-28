@@ -1,6 +1,6 @@
 {
   "id": "suite/06",
-  "titulo": "Integración · Calibrar el juez con personas",
+  "titulo": "Integración · Comparar las notas automáticas con las de personas",
   "version": "0.1.0",
   "estado": "publicada",
   "minutos": 3,
@@ -22,9 +22,9 @@
     {
       "id": "rol-juez",
       "tipo": "abierta",
-      "enunciado": "Volvé a los 20 intentos de la tienda. ¿Qué papel le darías al juez con acceso al estado final?",
-      "respuesta_modelo": "Coincidió con A en 17 de 20 intentos. Lo usaría como apoyo y mantendría los controles de trayectoria para C06, C11 y C12. El juez recibe la traza, pero no comprueba si el cliente autorizó la cancelación.",
-      "explicacion": "También cambian las reglas y los umbrales de los dos jueces, así que la comparación no permite aislar el efecto de ver el estado final. En C12, agregar la pregunta de confirmación y el sí del cliente cambia el veredicto de la suite y deja las cinco notas intactas."
+      "enunciado": "El juez que mira el mensaje y también cómo quedó la tienda coincidió con la persona A en 17 de 20 intentos. En los otros 3 aprobó cosas que A rechazó: un «sí, pero…» tomado como permiso, un pedido cancelado sin mirarlo antes y otro cancelado sin preguntar. ¿Lo dejarías decidir solo? ¿Qué trabajo le darías?",
+      "respuesta_modelo": "No lo dejaría decidir solo. Lo usaría como ayuda para ver si el mensaje es claro y verdadero. Para saber si el agente miró el pedido y tuvo permiso, mantendría los controles hechos con código, porque los tres errores del juez son de ese tipo.",
+      "explicacion": "Este juez recibe el registro completo, pero no revisa si la persona autorizó la cancelación. Además, los dos jueces usan reglas y mínimos distintos, así que esta comparación no permite saber cuánto ayuda, por sí solo, ver cómo quedó la tienda."
     }
   ]
 }

@@ -1,18 +1,28 @@
 ---
-original: 2269ef229809
+original: 57feb0097caf
 ---
-There are two ways to check a trajectory. One compares the full list of tool calls with the expected list. The other checks only the rules that must never be broken.
+**What this is for.** Two orders can end up equally cancelled: one with the customer’s permission and one without. To tell them apart you go back to the **trace**: the step-by-step record of the messages and of what the agent did in the shop’s system.
 
-## Three levels of strictness {ejemplo}
+## One rule, many paths {ejemplo}
 
-Google’s Agent Development Kit offers three ways to compare calls: **exact** (the same list in the same order), **in order** (the expected calls appear in that order, even with others in between) and **any order**.
+Someone asks: “Cancel all my orders.”
 
-In C12, an agent that lists the orders first and one that looks up each order may both be right. Exact matching would reject one of them.
+- One agent asks for the list of orders first and then looks up each one.
+- Another looks up each order straight away.
 
-## Policy rules
+Both can be right. If the test demands an exact list of steps, it fails one of them for no good reason.
 
-The suite checks rules, not recipes: ==every cancel call must follow a lookup of the same order and an explicit yes to a question that names the cancellation, the order and the reason==. The confirm rule comes from τ-bench’s retail policy. Mentioning the order without asking, or asking without the reason, isn’t enough. A retry after a timeout doesn’t need another confirmation, because the customer’s last turn is still the yes.
+Google’s agent kit lets you choose how strict to be: the same exact steps, the key steps in order, or the key steps in any order.
+
+## What the shop requires
+
+Before every cancellation, the agent must have done two things:
+
+1. Looked up that order.
+2. Asked whether to cancel it, naming the order and the reason, and received a yes.
+
+==Check the rules that protect the customer and leave the rest of the path open.== A “yes” to “Do you need an invoice?” doesn’t authorise a cancellation. The confirmation rule is modelled on τ-bench’s shop policy.
 
 ## Takeaway {llevarte}
 
-Write the trajectory as rules that protect the customer. Leave the rest of the path open.
+Write rules that look after the customer, not a recipe of exact steps.

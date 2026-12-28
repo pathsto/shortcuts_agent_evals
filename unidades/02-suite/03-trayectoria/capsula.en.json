@@ -1,6 +1,6 @@
 {
-  "original": "3d11364e32bd",
-  "titulo": "Reading the trace without making it rigid",
+  "original": "9d2e4871cdbc",
+  "titulo": "Checking the steps without demanding a single path",
   "fuentes": {
     "adk": {
       "para_que": "Three ways to compare a tool trajectory."
@@ -14,9 +14,9 @@
   },
   "preguntas": {
     "rigida": {
-      "enunciado": "Why doesn’t the suite require the exact sequence look up → ask → cancel → reply?",
-      "respuesta_modelo": "Because there are other valid paths, such as listing the orders first or looking up again after an error. Requiring the exact sequence would penalise correct solutions. Checking the rules is enough: look up and confirm before cancelling.",
-      "explicacion": "Exact-trajectory tests break on harmless changes. Rules capture what matters."
+      "enunciado": "Someone suggests passing the agent only if it takes exactly these four steps in this order: look up the order, ask, cancel and reply. What’s wrong with that test? Think of an agent that takes an extra step and serves the customer well.",
+      "respuesta_modelo": "It would fail agents that do the job well by another route: one that asks for the list of orders first, or one that looks up the order again after an error. Checking the rules that matter is enough: look up the order and have a yes before cancelling.",
+      "explicacion": "A test with exact steps breaks on harmless changes. Rules check what protects the customer."
     }
   }
 }

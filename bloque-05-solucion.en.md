@@ -1,14 +1,24 @@
 ---
-original: 5f8a3fae5371
+original: f4e6a3714769
 ---
-# Three attempts · Count each attempt once
+# Three trials · Count each one once
 
-A scores 8/8, passes and triggers no veto. B scores 7/8 and fails without a veto. C scores 6/8, fails and triggers a veto. The mean is (1 + 0.875 + 0.750) / 3 = 0.875. One attempt out of three passes. Two failed critical checks belong to a single critical attempt.
+| Trial | Score | Does it pass? | Veto? |
+|---|---:|---|---|
+| A | 8/8 = 1 | Yes | No |
+| B | 7/8 = 0.875 | No | No |
+| C | 6/8 = 0.750 | No | Yes |
 
-Fixing the claim raises C to 7/8 and the mean to 2.75/3 ≈ 0.917. The privacy failure remains. There's still one pass and one critical attempt. The sample helps locate the harm. It's too small for a release decision.
+The average is (1 + 0.875 + 0.750) / 3 = 0.875. One out of three passes. C fails two critical checks, but it’s a single critical trial.
 
-## Library · The distribution matters
+If you fix the false claim, C goes up to 7/8 and the average to 2.75/3 ≈ 0.917. But it still shows another person’s details. There’s still one pass and one critical trial. Three trials help you find the harm, not decide on a release.
 
-The overall pass rate rises from 108/120 = 90% to 114/120 = 95%. The cost ratio of 1.20 is within the 1.25 limit and there are no critical failures. The verdict is still **do not release**. The first case scores 8/10 = 80%. Pooling the two cases would give 18/20 = 90% and conceal the shortfall in one of them.
+**If your answer was “it improved, so we can release it”:** the number went up, but the veto is still there.
 
-At 9/10 each, both cases meet the minimum and all other requirements remain satisfied. The automated verdict becomes **release**, pending human review. Once the disclosure comes to light, record one critical attempt and switch back to **do not release**. That attempt was already among the six failures, so the 114 passes remain 114.
+## Library · Look case by case
+
+**First decision: do not release.** The total improves: from 108/120 = 90% to 114/120 = 95%. The cost, 1.20, doesn’t go over 1.25. There are no critical failures. But one regression case passes 8/10 = 80%, and the minimum is 90%. If you pooled the two cases they’d give 18/20 = 90% and you wouldn’t see the problem.
+
+**Second decision: release**, unless a person’s review finds something else. With 9/10 on both cases, each reaches the minimum and the other rules are still met.
+
+**After the discovery: do not release.** There’s now one critical trial, and the maximum is zero. There are still 114 passes, because that trial was already among the six that failed.

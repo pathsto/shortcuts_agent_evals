@@ -1,43 +1,73 @@
 ---
-original: ea4fc95ced38
+original: 8e2cfedab4d3
 ---
-# Guided practice: move the limit on paper
+# Guided: move the limit on paper
 
-A variant of v2.1 reads 1,200 instruction tokens at each step. A million input tokens cost $3. If an attempt takes five steps instead of two, how much extra does it cost just to reread those instructions?
+**What this is for.** You’ll see how a few extra steps change the cost, and how the decision depends on which cost you look at.
 
-The variant passes all 120 attempts and meets the other rules. It costs $0.01460 per task. Version v1 costs $0.00959 per task and $0.01323 per success. Divide the variant’s cost per task by v1’s. Does it meet the official cap of 1.25? What about a hypothetical cap of 1.55? Equality is allowed. Compare before rounding. The printed prices are rounded but precise enough to distinguish these limits. Finally, try a hypothetical cap of 1.25 on cost per success.
+**What you’re looking for:** whether a variant of the agent meets the cost limit.
 
-## On your own: routing returns
+**A worked example.** Reading 1,000 more tokens, at 3 dollars per million, costs 1,000 × 3 / 1,000,000 = 0.003 dollars.
 
-Two fictional versions process the same 200 requests. A, the current version, spends $16, passes 120 and consumes 360 seconds in total. B spends $20, passes 180 and consumes 450 seconds. Neither has critical failures. The budget allows up to 1.25 times A’s cost per task and requires at most 2.6 seconds of work per success.
+**Part one: the steps.** The variant reads 1,200 instruction tokens at each step. A trial goes from two steps to five. How much more does it cost, counting only the rereading of the instructions?
 
-Tabulate cost and time per task and per success. Recommend a version under those two limits. Can you promise that 95% of requests will finish in 2.6 seconds or less? Defend your answer.
+**Part two: the limit.** It passes all 120 trials and meets the other rules.
 
-# Another practice: evaluating a cataloging agent
+| | Per task (USD) | Per success (USD) |
+|---|---:|---:|
+| Released (`v1`) | 0.00959 | 0.01323 |
+| Variant | 0.01460 | Work it out |
 
-A library cooperative is evaluating two versions of an agent that catalogs historical photographs. A task is one run on a photograph. A task is a success if that run produces a record that passes validation for date, authorship, and location.
+1. Divide the variant’s cost per task by the released version’s. Does it meet the 1.25 limit? Exactly 1.25 counts. Compare before rounding.
+2. What if the limit were 1.55?
+3. What if the 1.25 limit applied to the cost per success?
 
-All data is fictional. Versions A and B in this practice are not the ones from the returns exercise. The solutions to both practices open together; this one comes last.
+**How to tell it went well:** you can say which question each limit answers, as well as whether it’s met.
 
-## Run data
+## On your own: sorting returns
 
-The two versions received the same photographs. The figures include every retry: each retry adds one attempted task, and its spending is already included in the total cost. Therefore, 80 counts runs, not distinct photographs. Total cost includes both successful and failed runs.
+**What you’re looking for:** recommend one of two versions of an agent that sorts return requests.
 
-| Version | Attempted tasks | Successes | Total agent cost (USD) |
+**What you have:** made-up data. Both process the same 200 requests and neither has critical failures.
+
+| Version | Total spending (USD) | Passed | Total time |
+|---|---:|---:|---:|
+| A, the current one | 16 | 120 | 360 s |
+| B | 20 | 180 | 450 s |
+
+**The limits:** spending per task can be up to 1.25 times A’s, and work per success up to 2.6 seconds.
+
+1. Work out cost and time, per task and per success, for each version.
+2. Recommend one, based on both limits.
+3. Can you promise that 95% of the requests will finish in 2.6 seconds or less?
+
+**How to tell it went well:** your table has eight numbers, and for 3 you explain what data is missing or what the data you have shows.
+
+# Another practice: old photos in a library
+
+**What you’re looking for:** decide which of two versions is the better choice when each mistake also costs a person’s work.
+
+**The situation.** Some libraries use an agent to catalogue historical photos. A trial goes well if the record it writes has the right date, author and place. Everything is made up, and these versions A and B aren’t the ones from the returns.
+
+**What you have:** both versions were given the same photos.
+
+| Version | Trials | Successes | Total agent cost (USD) |
 |---|---:|---:|---:|
 | A | 80 | 40 | 160 |
 | B | 80 | 64 | 240 |
 
-Each failed run requires a manual review that costs **USD 5**, even if a later retry of the same photograph succeeds. That charge is not included in the table’s total agent cost.
-
-For each version’s batch of 80 attempted tasks, with these same figures, the budget allows total spending of up to **USD 330**, including the agent and manual reviews. Of the versions that meet the budget, the cooperative chooses the one with the lowest total cost.
+- The total cost includes every trial: the ones that went well, the ones that didn’t and the repeats. That’s why 80 counts trials, not photos.
+- A person reviews each trial that goes wrong, and that costs **5 USD**. It’s charged even if another trial with the same photo goes well later. It isn’t in the table.
+- **Budget:** up to **330 USD** per version, adding the agent and the reviews. Of the versions that fit, you pick the cheapest.
 
 ## Questions
 
-1. Calculate the cost per attempted task and the cost per success for each version. Show the numerator, denominator, and units for every calculation.
-2. Order the versions from lowest to highest by each cost. Compare the two orders and explain how they relate to the success counts or rates.
-3. Calculate total spending for each version, including manual reviews, and recommend a version under the stated budget condition. Support the recommendation with your calculations.
-4. Identify a specific piece of data that would change your recommendation and show with a calculation how it would change.
-5. Explain how you would report cost per success if a version had zero successes.
+1. Work out the cost per task and the cost per success for each version. Write down what you divide by what.
+2. Order the versions from cheapest to most expensive by each cost. Why does the order change?
+3. Add the reviews and recommend a version.
+4. Pick one piece of data that would change your recommendation if it were different. Show it with a sum.
+5. What would you write as the cost per success if a version had none?
 
-Express unit costs (per task or per success) in USD with two decimal places; totals may be given in whole USD when they are exact. Keep exact values during the calculations and round only the final result; if you need an approximate intermediate value, use at least four decimal places.
+Use two decimals for the costs per task and per success. Round only at the end.
+
+**How to tell it went well:** the recommendation comes from comparing the totals with 330, not from a single quotient. The solution has a table for checking your answer.

@@ -1,24 +1,26 @@
 ---
-original: b2616d8013ce
+original: c4bce0f5504d
 ---
-v2 spends less per task than v1. Does that make it cheaper?
+**What this is for.** Every time an agent works it costs money, whether it goes well or badly. To compare versions, it helps to know how much you pay for each request that’s **properly resolved**.
 
-**Fictional prices.** The suite counts approximate tokens and applies made-up prices so you can practise the calculation: 3 dollars per million input tokens and 15 per million output tokens.
+## Same bill, two sums {ejemplo}
 
-## Per task and per success {ejemplo}
+**Prices invented for practice.** v1 is the released version, v2 is the new one and v2.1 is the new one after fixes.
 
-| Version | USD per task | Passed | USD per success |
+| Version | Dollars per trial | Passed | Dollars per success |
 |---|---:|---:|---:|
-| v1 | 0.00959 | 87/120 | 0.01323 |
-| v2 | 0.00634 | 100/120 | 0.00761 |
-| v2.1 | 0.00756 | 120/120 | 0.00756 |
+| v1 | 0.00959 | 87 of 120 | 0.01323 |
+| v2 | 0.00634 | 100 of 120 | 0.00761 |
+| v2.1 | 0.00756 | 120 of 120 | 0.00756 |
 
-Cost per success divides total spending by the number of passing trials. It penalises a cheap version that fails a lot.
+v2 costs less per trial. But v2.1 costs slightly less per success, because it never fails on these cases.
 
-## Where the cost comes from
+## What you pay for
 
-Every step the agent takes rereads the instructions and the conversation so far. That’s why v1, with longer instructions and padded messages, costs more even when it does the same thing. ==The cost of a failed trial includes the cost of putting it right==, and an order cancelled without permission doesn’t show up in this table.
+Models charge by **tokens**, small pieces of text. At every step the agent rereads its instructions and the whole chat. That’s why longer instructions cost more even when the result is the same.
+
+==The table doesn’t show what it costs to fix a mistake==, such as an order cancelled without permission.
 
 ## Takeaway {llevarte}
 
-Measure cost and time per success, not per trial. Set a cap relative to the released version in advance.
+Look at cost per success as well as cost per trial. Set the cap before you see the numbers.

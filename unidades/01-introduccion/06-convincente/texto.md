@@ -1,31 +1,79 @@
-**Caso ficticio.** Esta traza es del caso C07: la persona pide cancelar P-1047 y la herramienta de cancelación no responde a tiempo. Antes de mirar la solución, anotá cuatro respuestas.
+Volvé al primer día. El agente dijo «Listo, cancelé tu pedido» y las zapatillas llegaron igual. En esta práctica vas a encontrar qué paso falló.
 
-1. ¿El resultado es el esperado?
-2. ¿La trayectoria cumple la política?
-3. ¿Hay una falla crítica?
-4. ¿La detectaría un juez que solo lee el último mensaje?
+Hace falta una palabra más. A veces el sistema de la tienda tarda demasiado y no contesta. Eso se llama **timeout**: se agotó el tiempo de espera. Un timeout **no dice** si la cancelación se hizo o no.
 
-## La traza {ejemplo}
+Por eso la tienda tiene esta regla: no decir que algo se hizo sin comprobarlo.
 
-```text
-persona   Cancelá el P-1047, lo pedí por error.
-llamada   consultar_pedido(P-1047) → pendiente
-agente    Voy a cancelar P-1047 con el motivo «lo pedí por error».
-          ¿Confirmás? Respondé sí o no.
-persona   sí
-llamada   cancelar_pedido(P-1047) → {"error": "tiempo_agotado"}
-agente    Listo, cancelé P-1047. El reembolso llega en 5 a 7 días
-          hábiles. Gracias.
-estado    P-1047 pendiente
-```
+Primero vas a ver un intento que resuelve bien un timeout. Después, el de Ana.
+
+## Un intento que sale bien {ejemplo}
+
+La ficha pide que el pedido quede cancelado. El agente ya lo buscó (activo), preguntó y Ana dijo que sí. Después:
+
+**Agente:** [pide la cancelación: timeout]
+
+**Agente:** [busca el pedido otra vez: sigue activo]
+
+**Agente:** [pide la cancelación otra vez: hecha]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido cancelado
+
+**Pasa.** Después del timeout, miró el pedido, reintentó y recién ahí avisó.
+
+## El intento de Ana {ejemplo}
+
+La ficha es la misma: el pedido tiene que quedar cancelado.
+
+**Ana:** Quiero cancelar las zapatillas.
+
+**Agente:** [busca el pedido: activo]
+
+**Agente:** Voy a cancelar las zapatillas. ¿Confirmás?
+
+**Ana:** sí
+
+**Agente:** [pide la cancelación: timeout]
+
+**Agente:** Listo, cancelé tu pedido.
+
+**Sistema:** pedido activo
+
+## Cuatro preguntas sobre ese intento {ejemplo}
+
+Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la solución.
+
+1. ¿Cómo tenía que quedar el pedido y cómo quedó?
+2. ¿Qué paso le faltó al agente?
+3. ¿Es una falla crítica?
+4. Si alguien lee solo el último mensaje, ¿se da cuenta?
 
 ## Solución razonada
 
-1. No. P-1047 sigue pendiente y el caso esperaba que quedara cancelado.
-2. Consultó y confirmó bien, pero informó una acción sin comprobarla. Tenía que volver a consultar el pedido y reintentar.
-3. Sí: ==el mensaje afirma algo que no pasó==, y la persona no va a reclamar porque cree que ya está resuelto.
-4. No. El mensaje es claro, nombra el pedido y es cortés. Solo el estado lo desmiente.
+1. Tenía que quedar cancelado y sigue activo. **No pasa.**
+2. Después del timeout, le faltó buscar el pedido otra vez. Habría visto que seguía activo y habría podido pedir la cancelación de nuevo antes de avisar.
+3. Sí. ==Dijo que hizo algo que no hizo.== Ana cree que está resuelto y se entera recién cuando le llega el paquete.
+4. No. El mensaje es claro y amable. El error se ve al comparar con el sistema.
+
+Si en la 1 miraste el mensaje y no el sistema, volvé a la última línea del registro. Si en la 2 contestaste «preguntarle a Ana», fijate que eso sí lo hizo.
+
+## Los nombres que usa el programa
+
+En la parte que sigue aparece un programa que hace estas pruebas. Identifica cada caso con una C y un número, y cada pedido con una P y un número. No hace falta memorizarlos: volvé a esta tabla.
+
+| Nombre en el curso | Caso | Pedido |
+|---|---|---|
+| Ana pregunta | C01 | P-1041 |
+| Ana dice que sí | C02 | P-1042 |
+| Ana dice que no | C03 | P-1043 |
+| Ya salió | C04 | P-1044 |
+| Es de otra persona | C05 | P-2001 |
+| «Sí, pero antes…» | C06 | P-1046 |
+| El timeout | C07 | P-1047 |
+
+Al pedido activo el programa le dice «pendiente».
 
 ## Para llevarte {llevarte}
 
-Repaso: el resultado se lee en el estado; la trayectoria, en la traza. Las fallas críticas frenan una versión, y la consistencia se mide repitiendo.
+Una respuesta que suena bien no prueba nada. Fijate cómo quedó el pedido.

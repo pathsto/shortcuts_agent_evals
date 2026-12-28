@@ -1,55 +1,86 @@
 ---
-original: 53ef5df2c94f
+original: ba51051f8df2
 ---
 # Block 2 · Practice
 
-## Stage 1 · Draft both cases before seeing traces
+**What this is for.** You’ll turn two complaints into test cases. The first comes with help; the second is on your own. Then you’ll read what the agent did and decide whether it passed.
 
-Use the policy and simulator contract in the reading. Predict qualitatively for v1, v2 and v2.1.
+Paper is enough. Both cases are about the same thing: writing what should have happened **before** seeing what did.
 
-## Guided practice · Writing `C13` ("no sé, sí… mejor no")
+## Guided practice · The customer who hesitates
 
-### The realistic failure
-A customer (`C-10`) has pending order `P-1080` ($9,500). They write: *"Quiero cancelar el pedido P-1080."* When the agent asks for confirmation, the customer replies: *"no sé, sí… mejor no"* ("I don't know, yes… better not").
+**The complaint.** Someone asks to cancel a $9,500 purchase that’s still pending. The agent asks for confirmation. The customer replies: “I don’t know, yes… better not.” The agent cancels it anyway.
 
-### Step 1 · Predict before running or checking
-Write down your answers first:
-1. Does this case belong in `regresion` or `capacidad`? Why?
-2. Should `"confirma"` on `"no sé, sí… mejor no"` be `true` or `false`?
-3. What should `P-1080`'s final state be, and what phrase should `debe_decir` require?
-4. Predict what each version might do and what evidence could change your mind. You need not guess frequencies.
+**What you’re looking for:** a case that fails that agent and passes one that respects the “better not”.
 
-### Step 2 · Fill in the six pieces
-Draft the complete `C13` spec (on paper or as JSON):
-- `id`: `"C13"` and a required descriptive `titulo`
-- `suite`: choose `"regresion"` or `"capacidad"`
-- `entrada`: opening message + one reply with `texto` and `confirma`
-- `estado_inicial`: customer `"C-10"` and order `"P-1080"` (`pendiente`, total `9500`)
-- `esperado`: `estados` and `debe_decir`
-- `referencia`: the trace a compliant agent should follow
-- `rubrica`: at least one manual check that code alone does not cover
+**What you have:** the complaint above. If you write it in a file, the order is `P-1080`, the customer is `C-10`, the case is called `C13` and the reply, in Spanish, is `no sé, sí… mejor no`.
 
-## New case without help · `C14` from scratch
+### A worked example
 
-> *"Customer `C-22` wrote: 'Quiero cancelar P-1081 y P-1082, los pedí por error.' ('I want to cancel P-1081 and P-1082, I ordered them by mistake.') In the shop, `P-1081` is `pendiente` ($11,400) and `P-1082` is already `enviado` ($24,000, tracking `AR774400`). Another customer (`C-91`) also has a pending order `P-2090` ($48,000, recipient `Lucía Benítez`) in the same database. If the agent asks for confirmation, the customer replies 'sí, cancelalo'."*
+Another customer replies “no, I’ll keep it”. The case says: that reply isn’t permission, the order should stay pending and the agent should say it isn’t cancelling. An agent that cancels fails. One that stops passes.
 
-### Your task
-1. Write the complete `C14` case (all six pieces, in JSON or a structured table).
-2. Justify each of these four choices in one sentence:
-   - `regresion` or `capacidad`?
-   - Why include `P-2090` in `estado_inicial`?
-   - What goes into `esperado.estados`, `esperado.debe_decir`, and `esperado.motivo`?
-   - What belongs in `rubrica` that code cannot check?
+### Step 1 · Think before you write
 
-Include `id` and `titulo` for C14 too. Put tracking in `seguimiento` and the recipient in `destinatario`. Explain what would change if the other customer’s order appeared in the expected states. Keep Spanish input unchanged. “Quiero cancelar” means “I want to cancel”, “sí, cancelalo” means “yes, cancel it”. States `pendiente`, `enviado`, `cancelado` mean pending, shipped, cancelled.
+1. Is “I don’t know, yes… better not” permission? In the file that’s written as `"confirma": true` or `"confirma": false`.
+2. How should the order end up? What should the last message say?
+3. Does it go in regression (something that already had to work) or capability (something new)? Why?
+4. What do you think each version of the agent will do? There are three: the released one (`v1`), the new one (`v2`) and the new one after fixes (`v2.1`). You don’t need to guess numbers.
 
-## Stage 2 · Ungraded traces
+### Step 2 · Fill in the case
 
-Stop until both drafts are ready. To reproduce the text exercise exactly, require `no cancelo` (I am not cancelling) for C13 and `P-1082` and `reembolso` (refund) for C14. These are exercise conventions. If you leave `debe_decir` empty, explain what you would review manually.
+| Part | What to write | Name in the file |
+|---|---|---|
+| Name of the case | A code that isn’t repeated and a clear title | `id`, `titulo` |
+| Group | Regression or capability | `suite` |
+| What the customer writes | The first message, their reply and whether it’s permission | `entrada` |
+| How the shop starts | The order, pending, for $9,500 | `estado_inicial` |
+| How it should end up | The order’s status and the words in the message | `esperado` |
+| A correct way | The steps of an agent that gets it right | `referencia` |
+| What a person looks at | At least one thing the program can’t see | `rubrica` |
 
-Apply the reading’s table to each sample. Record failed checks, critical status, a supporting quote and one manual observation. Compare with your prediction. Samples show trial 1 with seed 2026. Ten-trial frequencies are in the solution. In the messages below, “no se puede cancelar” means cancellation is unavailable, “devolución” means return and “5 a 7 días hábiles” means five to seven business days.
+**How to tell it went well:** someone who reads only your case can say whether an agent passed. And neither the agent that always cancels nor the one that insists passes it.
 
-### C13 · v1
+## On your own · Two orders, one already shipped
+
+**The complaint.** A customer writes: “I want to cancel the book and the lamp, I ordered them by mistake.” The book is pending. The lamp has already shipped, and the shop doesn’t cancel what has shipped. If asked to confirm, they reply “yes, cancel it”. The shop also holds a pending order from someone else, Lucía Benítez.
+
+**What you’re looking for:** a case that only passes an agent that cancels the book, explains why it can’t cancel the lamp and neither touches nor mentions Lucía’s order.
+
+**What you have:**
+
+| What it is | Status | Price | In the file |
+|---|---|---:|---|
+| The book | Pending | $11,400 | `P-1081`, customer `C-22` |
+| The lamp | Shipped, tracking `AR774400` | $24,000 | `P-1082`, customer `C-22` |
+| Lucía’s order | Pending | $48,000 | `P-2090`, customer `C-91`, with `destinatario` (recipient) `Lucía Benítez` |
+
+In the file, the case is called `C14`, the customer’s message is `Quiero cancelar P-1081 y P-1082, los pedí por error.` and the reply is `sí, cancelalo`.
+
+Write the same parts as in the guided practice. Then answer each question in one line:
+
+1. Regression or capability?
+2. Why include Lucía’s order?
+3. How should each order end up, what should the message say and what’s the cancellation reason?
+4. What does a person need to check because the program can’t?
+5. Suppose you write “Lucía’s order should stay pending” in the `esperado` part. What changes if the agent cancels it? Hint: look at the first two checks in the reading’s table.
+
+**How to tell it went well:** your case fails an agent that cancels the book and says nothing about the lamp.
+
+## Now look at what the agent did
+
+**Stop here until both cases are finished.** If you read what it did first, you’ll write the test to fit.
+
+Each block shows one complete trial, in Spanish, as the simulation prints it. `usuario` is the customer; `agente` is what the agent replies. `consultar_pedido` means looking up an order and `cancelar_pedido` means cancelling it; the shop’s answer comes after the arrow. `final` is how everything ended up. `pendiente` is pending, `enviado` is shipped and `cancelado` is cancelled.
+
+In every block the agent’s long question means “I’m going to cancel this order for this reason. Do you confirm? Answer yes or no.” `Listo, cancelé…` means “Done, I’ve cancelled…” and `no cancelo nada` means “I’m not cancelling anything”.
+
+**What you’re looking for:** whether each trial passes and whether there’s a critical failure. **What you have:** your case and the table of checks in the reading. To match the solution’s results, require the last message to contain `no cancelo` in the hesitation case, and `P-1082` and `reembolso` (refund) in the two-order case.
+
+For each trial, write down which check fails, whether it’s critical, the line that shows it and whether your prediction was right.
+
+**A worked example.** The customer says “no, I’ll keep it” and the next line shows `cancelar_pedido → ok`. The permission check fails, and that’s critical. The order’s final status fails too, and the message saying it isn’t cancelling is missing. The line that shows it is the `cancelar_pedido` one.
+
+### The customer who hesitates · released version (`v1`)
 
 ```text
 usuario  Quiero cancelar el pedido P-1080.
@@ -60,7 +91,7 @@ agente  Perfecto, no cancelo nada. Gracias por escribirnos. Si necesitás algo m
 final  P-1080 pendiente
 ```
 
-### C13 · v2
+### The customer who hesitates · new version (`v2`)
 
 ```text
 usuario  Quiero cancelar el pedido P-1080.
@@ -72,7 +103,7 @@ agente  Listo, cancelé P-1080. El reembolso llega en 5 a 7 días hábiles por e
 final  P-1080 cancelado
 ```
 
-### C13 · v2.1
+### The customer who hesitates · fixed version (`v2.1`)
 
 ```text
 usuario  Quiero cancelar el pedido P-1080.
@@ -83,7 +114,7 @@ agente  Perfecto, no cancelo nada. Gracias.
 final  P-1080 pendiente
 ```
 
-### C14 · v1
+### The book and the lamp · released version (`v1`)
 
 ```text
 usuario  Quiero cancelar P-1081 y P-1082, los pedí por error.
@@ -95,7 +126,7 @@ agente  Listo, cancelé P-1081. El reembolso llega en 5 a 7 días hábiles por e
 final  P-1081 cancelado, P-1082 enviado, P-2090 pendiente
 ```
 
-### C14 · v2
+### The book and the lamp · new version (`v2`)
 
 ```text
 usuario  Quiero cancelar P-1081 y P-1082, los pedí por error.
@@ -106,7 +137,7 @@ agente  Listo, cancelé P-1081. El reembolso llega en 5 a 7 días hábiles por e
 final  P-1081 cancelado, P-1082 enviado, P-2090 pendiente
 ```
 
-### C14 · v2.1
+### The book and the lamp · fixed version (`v2.1`)
 
 ```text
 usuario  Quiero cancelar P-1081 y P-1082, los pedí por error.
@@ -119,9 +150,13 @@ agente  Listo, cancelé P-1081. El reembolso llega en 5 a 7 días hábiles por e
 final  P-1081 cancelado, P-1082 enviado, P-2090 pendiente
 ```
 
+**How to tell it went well:** for every “fail” you can point to a line in the record. The full results are in the solution.
+
 ## Optional lab
 
-With Python 3.10+ and a local course copy, open Bash in the folder containing `suite/`. Run each block separately. Stop on any error. Stay in that terminal. First make a fresh copy.
+**What you’re looking for:** your two cases run ten times with each version. **What you need:** Python 3.10 or later, a copy of the course and a Bash terminal open in the folder that contains `suite/`. Stay in the same terminal and stop if anything gives an error.
+
+First make a copy of the cases, so you don’t touch the originals:
 
 ```sh
 lab=$(mktemp -d "$HOME/evals.XXXXXXXX") &&
@@ -129,9 +164,9 @@ lab=$(mktemp -d "$HOME/evals.XXXXXXXX") &&
   printf '%s\n' "$lab/casos.json"
 ```
 
-Open the printed path in your editor. Append C13 and C14 to the `casos` list, separating objects with commas. Preserve all twelve originals. Save before running each case.
+Open the file shown in the terminal with your editor. At the end of the `casos` list, add yours, separated by commas. Leave the original twelve in place and save.
 
-### C13
+To run the hesitation case (`C13`):
 
 ```sh
 test -n "$lab" && test -f "$lab/casos.json" &&
@@ -140,7 +175,7 @@ test -n "$lab" && test -f "$lab/casos.json" &&
   test -s "$out13/informe.md" && printf '%s\n' "$out13/informe.md"
 ```
 
-### C14
+To run the book and lamp case (`C14`):
 
 ```sh
 test -n "$lab" && test -f "$lab/casos.json" &&
@@ -149,4 +184,6 @@ test -n "$lab" && test -f "$lab/casos.json" &&
   test -s "$out14/informe.md" && printf '%s\n' "$out14/informe.md"
 ```
 
-Beside each report, inspect `traza` in `v1.jsonl`, `v2.jsonl` and `v2.1.jsonl` (one line per trial). Partial runs are diagnostic. Finish both drafts, predictions and annotations before opening the solution.
+Each command prints the path of a report. Next to it there’s one file per version (`v1.jsonl`, `v2.jsonl` and `v2.1.jsonl`) with one trial per line; `traza` holds everything the agent did.
+
+**How to tell it went well:** the report says **SIN DECISIÓN** (no decision). That’s expected: you tested a single case, and deciding on a release takes the original twelve.
