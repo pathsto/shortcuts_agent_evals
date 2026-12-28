@@ -1,5 +1,5 @@
 ---
-original: 0f8463403361
+original: aba85975f61e
 ---
 Write the same thing to the same agent twice and it may do different things. Once it cancels correctly. Another time it gets it wrong.
 
@@ -9,15 +9,15 @@ Suppose the agent gets 9 out of every 10 trials right. That sounds very good. He
 
 ## Three customers in a row {ejemplo}
 
-Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three customers. On average:
+Ana, Bruno and Carla ask to cancel, one after another. How often does it go well **for all three**? Imagine 1,000 groups of three. On average:
 
 - It goes well for the first person in 900 groups.
-- Out of those 900, it also goes well for the second in 810.
-- Out of those 810, it also goes well for the third in 729.
+- Out of those 900, also for the second in 810.
+- Out of those 810, also for the third in 729.
 
 It goes well for all three in about 73 out of every 100 groups. In the rest, someone had a problem.
 
-The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73. This measure, proposed by τ-bench, is called **pass^3**: the probability that all three trials go well. Multiplying like this works if none affects another.
+The short sum is 0.9 × 0.9 × 0.9 ≈ 0.73, and it works if no trial affects another. The probability that all three go well is called **pass^3**, and τ-bench proposed it.
 
 ## Did the change break something? {ejemplo}
 

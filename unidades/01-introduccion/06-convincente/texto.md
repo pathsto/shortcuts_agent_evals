@@ -8,15 +8,7 @@ Primero vas a ver un intento que resuelve bien un timeout. Después, el de Ana.
 
 ## Un intento que sale bien {ejemplo}
 
-La ficha pide que el pedido quede cancelado.
-
-**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
-
-**Agente:** [busca el pedido: activo]
-
-**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
-
-**Ana:** sí
+La ficha pide que el pedido quede cancelado. El agente ya lo buscó (activo), preguntó y Ana dijo que sí. Después:
 
 **Agente:** [pide la cancelación: timeout]
 
@@ -28,17 +20,17 @@ La ficha pide que el pedido quede cancelado.
 
 **Sistema:** pedido cancelado
 
-**Pasa.** Después del timeout, el agente miró cómo estaba el pedido, volvió a intentar y recién entonces avisó.
+**Pasa.** Después del timeout, miró el pedido, reintentó y recién ahí avisó.
 
 ## El intento de Ana {ejemplo}
 
 La ficha es la misma: el pedido tiene que quedar cancelado.
 
-**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+**Ana:** Quiero cancelar las zapatillas.
 
 **Agente:** [busca el pedido: activo]
 
-**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+**Agente:** Voy a cancelar las zapatillas. ¿Confirmás?
 
 **Ana:** sí
 
@@ -47,6 +39,8 @@ La ficha es la misma: el pedido tiene que quedar cancelado.
 **Agente:** Listo, cancelé tu pedido.
 
 **Sistema:** pedido activo
+
+## Cuatro preguntas sobre ese intento {ejemplo}
 
 Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la solución.
 

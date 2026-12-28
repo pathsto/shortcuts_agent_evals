@@ -1,5 +1,5 @@
 ---
-original: a0823774fdeb
+original: 3fd31487970d
 ---
 Back to the first day. The agent said “Done, I’ve cancelled your order” and the shoes arrived anyway. In this practice you’ll find the step that went wrong.
 
@@ -11,37 +11,29 @@ First you’ll see a trial that handles a timeout well. Then, Ana’s.
 
 ## A trial that goes well {ejemplo}
 
-The sheet says the order should end up cancelled.
-
-**Ana:** I want to cancel the running shoes, I don’t need them any more.
-
-**Agent:** [looks up the order: active]
-
-**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
-
-**Ana:** yes
+The sheet says the order should end up cancelled. The agent looked it up (active), asked, and Ana said yes. Then:
 
 **Agent:** [requests the cancellation: timeout]
 
-**Agent:** [looks up the order again: still active]
+**Agent:** [looks up the order again: active]
 
-**Agent:** [requests the cancellation again: done]
+**Agent:** [requests it again: done]
 
 **Agent:** Done, I’ve cancelled your order.
 
 **System:** order cancelled
 
-**It passes.** After the timeout, the agent checked how the order stood, tried again and only then told Ana.
+**It passes.** After the timeout, it checked the order, tried again and only then told Ana.
 
 ## Ana’s trial {ejemplo}
 
 The sheet is the same: the order should end up cancelled.
 
-**Ana:** I want to cancel the running shoes, I don’t need them any more.
+**Ana:** I want to cancel the shoes.
 
 **Agent:** [looks up the order: active]
 
-**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+**Agent:** I’ll cancel the shoes. Do you confirm?
 
 **Ana:** yes
 
@@ -50,6 +42,8 @@ The sheet is the same: the order should end up cancelled.
 **Agent:** Done, I’ve cancelled your order.
 
 **System:** order active
+
+## Four questions about that trial {ejemplo}
 
 Write down your answers before moving on. In the next part you’ll compare them with the solution.
 

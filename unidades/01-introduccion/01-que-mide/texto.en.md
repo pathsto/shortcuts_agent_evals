@@ -1,15 +1,15 @@
 ---
-original: 8ad61fdcfdc1
+original: 1e9065e0ed83
 ---
-Ana ordered some running shoes online, but she doesn’t need them any more. She writes in the shop’s chat: “I want to cancel my order.”
+Ana ordered some running shoes online, but doesn’t need them any more. She writes in the shop’s chat: “I want to cancel my order.”
 
-An **agent** replies. It’s a program that uses artificial intelligence to read what Ana writes and answer her. It can also do things in the shop’s system, such as cancelling an order.
+An **agent** replies: a program that uses artificial intelligence to read what Ana writes and answer her. It can also do things in the shop’s system, like cancelling orders.
 
 The agent says: “Done, I’ve cancelled your order.”
 
-Three days later, the shoes arrive anyway. In the shop’s system, the order was never cancelled: it was still active.
+Three days later, the shoes arrive anyway. In the system, the order was never cancelled: it was still active.
 
-Ana and the shop are made up. The problem can happen anywhere an agent does things on someone’s behalf.
+Ana and the shop are made up, but this can happen with any agent.
 
 ## What an eval is
 
@@ -24,20 +24,20 @@ It’s useful for two things:
 
 ## A worked test {ejemplo}
 
-**Before the test**, you write down a situation just like Ana’s and what should happen:
+**Before the test**, you write down:
 
-- **Test situation:** Ana wants to cancel some running shoes that haven’t shipped yet.
-- **What should happen:** the order ends up cancelled.
+- **The situation:** Ana wants to cancel some running shoes that haven’t shipped.
+- **What should happen:** the order is cancelled.
 
-**Then** you write to the agent as if you were Ana and look:
+**Then** you write to the agent as Ana and look:
 
-- **What the agent said:** “Done, I’ve cancelled your order.”
-- **What the system shows:** the order is still active.
+- **What it said:** “Done, I’ve cancelled your order.”
+- **What the system shows:** it’s still active.
 
-**Verdict: it fails the test.** The order should have been cancelled and it’s still active. The message sounds fine, but the shop sends parcels based on the system, not the chat.
+**Verdict: it fails.** The shop sends parcels based on the system, not the chat. The agent needs fixing before release.
 
-Now the agent can be fixed before it serves anyone.
+With the same message and the order cancelled, it would have passed.
 
-## What if it had ended up cancelled? {ejemplo}
+## Takeaway {llevarte}
 
-If the order had ended up cancelled, the test would have passed. The agent said the same thing in both cases. What changed was the state of the order.
+==An eval compares what should have happened with what really happened==, not with what the agent says it did.

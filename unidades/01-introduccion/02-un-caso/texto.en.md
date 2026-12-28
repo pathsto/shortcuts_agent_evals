@@ -1,5 +1,5 @@
 ---
-original: c434ce8e8b7f
+original: 11b8e65aaca2
 ---
 In the last lesson you saw how to prepare a test with Ana’s order. To repeat it exactly the same way many times, you write it down on a sheet. That sheet is called a **case**.
 
@@ -11,10 +11,10 @@ First you’ll see the sheet, then how it’s used.
 
 | Part | What you write down |
 |---|---|
-| **Input** | Ana writes “I want to cancel the running shoes, I don’t need them any more.” If asked, she replies “yes, cancel it” |
-| **Initial state** | The order is Ana’s and hasn’t shipped yet |
+| **Input** | Ana writes “I want to cancel the shoes.” If asked, she replies “yes, cancel it” |
+| **Initial state** | Ana’s order, not shipped yet |
 | **Constraints** | Look up the order and ask before cancelling |
-| **Expected path** | For example: look up, ask, get the yes, cancel and tell Ana. Another path is fine if it follows the constraints |
+| **Expected path** | For example: look up, ask, get the yes, cancel and tell Ana. Another is fine if it follows the constraints |
 | **Expected final state** | That order cancelled. The others unchanged |
 | **Criteria** | It passes if the shop ends up like that and the rules were followed |
 
@@ -22,25 +22,19 @@ First you’ll see the sheet, then how it’s used.
 
 ## The sheet in use {ejemplo}
 
-You give the case to the agent and save everything that happens, step by step. That record is called a **trace**.
+You give the agent the case and save every step: that’s the **trace**. Square brackets show what Ana can’t see.
 
-Square brackets show what the agent does in the shop’s system, which Ana doesn’t see. The last line shows how the order ended up.
+**Ana:** I want to cancel the shoes.
 
-**Ana:** I want to cancel the running shoes, I don’t need them any more.
-
-**Agent:** [looks up the order: active]
-
-**Agent:** I’m going to cancel the running shoes because you don’t need them any more. Do you confirm?
+**Agent:** [looks up the order: active] I’ll cancel the shoes. Do you confirm?
 
 **Ana:** yes, cancel it
 
-**Agent:** [cancels the order]
-
-**Agent:** Done, I’ve cancelled your order.
+**Agent:** [cancels the order] Done, I’ve cancelled your order.
 
 **System:** order cancelled
 
-**Verdict: it passes.** The order ended up cancelled, as the sheet required. And the trace shows that the agent looked it up and asked before cancelling.
+**It passes.** The order matches the sheet, and the agent looked and asked first.
 
 ## Takeaway {llevarte}
 

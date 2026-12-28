@@ -4,9 +4,9 @@ Le contesta un **agente**: un programa que usa inteligencia artificial para leer
 
 El agente le dice: «Listo, cancelé tu pedido».
 
-Tres días después, las zapatillas llegan igual. En el sistema de la tienda, el pedido nunca se canceló: seguía activo.
+Tres días después, las zapatillas llegan igual. En el sistema, el pedido nunca se canceló: seguía activo.
 
-La tienda y Ana son inventadas. El problema puede pasar en cualquier lugar donde un agente haga cosas por alguien.
+Ana y la tienda son inventadas, pero esto puede pasar con cualquier agente.
 
 ## Qué es una eval
 
@@ -21,20 +21,20 @@ Sirve para dos cosas:
 
 ## Una prueba resuelta {ejemplo}
 
-**Antes de probar**, escribís una situación igual a la de Ana y lo que tiene que pasar:
+**Antes de probar**, escribís:
 
-- **Situación de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
-- **Qué tiene que pasar:** el pedido queda cancelado.
+- **La situación:** Ana quiere cancelar unas zapatillas que todavía no salieron.
+- **Qué tiene que pasar:** se cancela el pedido.
 
 **Después**, le escribís al agente como si fueras Ana y mirás:
 
-- **Qué dijo el agente:** «Listo, cancelé tu pedido».
-- **Qué quedó en el sistema:** el pedido sigue activo.
+- **Qué dijo:** «Listo, cancelé tu pedido».
+- **Qué quedó en el sistema:** pedido activo.
 
-**Veredicto: no pasa la prueba.** El pedido tenía que quedar cancelado y sigue activo. El mensaje suena bien, pero la tienda envía los paquetes según el sistema, no según el chat.
+**Veredicto: no pasa.** La tienda envía los paquetes según el sistema, no según el chat. Hay que corregir el agente antes de publicarlo.
 
-Ahora se puede corregir el agente antes de que atienda a alguien.
+Con el mismo mensaje y el pedido cancelado, la prueba pasaba.
 
-## ¿Y si hubiera quedado cancelado? {ejemplo}
+## Para llevarte {llevarte}
 
-Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente dijo lo mismo en los dos casos. Lo que cambió fue cómo quedó el pedido.
+==Una eval compara lo que tenía que pasar con lo que pasó de verdad==, no con lo que el agente dice que hizo.

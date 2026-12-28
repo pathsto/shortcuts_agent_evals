@@ -1,6 +1,6 @@
 # Agent Evals
 
-Ana le pide al agente de una tienda que cancele su pedido. El agente contesta «Listo, cancelé tu pedido». Tres días después, el paquete llega igual.
+Ana quería cancelar una compra y se lo pidió al agente de la tienda. Tres días después, el paquete le llegó igual: en el sistema, el pedido seguía activo.
 
 ¿Cómo te enterás de un error así antes que Ana? Con una **eval**: una prueba que le da una situación al agente y compara lo que tenía que pasar con lo que pasó de verdad. Un **agente** es un programa que usa inteligencia artificial para leer lo que le escriben, contestar y hacer cosas, como cancelar un pedido.
 

@@ -6,15 +6,15 @@ Suponé que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Mirá qu�
 
 ## Tres clientes seguidos {ejemplo}
 
-Ana, Bruno y Carla piden cancelar, uno tras otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes. En promedio:
+Ana, Bruno y Carla piden cancelar, uno tras otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres. En promedio:
 
 - A la primera persona le sale bien en 900 grupos.
-- De esos 900, a la segunda también le sale bien en 810.
-- De esos 810, a la tercera también le sale bien en 729.
+- De esos 900, a la segunda también en 810.
+- De esos 810, a la tercera también en 729.
 
 A los tres les sale bien en unos 73 de cada 100 grupos. En los demás, alguien tuvo un problema.
 
-La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien los tres intentos. Multiplicar así vale si ninguno influye en otro.
+La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73, y vale si ningún intento influye en otro. La probabilidad de que salgan bien los tres se llama **pass^3**, y la propuso τ-bench.
 
 ## ¿El cambio rompió algo? {ejemplo}
 

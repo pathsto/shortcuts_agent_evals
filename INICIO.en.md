@@ -1,9 +1,9 @@
 ---
-original: 1f890ad98b91
+original: 4c3a2702235a
 ---
 # Agent Evals
 
-Ana asks a shop’s agent to cancel her order. The agent replies “Done, I’ve cancelled your order.” Three days later, the parcel arrives anyway.
+Ana wanted to cancel a purchase and asked the shop’s agent to do it. Three days later, the parcel arrived anyway: in the system, the order was still active.
 
 How do you find out about a mistake like that before Ana does? With an **eval**: a test that gives the agent a situation and compares what should have happened with what really happened. An **agent** is a program that uses artificial intelligence to read what people write, reply and do things, such as cancelling an order.
 

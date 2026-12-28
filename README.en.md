@@ -22,7 +22,7 @@ Python 3.10 or later. No installs, accounts, paid APIs, Docker or database. Node
 cd shortcuts_agent_evals
 if dir=$(mktemp -d "$HOME/evals.XXXXXXXX"); then
   python3 suite/ejecutar.py --salida "$dir"   # v1 against v2, 12 cases × 10 trials
-  python3 suite/calibrar.py --trazas           # unlabeled samples for practice
+  python3 suite/calibrar.py --trazas           # unlabelled samples for practice
   python3 -m unittest discover -s suite/pruebas   # 48 tests
 else
   echo "Could not create the private folder; stop here." >&2

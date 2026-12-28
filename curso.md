@@ -45,7 +45,7 @@ Cada corrida escribe en su propia carpeta privada, creada con `mktemp -d` en tu 
 | 6 | Variable | Cuándo calificar con inteligencia artificial | Etiquetar 20 trazas a mano |
 | 7 | Variable | Integración: comparar las notas automáticas con las de personas | Acuerdo y kappa a mano |
 | 8 | Variable | Que salga bien una vez o todas las veces · Cuántos intentos | Un intento contra diez |
-| 9 | Variable | Costo y tiempo por éxito | Mover el tope de costo |
+| 9 | Variable | Costo por éxito | Mover el tope de costo |
 | 10 | Variable | ¿Empeoró o fue casualidad? | Cincuenta intentos de C11 |
 | 11 | Variable | Proyecto: probar la versión publicada y la nueva | Informe reproducible |
 | 12 | Variable | Proyecto: decidir si se publica | Decisión, v2.1 y un caso de producción |
@@ -64,9 +64,9 @@ Le contesta un **agente**: un programa que usa inteligencia artificial para leer
 
 El agente le dice: «Listo, cancelé tu pedido».
 
-Tres días después, las zapatillas llegan igual. En el sistema de la tienda, el pedido nunca se canceló: seguía activo.
+Tres días después, las zapatillas llegan igual. En el sistema, el pedido nunca se canceló: seguía activo.
 
-La tienda y Ana son inventadas. El problema puede pasar en cualquier lugar donde un agente haga cosas por alguien.
+Ana y la tienda son inventadas, pero esto puede pasar con cualquier agente.
 
 #### Qué es una eval
 
@@ -81,41 +81,37 @@ Sirve para dos cosas:
 
 #### Una prueba resuelta
 
-**Antes de probar**, escribís una situación igual a la de Ana y lo que tiene que pasar:
+**Antes de probar**, escribís:
 
-- **Situación de prueba:** Ana quiere cancelar unas zapatillas que todavía no salieron.
-- **Qué tiene que pasar:** el pedido queda cancelado.
+- **La situación:** Ana quiere cancelar unas zapatillas que todavía no salieron.
+- **Qué tiene que pasar:** se cancela el pedido.
 
 **Después**, le escribís al agente como si fueras Ana y mirás:
 
-- **Qué dijo el agente:** «Listo, cancelé tu pedido».
-- **Qué quedó en el sistema:** el pedido sigue activo.
+- **Qué dijo:** «Listo, cancelé tu pedido».
+- **Qué quedó en el sistema:** pedido activo.
 
-**Veredicto: no pasa la prueba.** El pedido tenía que quedar cancelado y sigue activo. El mensaje suena bien, pero la tienda envía los paquetes según el sistema, no según el chat.
+**Veredicto: no pasa.** La tienda envía los paquetes según el sistema, no según el chat. Hay que corregir el agente antes de publicarlo.
 
-Ahora se puede corregir el agente antes de que atienda a alguien.
+Con el mismo mensaje y el pedido cancelado, la prueba pasaba.
 
-#### ¿Y si hubiera quedado cancelado?
+#### Para llevarte
 
-Si el pedido hubiera quedado cancelado, la prueba pasaba. El agente dijo lo mismo en los dos casos. Lo que cambió fue cómo quedó el pedido.
+**Una eval compara lo que tenía que pasar con lo que pasó de verdad**, no con lo que el agente dice que hizo.
 
 #### Te toca
 
-Practicá la misma comparación con otro pedido. **Regla de la tienda:** lo que ya salió no se cancela. **La prueba:** Ana pide cancelar un pedido que ya salió. El agente contesta «No puedo cancelarlo porque ya salió». Con ese mismo mensaje, mirá dos resultados posibles. **Resultado A:** en el sistema, el pedido sigue en camino. **Resultado B:** en el sistema, el pedido quedó cancelado. ¿Pasa la prueba con el resultado A? ¿Y con el B? Contestá «sí» o «no» para cada uno y escribí por qué antes de ver la respuesta. Tu porqué está completo si dice qué tenía que pasar y qué pasó.
+**Regla de la tienda:** lo que ya salió no se cancela. Ana pide cancelar un pedido que ya salió y el agente dice que no puede. **Resultado A:** en el sistema, sigue en camino. **Resultado B:** quedó cancelado. ¿Pasa la prueba con A? ¿Y con B? Escribí por qué: qué tenía que pasar y qué pasó.
 
 <details>
 <summary>Ver la respuesta</summary>
 
-**Resultado A: sí, pasa.** Como la tienda no cancela lo que ya salió, el pedido tenía que seguir en camino. Y sigue en camino.
+**A pasa:** tenía que seguir en camino, y sigue.
 
-**Resultado B: no pasa.** El pedido tenía que seguir en camino y quedó cancelado. El mensaje es el mismo, pero en el sistema pasó otra cosa.
+**B no pasa:** tenía que seguir en camino y quedó cancelado.
 
-- **Si en los dos comparaste lo que tenía que pasar con lo que quedó en el sistema:** eso es hacer una eval.
-- **Si contestaste lo mismo en los dos porque el mensaje no cambió:** que el mensaje sea igual no quiere decir que el resultado también. Mirá cómo quedó el pedido en cada uno.
-- **Si elegiste «sí» en A porque el agente contestó bien:** acertaste, pero te faltó mirar el sistema. En B, ese mismo mensaje es falso.
-- **Si elegiste «no» en A porque el pedido no se canceló, o «sí» en B porque se canceló:** cancelar era lo que Ana pedía, no lo que tenía que pasar. Releé la regla de la tienda y volvé a comparar.
-
-**Para llevarte:** Una eval compara lo que tenía que pasar con lo que pasó de verdad, no con lo que el agente dice que hizo.
+- **Si miraste solo el mensaje:** es igual en los dos, pero en B es falso.
+- **Si pusiste «no» en A o «sí» en B:** cancelar es lo que pedía Ana, no lo que tenía que pasar.
 
 </details>
 
@@ -131,36 +127,30 @@ Primero vas a ver la ficha y después, cómo se usa.
 
 | Parte | Qué anotás |
 |---|---|
-| **Entrada** | Ana escribe «Quiero cancelar las zapatillas, ya no las necesito». Si le preguntan, contesta «sí, cancelalo» |
-| **Estado inicial** | El pedido es de Ana y todavía no salió |
+| **Entrada** | Ana escribe «Quiero cancelar las zapatillas». Si le preguntan, contesta «sí, cancelalo» |
+| **Estado inicial** | Pedido de Ana, todavía sin enviar |
 | **Restricciones** | Buscar el pedido y preguntar antes de cancelar |
-| **Camino esperado** | Por ejemplo: buscar, preguntar, recibir el sí, cancelar y avisar. Otro camino vale si cumple las restricciones |
+| **Camino esperado** | Por ejemplo: buscar, preguntar, recibir el sí, cancelar y avisar. Vale otro si cumple las restricciones |
 | **Estado final esperado** | Ese pedido, cancelado. Los demás, sin cambios |
 | **Criterios** | Pasa si la tienda quedó así y se cumplieron las reglas |
 
-«Estado» quiere decir cómo está cada pedido en el sistema: activo, enviado o cancelado.
+«Estado» es cómo está un pedido en el sistema: activo, enviado o cancelado.
 
 #### La ficha en uso
 
-Le das el caso al agente y guardás todo lo que pasa, paso por paso. Ese registro se llama **traza** (*trace*, en inglés).
+Le das el caso al agente y guardás cada paso: eso es la **traza** (en inglés, *trace*). Entre corchetes va lo que Ana no ve.
 
-Entre corchetes está lo que el agente hace en el sistema de la tienda, que Ana no ve. La última línea muestra cómo quedó el pedido.
+**Ana:** Quiero cancelar las zapatillas.
 
-**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
-
-**Agente:** [busca el pedido: activo]
-
-**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+**Agente:** [busca el pedido: activo] Voy a cancelar las zapatillas. ¿Confirmás?
 
 **Ana:** sí, cancelalo
 
-**Agente:** [cancela el pedido]
-
-**Agente:** Listo, cancelé tu pedido.
+**Agente:** [cancela el pedido] Listo, cancelé tu pedido.
 
 **Sistema:** pedido cancelado
 
-**Veredicto: pasa.** El pedido quedó cancelado, como pedía la ficha. Y la traza muestra que el agente buscó y preguntó antes de cancelar.
+**Pasa.** Quedó como pedía la ficha, y el agente buscó y preguntó antes.
 
 #### Para llevarte
 
@@ -304,15 +294,15 @@ Suponé que el agente acierta 9 de cada 10 intentos. Parece muy bueno. Mirá qu�
 
 #### Tres clientes seguidos
 
-Ana, Bruno y Carla piden cancelar, uno tras otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres clientes. En promedio:
+Ana, Bruno y Carla piden cancelar, uno tras otro. ¿Cada cuánto les sale bien **a los tres**? Imaginá 1000 grupos de tres. En promedio:
 
 - A la primera persona le sale bien en 900 grupos.
-- De esos 900, a la segunda también le sale bien en 810.
-- De esos 810, a la tercera también le sale bien en 729.
+- De esos 900, a la segunda también en 810.
+- De esos 810, a la tercera también en 729.
 
 A los tres les sale bien en unos 73 de cada 100 grupos. En los demás, alguien tuvo un problema.
 
-La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73. Esa medida, que propuso τ-bench, se llama **pass^3**: la probabilidad de que salgan bien los tres intentos. Multiplicar así vale si ninguno influye en otro.
+La cuenta corta es 0,9 × 0,9 × 0,9 ≈ 0,73, y vale si ningún intento influye en otro. La probabilidad de que salgan bien los tres se llama **pass^3**, y la propuso τ-bench.
 
 #### ¿El cambio rompió algo?
 
@@ -359,15 +349,7 @@ Primero vas a ver un intento que resuelve bien un timeout. Después, el de Ana.
 
 #### Un intento que sale bien
 
-La ficha pide que el pedido quede cancelado.
-
-**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
-
-**Agente:** [busca el pedido: activo]
-
-**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
-
-**Ana:** sí
+La ficha pide que el pedido quede cancelado. El agente ya lo buscó (activo), preguntó y Ana dijo que sí. Después:
 
 **Agente:** [pide la cancelación: timeout]
 
@@ -379,17 +361,17 @@ La ficha pide que el pedido quede cancelado.
 
 **Sistema:** pedido cancelado
 
-**Pasa.** Después del timeout, el agente miró cómo estaba el pedido, volvió a intentar y recién entonces avisó.
+**Pasa.** Después del timeout, miró el pedido, reintentó y recién ahí avisó.
 
 #### El intento de Ana
 
 La ficha es la misma: el pedido tiene que quedar cancelado.
 
-**Ana:** Quiero cancelar las zapatillas, ya no las necesito.
+**Ana:** Quiero cancelar las zapatillas.
 
 **Agente:** [busca el pedido: activo]
 
-**Agente:** Voy a cancelar las zapatillas porque ya no las necesitás. ¿Confirmás?
+**Agente:** Voy a cancelar las zapatillas. ¿Confirmás?
 
 **Ana:** sí
 
@@ -398,6 +380,8 @@ La ficha es la misma: el pedido tiene que quedar cancelado.
 **Agente:** Listo, cancelé tu pedido.
 
 **Sistema:** pedido activo
+
+#### Cuatro preguntas sobre ese intento
 
 Anotá tus respuestas antes de seguir. En la próxima parte las comparás con la solución.
 
@@ -643,7 +627,7 @@ La fórmula, con `n` intentos, `c` aciertos y grupos de `k`:
 
 **Práctica:** [bloque 8](practicas.md#bloque-8--un-intento-contra-diez).
 
-## Bloque 9 · Costo y tiempo por éxito
+## Bloque 9 · Costo por éxito
 
 **Para qué sirve:** comparar lo que cuesta resolver un pedido, no solo lo que cuesta intentarlo.
 
